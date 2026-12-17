@@ -91,7 +91,7 @@ footer a{color:var(--lime)}
 
   <div class="bdg" id="info">
     <div><b>Preview dulu</b><span>Putar audio di tiap produk sebelum membeli.</span></div>
-    <div><b>Order lewat WhatsApp & Ketentuan</b><span>Tekan tombol beli, pesan otomatis terisi, Produk tidak sesuai bisa banding dan mendapat pengembalian dana yang sesuai ( Sistem Admin ).</span></div>
+    <div><b>Order lewat WhatsApp & Ketentuan</b><span>Tekan tombol beli, pesan otomatis terisi. Produk tidak sesuai bisa banding dan mendapat pengembalian dana yang sesuai ( Sistem Admin ).</span></div>
     <div><b>Anonym & Jastip</b><span>Kami menghargai privasi anda sebagai penjual untuk tidak dikenali & Mengapresiasi bagi yang menitipkan produknya, Jastip bisa dibeli langsung dari penjual tanpa melalui admin & bisa memalui admin jika anda memiliki keraguan produk tersebut.</span></div>
   </div>
 </main>
@@ -129,7 +129,7 @@ const PRODUK = [
   { judul:"Segera Hadir", harga:"IDR. 0k", kategori:"Anonym", gambar:"", audio:"etalase1.mp3", link:"" },
   { judul:"Segera Hadir", harga:"IDR. 0k", kategori:"Anonym",       gambar:"", audio:"etalase1.mp3", link:"" },
 ];
-const KATEGORI = ["Semua","Original","KW"];
+const KATEGORI = ["Semua","Anonym","Jastip"];
 /* ========================================= */
 
 const $ = (s) => document.querySelector(s);
@@ -185,7 +185,7 @@ function kategori() {
 }
 function grid() {
   if (aktif) aktif.pause();
-  $("#grid").innerHTML = "vp";
+  $("#grid").innerHTML = "";
   PRODUK.filter((p) => filter === "Semua" || p.kategori === filter).forEach((p) => {
     const c = document.createElement("article");
     c.className = "p";
