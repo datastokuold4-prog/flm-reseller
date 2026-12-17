@@ -57,7 +57,6 @@ h3.t{font-size:1.4rem;font-weight:800;margin:36px 0 16px}
 .bar{flex:1;height:10px;border-radius:99px;background:rgba(255,69,69,.28);cursor:pointer;position:relative;overflow:hidden}
 .bar i{position:absolute;inset:0;background:var(--red);transform-origin:left;transform:scaleX(0)}
 .hrg{font-weight:800}
-.ter{font-size:.7rem;color:var(--mut);font-weight:500}
 .beli{display:block;text-align:center;background:var(--mint);color:#111;font-weight:700;font-size:.85rem;text-decoration:none;padding:10px;border-radius:12px;margin-top:auto}
 .beli:hover{background:var(--lime)}
 
@@ -90,10 +89,10 @@ footer a{color:var(--lime)}
   <h3 class="t" id="produk">Semua produk</h3>
   <div class="grid" id="grid"></div>
 
-  <div class="bdg" id="info">
+    <div><b>Anonym & Jastip</b><span>Kami menghargai privasi anda sebagai penjual untuk tidak dikenali & Mengapresiasi bagi yang menitipkan produknya, Jastip bisa dibeli langsung dari penjual tanpa melalui admin & bisa memalui admin jika anda memiliki keraguan produk tersebut.</span></div>
+    <div class="bdg" id="info">
     <div><b>Preview dulu</b><span>Putar audio di tiap produk sebelum membeli.</span></div>
     <div><b>Order lewat WhatsApp & Ketentuan</b><span>Tekan tombol beli, pesan otomatis terisi. Produk dikirim langsung dari penjual, bisa dikirim dari admin jika penjual berkenan. Produk tidak sesuai bisa banding dan mendapat pengembalian dana yang sesuai ( Sistem Admin ).</span></div>
-    <div><b>Anonym & Jastip</b><span>Kami menghargai privasi anda sebagai penjual untuk tidak dikenali & Mengapresiasi bagi yang menitipkan produknya, Jastip bisa dibeli langsung dari penjual tanpa melalui admin & bisa memalui admin jika anda memiliki keraguan produk tersebut.</span></div>
   </div>
 </main>
 
@@ -101,7 +100,7 @@ footer a{color:var(--lime)}
   <strong id="fLogo"></strong>
   <p>Hubungi kami lewat WhatsApp untuk order dan pertanyaan.</p>
   <p><a id="fWa" href="#" target="_blank" rel="noopener">Chat WhatsApp</a></p>
-  <p>© 2026 <span id="fNama"></span></p>
+  <p>© 2027 <span id="fNama"></span></p>
 </div></footer>
 
 <a class="fab" id="fab" href="#" target="_blank" rel="noopener" aria-label="Chat WhatsApp">
@@ -125,7 +124,7 @@ const SLIDES = [
    kategori: "Anonym" atau "Jastip" atau "Jasa RMX"
    gambar / audio: nama file di folder yang sama ("" = kotak PNG) */
 const PRODUK = [
-  { judul:"FLM Melodi Onty",   harga:"IDR. 80k", kategori:"Anonym", terjual:"Terjual:1", gambar:"etalase1.jpg", audio:"etalase1.mp3", link:"" },
+  { judul:"FLM Melodi Onty",   harga:"IDR. 80k", kategori:"Anonym", gambar:"etalase1.jpg", audio:"etalase1.mp3", link:"" },
   { judul:"Segera Hadir", harga:"IDR. 0k", kategori:"Jastip",       gambar:"", audio:"etalase.mp3", link:"" },
   { judul:"Segera Hadir", harga:"IDR. 0k", kategori:"Anonym", gambar:"", audio:"etalase.mp3", link:"" },
   { judul:"Segera Hadir", harga:"IDR. 0k", kategori:"Jasa RMX",       gambar:"", audio:"etalase.mp3", link:"" },
@@ -199,7 +198,6 @@ function grid() {
     c.querySelector("h4").textContent = p.judul;
     c.querySelector(".tag").textContent = p.kategori;
     c.querySelector(".hrg").textContent = p.harga;
-    c.querySelector(".ter").textContent = p.terjual;
     c.querySelector(".beli").href = p.link || wa(p.judul);
 
     const au = new Audio(p.audio); au.preload = "none";
