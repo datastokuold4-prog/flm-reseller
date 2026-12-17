@@ -124,7 +124,7 @@ const SLIDES = [
    kategori: "Anonym" atau "Jastip" atau "Jasa RMX"
    gambar / audio: nama file di folder yang sama ("" = kotak PNG) */
 const PRODUK = [
-  { judul:"FLM Melodi Onty",   harga:"IDR. 80k", kategori:"Anonym", gambar:"etalase1.jpg", audio:"etalase1.mp3", link:"" },
+  { judul:"FLM Melodi Onty",   harga:"IDR. 80k", kategori:"Anonym", terjual:"1", gambar:"etalase1.jpg", audio:"etalase1.mp3", link:"" },
   { judul:"Segera Hadir", harga:"IDR. 0k", kategori:"Jastip",       gambar:"", audio:"etalase.mp3", link:"" },
   { judul:"Segera Hadir", harga:"IDR. 0k", kategori:"Anonym", gambar:"", audio:"etalase.mp3", link:"" },
   { judul:"Segera Hadir", harga:"IDR. 0k", kategori:"Jasa RMX",       gambar:"", audio:"etalase.mp3", link:"" },
@@ -198,6 +198,7 @@ function grid() {
     c.querySelector("h4").textContent = p.judul;
     c.querySelector(".tag").textContent = p.kategori;
     c.querySelector(".hrg").textContent = p.harga;
+    c.querySelector(".tag").textContent = p.terjual;
     c.querySelector(".beli").href = p.link || wa(p.judul);
 
     const au = new Audio(p.audio); au.preload = "none";
