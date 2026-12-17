@@ -41,9 +41,9 @@ header .wrap{min-height:66px;display:flex;align-items:center;gap:12px}
 .hero{position:relative;min-height:164px;border-radius:24px;overflow:hidden}
 .slide{display:none;min-height:164px;padding:24px;align-items:center;justify-content:space-between;gap:16px}
 .slide.on{display:flex;animation:fadeUp .55s both}
-.s1{background:linear-gradient(120deg,rgba(83,211,230,.75),rgba(34,146,187,.56))}
-.s2{background:linear-gradient(120deg,rgba(255,255,255,.62),rgba(162,231,243,.42))}
-.s3{background:linear-gradient(120deg,rgba(69,185,216,.68),rgba(94,151,213,.58))}
+.s1{background:linear-gradient(120deg,rgba(83,211,230,.75),rgba(34,146,187,.56));color:#07313d}
+.s2{background:linear-gradient(120deg,rgba(255,255,255,.62),rgba(162,231,243,.42));color:#12313b}
+.s3{background:linear-gradient(120deg,rgba(69,185,216,.68),rgba(94,151,213,.58));color:#07313d}
 .slide h2{margin:0 0 7px;font-size:clamp(1.2rem,4vw,1.65rem);font-weight:800}
 .slide p{margin:0;max-width:42ch;font-size:.85rem;line-height:1.5}
 .slide img{width:100px;aspect-ratio:1;object-fit:cover;border-radius:18px}
@@ -83,36 +83,45 @@ h3.t{font-size:1.15rem;margin:22px 0 12px;font-weight:800}
 .beli{background:linear-gradient(120deg,#4ac9dd,#4a9fcb);color:#062e39}
 .chat{background:var(--glass-strong);border:1px solid var(--line);color:var(--pri2)}
 .beli:active,.chat:active{transform:scale(.97)}
-.sp-row{border-radius:17px;padding:11px 13px;display:flex;align-items:center;gap:12px}
+.sp-row{border-radius:17px;padding:13px;display:grid;grid-template-columns:50px minmax(0,1fr) auto;align-items:center;gap:10px 13px}
 .sp-th{width:50px;height:50px;border-radius:12px;overflow:hidden;flex:none;background:rgba(80,197,218,.2);display:grid;place-items:center}
 .sp-info{flex:1;min-width:0}
-.sp-info h4{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sp-pl{width:190px;flex:none}
-.sp-acts{display:flex;gap:6px}
+.sp-info h4{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;color:var(--txt);line-height:1.4}
+.sp-pl{width:min(100%,260px);grid-column:2 / 4;grid-row:2}
+.sp-acts{display:flex;gap:6px;grid-column:3;grid-row:1}
 .sp-acts a{font-size:.7rem;padding:8px 11px;border-radius:99px;text-decoration:none;font-weight:800;white-space:nowrap}
 .sp-acts .beli{background:linear-gradient(120deg,#4ac9dd,#4a9fcb);color:#062e39}
 .sp-acts .chat{border:1px solid var(--line);color:var(--pri2)}
-@media(max-width:700px){.sp-row{flex-wrap:wrap;gap:9px}.sp-pl{width:100%;order:3}.sp-acts{width:100%;justify-content:flex-end}.sp-hrg{margin-left:auto}}
+@media(max-width:700px){
+ .sp-row{grid-template-columns:44px minmax(0,1fr);gap:9px 11px}
+ .sp-th{grid-column:1;grid-row:1}
+ .sp-info{grid-column:2;grid-row:1;min-width:0}
+ .sp-info h4{font-size:.9rem;white-space:normal;overflow-wrap:anywhere}
+ .sp-meta{display:block;margin-top:3px}
+ .sp-pl{grid-column:1 / 3;grid-row:2;width:100%}
+ .sp-hrg{grid-column:1;grid-row:3;margin:0;align-self:center}
+ .sp-acts{grid-column:2;grid-row:3;width:100%;justify-content:flex-end}
+}
 .more{text-align:center;margin:18px 0}
 .more button{border:1px solid var(--line);background:var(--glass-strong);color:var(--pri2);font-weight:800;padding:11px 22px;border-radius:99px;cursor:pointer;backdrop-filter:blur(16px)}
 .kosong{padding:24px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:16px}
 footer{margin-top:46px;padding:26px 0 calc(30px + env(safe-area-inset-bottom));background:var(--glass);border-top:1px solid var(--line);backdrop-filter:blur(20px);color:var(--mut);font-size:.82rem;line-height:1.6}
 footer strong{color:var(--txt)}
-dialog{width:min(620px,92vw);max-height:85vh;border:1px solid var(--line);border-radius:24px;padding:0;background:rgba(240,252,255,.82);color:#12313b;box-shadow:0 18px 70px rgba(0,0,0,.25);backdrop-filter:blur(28px) saturate(170%)}
-:root[data-theme=dark] dialog{background:rgba(12,37,46,.9);color:var(--txt)}
+dialog{width:min(620px,92vw);max-height:85vh;border:1px solid var(--line);border-radius:24px;padding:0;background:var(--bg);color:var(--txt);box-shadow:0 18px 70px rgba(0,0,0,.25);backdrop-filter:blur(28px) saturate(170%)}
+
 dialog::backdrop{background:rgba(4,25,32,.35);backdrop-filter:blur(5px)}
 .dh{display:flex;align-items:center;justify-content:space-between;padding:16px 19px;border-bottom:1px solid var(--line);font-weight:800}
 .dh button{border:0;background:transparent;font-size:1.5rem;color:inherit;cursor:pointer}
 .db{padding:18px}
-.db textarea{width:100%;min-height:160px;resize:vertical;border:1px solid var(--line);border-radius:15px;padding:13px;background:rgba(255,255,255,.55);color:#12313b;font:inherit;font-size:.9rem}
+.db textarea{width:100%;min-height:160px;resize:vertical;border:1px solid var(--line);border-radius:15px;padding:13px;background:var(--glass-strong);color:var(--txt);font:inherit;font-size:.9rem}
 .note-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
 .note-actions button{border:0;border-radius:99px;padding:10px 16px;background:linear-gradient(120deg,#4ac9dd,#4a9fcb);color:#062e39;font-weight:800;cursor:pointer}
 .note-actions .secondary{background:rgba(120,170,185,.2);color:inherit}
 .note-hint{font-size:.74rem;color:var(--mut);line-height:1.5}
 .info-sections{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:34px 0 28px}
-.info-card{padding:20px 21px;border-radius:22px;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);background:rgba(255,255,255,.48);border:1px solid rgba(255,255,255,.62);box-shadow:0 10px 30px rgba(40,90,110,.07)}
-.info-card h3{margin:0 0 9px;font-size:1rem;color:var(--ink,#12313b)}
-.info-card p{margin:0;color:var(--mut,#58717a);font-size:.88rem;line-height:1.7}
+.info-card{padding:20px 21px;border-radius:22px;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);background:var(--glass);border:1px solid var(--line);box-shadow:0 10px 30px rgba(40,90,110,.07)}
+.info-card h3{margin:0 0 9px;font-size:1rem;color:var(--txt)}
+.info-card p{margin:0;color:var(--mut);font-size:.88rem;line-height:1.7}
 .equalizer{height:22px;display:flex;align-items:center;gap:3px;margin-left:2px;opacity:0;transition:opacity .2s}
 .equalizer i{display:block;width:3px;height:5px;border-radius:4px;background:linear-gradient(#4ac9dd,#6a9fdb)}
 .is-playing .equalizer{opacity:1}
@@ -120,12 +129,29 @@ dialog::backdrop{background:rgba(4,25,32,.35);backdrop-filter:blur(5px)}
 @keyframes eq{from{height:3px;opacity:.55}to{height:var(--height,19px);opacity:1}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Community */
+.community-btn{border:1px solid var(--line);background:var(--glass-strong);color:var(--txt);border-radius:99px;padding:9px 13px;cursor:pointer;font-weight:700;backdrop-filter:blur(16px)}
+#communityDialog{width:min(760px,94vw);max-height:90vh;overflow:auto}
+.community-form{display:grid;gap:10px}
+.community-form textarea{width:100%;min-height:105px;resize:vertical;border:1px solid var(--line);border-radius:14px;padding:13px;background:var(--glass-strong);color:var(--txt);font:inherit}
+.community-form input[type=file]{max-width:100%;color:var(--mut);font-size:.82rem}
+.community-form button{border:0;border-radius:99px;padding:11px 18px;background:linear-gradient(120deg,#4ac9dd,#4a9fcb);color:#062e39;font-weight:800;cursor:pointer}
+.community-feed{display:grid;gap:12px;margin-top:18px}
+.community-post{padding:14px;border:1px solid var(--line);border-radius:17px;background:var(--glass)}
+.community-post p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;margin:8px 0}
+.community-post img,.community-post video{display:block;width:100%;max-height:380px;object-fit:contain;background:rgba(0,0,0,.08);border-radius:12px;margin-top:10px}
+.community-date{font-size:.7rem;color:var(--mut)}
+.community-empty{padding:18px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:15px}
+:root[data-theme=dark] .slide.s2{background:linear-gradient(120deg,rgba(24,65,78,.95),rgba(25,85,102,.85));color:var(--txt)}
+:root[data-theme=dark] .slide.s1,:root[data-theme=dark] .slide.s3{color:#062b35}
+:root[data-theme=dark] .kat button[aria-pressed=true]{color:#062b35}
 </style>
 </head>
 <body>
 <header><div class="wrap">
  <a class="brand" href="#"><span class="logo">RESALE FLM / JASTIP</span><span class="sublogo">Tempat jual / beli FLM</span></a>
- <div class="head-actions"><button class="note-btn" id="btnNotes" type="button">✎ Catatan</button><button class="icon-btn" id="themeBtn" type="button" aria-label="Ganti tema">☾</button></div>
+ <div class="head-actions"><button class="community-btn" id="openCommunity" type="button">☷ Komunitas</button><button class="icon-btn" id="themeBtn" type="button" aria-label="Ganti tema">☾</button></div>
 </div></header>
 <main class="wrap">
  <div class="hero-wrap"><section class="hero glass" aria-label="Promo"><div id="slides"></div><div class="dots" id="dots"></div></section></div>
@@ -151,12 +177,18 @@ dialog::backdrop{background:rgba(4,25,32,.35);backdrop-filter:blur(5px)}
 </main>
 <footer><div class="wrap"><strong>RESALE FLM / JASTIP</strong><p>Tempat jual / beli FLM. Hubungi kami lewat WhatsApp untuk order dan pertanyaan.</p><p><a id="fWa" href="#" target="_blank" rel="noopener">Chat WhatsApp</a></p>© 2027</div></footer>
 
-<dialog id="dnotes">
- <div class="dh"><span>Catatan Etalase</span><button type="button" id="closeNotes" aria-label="Tutup">×</button></div>
+<dialog id="communityDialog">
+ <div class="dh"><span>Komunitas</span><button id="closeCommunity" type="button" aria-label="Tutup">×</button></div>
  <div class="db">
-  <p class="note-hint">Catatan ini tersimpan di perangkat/browser yang sedang digunakan. Kamu bisa menulis pengingat, daftar incaran, atau informasi pribadi.</p>
-  <textarea id="notesText" placeholder="Tulis catatan kamu di sini..."></textarea>
-  <div class="note-actions"><button type="button" class="secondary" id="clearNotes">Hapus</button><button type="button" id="saveNotes">Simpan catatan</button></div>
+  <form class="community-form" id="communityForm">
+   <label for="communityText"><strong>Bagikan sesuatu ke komunitas</strong></label>
+   <textarea id="communityText" maxlength="3000" placeholder="Tulis sesuatu..."></textarea>
+   <label for="communityMedia">Tambahkan foto atau video (opsional)</label>
+   <input id="communityMedia" type="file" accept="image/*,video/*">
+   <button type="submit">Posting</button>
+   <p class="note-hint">Postingan disimpan di browser/perangkat ini. Untuk dilihat pengguna lain dari perangkat berbeda, komunitas memerlukan server dan database bersama.</p>
+  </form>
+  <div class="community-feed" id="communityFeed"><div class="community-empty">Belum ada postingan.</div></div>
  </div>
 </dialog>
 <script>
@@ -170,8 +202,8 @@ const SLIDES=[
 const $=s=>document.querySelector(s), wa=t=>"https://wa.me/"+NOMOR_WA+"?text="+encodeURIComponent(PESAN_WA+(t||""));
 let filter="Semua",query="",shown=PER_HALAMAN,activeAudio=null,slideIndex=0,slideTimer;
 const categories=["Semua","Anonym","Jastip","Jasa RMX"];
-function themeInit(){let t="light";try{t=localStorage.getItem("flm-tema")||"light"}catch(e){}document.documentElement.dataset.theme=t;$("#themeBtn").textContent=t==="dark"?"☀":"☾"}
-$("#themeBtn").onclick=()=>{let t=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=t;$("#themeBtn").textContent=t==="dark"?"☀":"☾";try{localStorage.setItem("flm-tema",t)}catch(e){}};
+function themeInit(){let t="light";try{t=localStorage.getItem("flm-tema")||"light"}catch(e){}document.documentElement.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content=t==="dark"?"#071b22":"#eafaff";$("#themeBtn").textContent=t==="dark"?"☀":"☾"}
+$("#themeBtn").onclick=()=>{let t=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content=t==="dark"?"#071b22":"#eafaff";$("#themeBtn").textContent=t==="dark"?"☀":"☾";try{localStorage.setItem("flm-tema",t)}catch(e){}};
 function renderSlides(){
  SLIDES.forEach((s,i)=>{let d=document.createElement("div");d.className="slide "+s.kelas+(i===0?" on":"");d.innerHTML='<div><h2></h2><p></p></div>';d.querySelector("h2").textContent=s.judul;d.querySelector("p").textContent=s.teks;$("#slides").append(d);let b=document.createElement("button");b.setAttribute("aria-label","Slide "+(i+1));b.onclick=()=>{showSlide(i);startSlides()};$("#dots").append(b)});
  showSlide(0);
@@ -222,11 +254,55 @@ function renderGrid(){
  $("#more").innerHTML="";if(list.length>shown){let b=document.createElement("button");b.textContent="Lihat lainnya ("+(list.length-shown)+")";b.onclick=()=>{shown+=PER_HALAMAN;renderGrid()};$("#more").append(b)}
 }
 $("#cari").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();shown=PER_HALAMAN;renderGrid()});
-const notesKey="flm-etalase-notes";
-$("#btnNotes").onclick=()=>{try{$("#notesText").value=localStorage.getItem(notesKey)||""}catch(e){$("#notesText").value=""}$("#dnotes").showModal()};
-$("#closeNotes").onclick=()=>$("#dnotes").close();
-$("#saveNotes").onclick=()=>{try{localStorage.setItem(notesKey,$("#notesText").value);$("#dnotes").close();alert("Catatan tersimpan di perangkat ini.")}catch(e){alert("Catatan tidak dapat disimpan di browser ini.")}};
-$("#clearNotes").onclick=()=>{$("#notesText").value="";try{localStorage.removeItem(notesKey)}catch(e){}};
+
+const communityDB="flm-community-db",communityStore="posts";
+function openCommunityDB(){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open(communityDB,1);
+  req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(communityStore))db.createObjectStore(communityStore,{keyPath:"id",autoIncrement:true})};
+  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+ });
+}
+async function getPosts(){
+ const db=await openCommunityDB();
+ return new Promise((resolve,reject)=>{const tx=db.transaction(communityStore,"readonly"),req=tx.objectStore(communityStore).getAll();req.onsuccess=()=>resolve(req.result.reverse());req.onerror=()=>reject(req.error)});
+}
+async function savePost(post){
+ const db=await openCommunityDB();
+ return new Promise((resolve,reject)=>{const tx=db.transaction(communityStore,"readwrite");tx.objectStore(communityStore).add(post);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error)});
+}
+async function renderCommunity(){
+ const feed=$("#communityFeed");feed.innerHTML="";
+ try{
+  const posts=await getPosts();
+  if(!posts.length){feed.innerHTML='<div class="community-empty">Belum ada postingan. Jadilah yang pertama!</div>';return}
+  posts.forEach(post=>{
+   const card=document.createElement("article");card.className="community-post";
+   const date=document.createElement("div");date.className="community-date";date.textContent=new Date(post.createdAt).toLocaleString("id-ID");
+   card.append(date);
+   if(post.text){const p=document.createElement("p");p.textContent=post.text;card.append(p)}
+   if(post.media){const media=document.createElement(post.mediaType==="video"?"video":"img");media.src=post.media;if(post.mediaType==="video"){media.controls=true;media.preload="metadata"}else media.alt="Foto postingan komunitas";card.append(media)}
+   feed.append(card);
+  });
+ }catch(e){feed.innerHTML='<div class="community-empty">Penyimpanan komunitas tidak tersedia di browser ini.</div>'}
+}
+$("#openCommunity").onclick=()=>{$("#communityDialog").showModal();renderCommunity()};
+$("#closeCommunity").onclick=()=>$("#communityDialog").close();
+$("#communityForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const text=$("#communityText").value.trim(),file=$("#communityMedia").files[0];
+ if(!text&&!file){alert("Tulis pesan atau pilih foto/video terlebih dahulu.");return}
+ let media=null,mediaType=null;
+ if(file){
+  if(file.size>35*1024*1024){alert("Ukuran file maksimal 35 MB.");return}
+  media=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error);reader.readAsDataURL(file)});
+  mediaType=file.type.startsWith("video/")?"video":"image";
+ }
+ try{
+  await savePost({text,media,mediaType,createdAt:new Date().toISOString()});
+  $("#communityText").value="";$("#communityMedia").value="";await renderCommunity();
+ }catch(err){alert("Posting gagal disimpan. Coba gunakan file yang lebih kecil atau kosongkan ruang penyimpanan browser.")}
+});
 $("#fWa").href="https://wa.me/"+NOMOR_WA;
 themeInit();renderSlides();startSlides();renderCategories();renderGrid();
 </script>
