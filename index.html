@@ -6,78 +6,107 @@
 <title>FLM Resale Ori/KW</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap">
 <style>
-:root{--bg:#000;--card:#121214;--line:#27272b;--lime:#d9e86f;--mint:#9bc9a0;--red:#ff4545;--mut:#a9a9b0}
+:root{--bg:#fff;--card:#fff;--soft:#fff4f4;--line:#f0d4d4;--red:#d91f26;--red2:#a80f16;--txt:#1b1b1f;--mut:#6e6e78}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:#fff;font-family:Montserrat,"Helvetica Neue",Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:Montserrat,"Helvetica Neue",Arial,sans-serif}
 a{color:inherit}
-a:focus-visible,button:focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:8px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:8px}
 .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
-.info{background:var(--lime);color:#111;text-align:center;font-size:.8rem;font-weight:700;padding:9px 12px}
-header{position:sticky;top:0;z-index:20;background:var(--mint);color:#111;padding-top:env(safe-area-inset-top,0px)}
+.info{background:var(--red2);color:#fff;text-align:center;font-size:.8rem;font-weight:700;padding:9px 12px}
+header{position:sticky;top:0;z-index:20;background:var(--red);color:#fff;padding-top:env(safe-area-inset-top,0px);box-shadow:0 2px 10px rgba(0,0,0,.15)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
-.logo{font-weight:800;font-size:1.15rem;text-decoration:none;letter-spacing:.02em}
-nav{display:flex;gap:20px;font-weight:700;font-size:.85rem}
+.logo{font-weight:800;font-size:1.05rem;text-decoration:none;letter-spacing:.02em}
+nav{display:flex;gap:18px;font-weight:700;font-size:.82rem}
 nav a{text-decoration:none}nav a:hover{text-decoration:underline}
-@media(max-width:560px){nav a:nth-child(n+3){display:none}}
+@media(max-width:640px){nav a:nth-child(n+4){display:none}nav{gap:12px}}
 
 .hero{position:relative;margin:18px 0;border-radius:24px;overflow:hidden;min-height:270px}
 .slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:28px;opacity:0;visibility:hidden;transition:opacity .5s}
 .slide.on{opacity:1;visibility:visible;position:relative;min-height:270px}
-.s1{background:linear-gradient(120deg,#9bc9a0,#5f9f78);color:#111}
-.s2{background:linear-gradient(120deg,#d9e86f,#b4c73e);color:#111}
-.s3{background:#1c1c20;color:#fff}
+.s1{background:linear-gradient(120deg,#e8343b,#a80f16);color:#fff}
+.s2{background:#fff;color:var(--txt);border:2px solid var(--red);border-radius:24px}
+.s3{background:#2a0a0c;color:#fff}
 .slide h2{margin:0 0 10px;font-size:clamp(1.4rem,6vw,2.3rem);line-height:1.1;font-weight:800}
 .slide p{margin:0 0 18px;max-width:34ch;font-weight:500;line-height:1.5}
-.btn{display:inline-block;background:#111;color:#fff;text-decoration:none;font-weight:700;font-size:.9rem;padding:12px 20px;border-radius:99px}
-.s3 .btn{background:var(--lime);color:#111}
+.btn{display:inline-block;background:#fff;color:var(--red);text-decoration:none;font-weight:700;font-size:.9rem;padding:12px 20px;border-radius:99px}
+.s2 .btn,.s3 .btn{background:var(--red);color:#fff}
 .slide img{width:clamp(110px,34%,230px);aspect-ratio:1/1;object-fit:cover;border-radius:20px}
 .dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:8px;z-index:2}
-.dots button{all:unset;cursor:pointer;width:10px;height:10px;border-radius:50%;background:rgba(0,0,0,.3)}
-.dots button[aria-current=true]{background:#111;width:24px;border-radius:99px}
+.dots button{all:unset;cursor:pointer;width:10px;height:10px;border-radius:50%;background:rgba(120,120,120,.5)}
+.dots button[aria-current=true]{background:var(--red);width:24px;border-radius:99px}
 
-h3.t{font-size:1.4rem;font-weight:800;margin:36px 0 16px}
-.kat{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.kat button{all:unset;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 14px;text-align:center;font-weight:700}
+h3.t{font-size:1.4rem;font-weight:800;margin:40px 0 16px;color:var(--red2)}
+.kat{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:640px){.kat{grid-template-columns:repeat(2,1fr)}}
+.kat button{all:unset;cursor:pointer;background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:16px 12px;text-align:center;font-weight:700}
 .kat button span{display:block;color:var(--mut);font-size:.8rem;font-weight:500;margin-top:4px}
-.kat button[aria-pressed=true]{background:var(--lime);color:#111;border-color:var(--lime)}
-.kat button[aria-pressed=true] span{color:#333}
-.kat button:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.kat button[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+.kat button[aria-pressed=true] span{color:#ffe0e0}
+.kat button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
-.p{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:10px}
-.th{aspect-ratio:1/1;border-radius:14px;background:var(--lime);color:#111;display:grid;place-items:center;font-weight:800;font-size:1.5rem;overflow:hidden}
+.p{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:10px;box-shadow:0 2px 8px rgba(217,31,38,.06)}
+.th{aspect-ratio:1/1;border-radius:14px;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.5rem;overflow:hidden}
 .th img{width:100%;height:100%;object-fit:cover;display:block}
 .p h4{margin:0;font-size:.9rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;line-height:1.3}
 .tag{font-size:.7rem;color:var(--mut);font-weight:500}
+.asli{display:inline-block;background:var(--red);color:#fff;font-size:.65rem;font-weight:700;padding:3px 8px;border-radius:99px;align-self:flex-start}
 .pl{display:flex;align-items:center;gap:8px}
 .pl button{all:unset;cursor:pointer;width:26px;height:26px;display:grid;place-items:center;flex:none}
-.pl button:focus-visible{outline:2px solid var(--lime);outline-offset:2px;border-radius:6px}
 .pl svg{width:22px;height:22px;fill:var(--red)}
-.bar{flex:1;height:10px;border-radius:99px;background:rgba(255,69,69,.28);cursor:pointer;position:relative;overflow:hidden}
+.bar{flex:1;height:10px;border-radius:99px;background:rgba(217,31,38,.2);cursor:pointer;position:relative;overflow:hidden}
 .bar i{position:absolute;inset:0;background:var(--red);transform-origin:left;transform:scaleX(0)}
-.hrg{font-weight:800}
-.beli{display:block;text-align:center;background:var(--mint);color:#111;font-weight:700;font-size:.85rem;text-decoration:none;padding:10px;border-radius:12px;margin-top:auto}
-.beli:hover{background:var(--lime)}
+.hrg{font-weight:800;color:var(--red2)}
+.acts{display:grid;gap:8px;margin-top:auto}
+.beli,.chat{display:block;text-align:center;font-weight:700;font-size:.82rem;text-decoration:none;padding:10px;border-radius:12px}
+.beli{background:var(--red);color:#fff}.beli:hover{background:var(--red2)}
+.chat{background:#fff;color:var(--red);border:1.5px solid var(--red)}.chat:hover{background:var(--soft)}
+.more{text-align:center;margin-top:18px}
+.more button,.pbtn{all:unset;cursor:pointer;background:var(--red);color:#fff;font-weight:700;font-size:.9rem;padding:12px 26px;border-radius:99px;display:inline-block}
+.more button:hover,.pbtn:hover{background:var(--red2)}
+.pbtn.alt{background:#fff;color:var(--red);border:1.5px solid var(--red)}
+.kosong{color:var(--mut);text-align:center;padding:24px;border:1px dashed var(--line);border-radius:16px;grid-column:1/-1}
+
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.tc{background:var(--soft);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.tc img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.tc div{padding:12px 14px}
+.tc b{display:block;margin-bottom:4px}
+.tc span{font-size:.85rem;color:var(--mut);line-height:1.5}
+
+.box{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:14px}
+.box h4{margin:0 0 12px}
+form.f{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+form.f .full{grid-column:1/-1}
+label{font-size:.78rem;font-weight:700;display:grid;gap:5px}
+input,select,textarea{font:inherit;font-size:.9rem;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--txt);width:100%}
+textarea{min-height:80px;resize:vertical}
+details summary{cursor:pointer;font-weight:700;color:var(--red);list-style:none}
+details summary::-webkit-details-marker{display:none}
+.note{font-size:.78rem;color:var(--mut);line-height:1.5;margin:8px 0 0}
+.mine{display:grid;gap:8px;margin-top:12px}
+.mine div{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.85rem}
+.mine button{all:unset;cursor:pointer;color:var(--red);font-weight:700;font-size:.8rem}
 
 .bdg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:40px}
-.bdg div{border:1px solid var(--line);border-radius:18px;padding:16px}
-.bdg b{display:block;margin-bottom:4px}
-.bdg span{color:var(--mut);font-size:.85rem}
+.bdg div{border:1px solid var(--line);border-radius:18px;padding:16px;background:#fff}
+.bdg b{display:block;margin-bottom:4px;color:var(--red2)}
+.bdg span{color:var(--mut);font-size:.85rem;line-height:1.5}
 
-footer{margin-top:48px;background:#0c0c0e;border-top:1px solid var(--line);padding:30px 0 calc(90px + env(safe-area-inset-bottom,0px))}
-footer p{color:var(--mut);font-size:.85rem;line-height:1.6;margin:6px 0}
-footer a{color:var(--lime)}
-.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.5);z-index:30}
+footer{margin-top:48px;background:var(--red2);color:#fff;padding:30px 0 calc(90px + env(safe-area-inset-bottom,0px))}
+footer p{color:#ffd9d9;font-size:.85rem;line-height:1.6;margin:6px 0}
+footer a{color:#fff;font-weight:700}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.35);z-index:30}
 .fab svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(prefers-reduced-motion:reduce){.slide{transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="info"> Tempat jual / beli FLM </div>
+<div class="info">Tempat jual / beli FLM</div>
 <header><div class="wrap">
   <a class="logo" href="#" id="logo"></a>
-  <nav><a href="#produk">Produk</a><a href="#kategori">Kategori</a><a href="#info">Cara order</a><a href="#kontak">Kontak</a></nav>
+  <nav><a href="#produk">Produk</a><a href="#testimoni">Testimoni</a><a href="#penjual">Penjual Asli</a><a href="#kategori">Kategori</a><a href="#info">Cara order</a><a href="#kontak">Kontak</a></nav>
 </div></header>
 
 <main class="wrap">
@@ -88,11 +117,51 @@ footer a{color:var(--lime)}
 
   <h3 class="t" id="produk">Semua produk</h3>
   <div class="grid" id="grid"></div>
+  <div class="more" id="more"></div>
+
+  <h3 class="t" id="testimoni">Testimoni</h3>
+  <div class="tgrid" id="tgrid"></div>
+  <div class="box">
+    <details>
+      <summary>+ Tambah testimoni (dengan foto)</summary>
+      <form class="f" id="tform" style="margin-top:12px">
+        <label>Nama<input name="nama" required maxlength="40"></label>
+        <label>Foto bukti / testimoni<input name="foto" type="file" accept="image/*" required></label>
+        <label class="full">Isi testimoni<textarea name="teks" required maxlength="300"></textarea></label>
+        <div class="full"><button class="pbtn" type="submit">Kirim testimoni</button></div>
+      </form>
+      <p class="note">Testimoni tersimpan di browser perangkat ini. Agar tampil permanen untuk semua pengunjung, masukkan ke daftar TESTI di bagian "UBAH BAGIAN INI".</p>
+    </details>
+  </div>
+
+  <h3 class="t" id="penjual">Menu Penjual Asli</h3>
+  <div class="box" style="margin-top:0">
+    <h4>Profil penjual</h4>
+    <form class="f" id="pform">
+      <label>Nama penjual<input name="nama" required maxlength="40" placeholder="Nama kamu"></label>
+      <label>Nomor WhatsApp<input name="wa" required inputmode="tel" placeholder="08xxxxxxxxxx"></label>
+      <div class="full"><button class="pbtn" type="submit">Simpan profil</button></div>
+    </form>
+  </div>
+  <div class="box" id="pbox" hidden>
+    <h4>Tambah produk saya <span class="tag" id="pnama"></span></h4>
+    <form class="f" id="prodform">
+      <label>Nama produk<input name="judul" required maxlength="50"></label>
+      <label>Harga<input name="harga" required maxlength="30" placeholder="IDR. 100k"></label>
+      <label>Kategori<select name="kategori"><option>Anonym</option><option>Jastip</option><option>Jasa RMX</option></select></label>
+      <label>Foto produk<input name="foto" type="file" accept="image/*" required></label>
+      <label class="full">Audio preview (opsional)<input name="audio" type="file" accept="audio/*"></label>
+      <div class="full"><button class="pbtn" type="submit">Tambah produk</button></div>
+    </form>
+    <p class="note">Produk yang kamu tambah muncul di daftar produk dengan label "Penjual Asli" dan tombol chat langsung ke WhatsApp kamu. Data tersimpan di browser perangkat ini.</p>
+    <div class="mine" id="mine"></div>
+  </div>
 
   <div class="bdg" id="info">
     <div><b>Preview dulu</b><span>Putar audio di tiap produk sebelum membeli.</span></div>
-    <div><b>Anonym & Jastip</b><span>Kami menghargai privasi anda sebagai penjual untuk tidak dikenali & Mengapresiasi bagi yang menitipkan produknya, Jastip bisa dibeli langsung dari penjual tanpa melalui admin & bisa memalui admin jika anda memiliki keraguan produk tersebut.</span></div>
-    <div><b>Order lewat WhatsApp & Ketentuan</b><span>Tekan tombol beli, pesan otomatis terisi. Produk dikirim langsung dari penjual, bisa dikirim dari admin jika penjual berkenan. Produk tidak sesuai bisa banding dan mendapat pengembalian dana yang sesuai ( Sistem Admin ).</span></div>
+    <div><b>Anonym &amp; Jastip</b><span>Kami menghargai privasi anda sebagai penjual untuk tidak dikenali &amp; mengapresiasi bagi yang menitipkan produknya. Jastip bisa dibeli langsung dari penjual tanpa melalui admin &amp; bisa melalui admin jika anda memiliki keraguan produk tersebut.</span></div>
+    <div><b>Chat Penjual Asli</b><span>Tombol "Chat Penjual Asli" di tiap produk membuka WhatsApp penjual untuk tanya langsung sebelum membeli.</span></div>
+    <div><b>Order lewat WhatsApp &amp; Ketentuan</b><span>Tekan tombol beli, pesan otomatis terisi. Produk dikirim langsung dari penjual, bisa dikirim dari admin jika penjual berkenan. Produk tidak sesuai bisa banding dan mendapat pengembalian dana yang sesuai (Sistem Admin).</span></div>
   </div>
 </main>
 
@@ -110,43 +179,90 @@ footer a{color:var(--lime)}
 <script>
 /* ============ UBAH BAGIAN INI ============ */
 const NAMA_TOKO = "RESALE FLM / JASTIP";
-const NOMOR_WA  = "6285113287680";          // 62 + nomor tanpa 0 di depan
+const NOMOR_WA  = "6285113287680";          // nomor admin: 62 + nomor tanpa 0 di depan
 const PESAN_WA  = "Halo, saya mau beli ";    // nama produk ditambahkan otomatis
+const PER_HALAMAN = 4;                       // jumlah produk tampil per tahap
 
-/* Slider di atas. gambar: nama file ("" = tanpa gambar) */
 const SLIDES = [
   { kelas:"s1", judul:"Resale FLM", teks:"Dengarkan preview, pilih yang cocok, order lewat WhatsApp.", tombol:"Lihat produk", href:"#produk", gambar:"" },
   { kelas:"s2", judul:"FLM Melodi Onty", teks:"IDR. 80k. Putar preview-nya sekarang.", tombol:"Beli via WhatsApp", href:"WA:FLM Melodi Onty", gambar:"etalase1.jpg" },
-  { kelas:"s3", judul:"Disclaimer", teks:"Web ini hanya untuk reseller & bukan bukan kepentingan pribadi.", tombol:"Chat sekarang", href:"WA:", gambar:"" },
+  { kelas:"s3", judul:"Disclaimer", teks:"Web ini hanya untuk reseller & bukan untuk kepentingan pribadi.", tombol:"Chat sekarang", href:"WA:", gambar:"" },
   { kelas:"s3", judul:"Note", teks:"Jangan lupa pakai admin untuk pembelian produk.", tombol:"Chat sekarang", href:"WA:", gambar:"" },
 ];
 
-/* Satu blok { } = satu produk. Salin-tempel blok untuk menambah.
-   kategori: "Anonym" atau "Jastip" atau "Jasa RMX"
-   gambar / audio: nama file di folder yang sama ("" = kotak PNG) */
+/* wa: nomor WhatsApp penjual asli produk itu (format 62..., "" = lewat admin)
+   penjual: nama penjual asli ("" = tanpa label) */
 const PRODUK = [
-  { judul:"Melodi Onty",   harga:"IDR. 280k", kategori:"Anonym", gambar:"etalase1.jpg", audio:"etalase1.mp3", link:"" },
-  { judul:"Epam Old", harga:"IDR. 80k", kategori:"Jastip",       gambar:"etalase1.jpg", audio:"etalase2.mp3", link:"" },
-  { judul:"Alive tante V2", harga:"IDR. 110k", kategori:"Anonym", gambar:"etalase1.jpg", audio:"etalase3.mp3", link:"" },
-  { judul:"Thailand edit", harga:"IDR. Start 85k", kategori:"Jasa RMX",       gambar:"etalase1.jpg", audio:"etalase4.mp3", link:"" },
-  { judul:"Acc old pack", harga:"IDR. 100k", kategori:"Jastip", gambar:"etalase1.jpg", audio:"etalase5.mp3", link:"" },
-  { judul:"style jdm", harga:"IDR. 50k", kategori:"Jastip",       gambar:"etalase1.jpg", audio:"etalase6.mp3", link:"" },
-  { judul:"remake arxie", harga:"IDR. 50k", kategori:"Jastip", gambar:"etalase1.jpg", audio:"etalase7.mp3", link:"" },
-  { judul:"bootleg niru farijj", harga:"IDR. 50k", kategori:"Jastip",       gambar:"etalase1.jpg", audio:"etalase8.mp3", link:"" },
-  { judul:"bosil kompeng", harga:"IDR. 80k", kategori:"Jastip", gambar:"etalase1.jpg", audio:"etalase9.mp3", link:"" },
+  { judul:"Melodi Onty", harga:"IDR. 280k", kategori:"Anonym", gambar:"etalase1.jpg", audio:"etalase1.mp3", link:"", penjual:"", wa:"" },
+  { judul:"Epam Old", harga:"IDR. 80k", kategori:"Jastip", gambar:"etalase1.jpg", audio:"etalase2.mp3", link:"", penjual:"", wa:"" },
+  { judul:"Alive tante V2", harga:"IDR. 110k", kategori:"Anonym", gambar:"etalase1.jpg", audio:"etalase3.mp3", link:"", penjual:"", wa:"" },
+  { judul:"Thailand edit", harga:"IDR. Start 85k", kategori:"Jasa RMX", gambar:"etalase1.jpg", audio:"etalase4.mp3", link:"", penjual:"", wa:"" },
+  { judul:"Acc old pack", harga:"IDR. 100k", kategori:"Jastip", gambar:"etalase1.jpg", audio:"etalase5.mp3", link:"", penjual:"", wa:"" },
+  { judul:"style jdm", harga:"IDR. 50k", kategori:"Jastip", gambar:"etalase1.jpg", audio:"etalase6.mp3", link:"", penjual:"", wa:"" },
+  { judul:"remake arxie", harga:"IDR. 50k", kategori:"Jastip", gambar:"etalase1.jpg", audio:"etalase7.mp3", link:"", penjual:"", wa:"" },
+  { judul:"bootleg niru farijj", harga:"IDR. 50k", kategori:"Jastip", gambar:"etalase1.jpg", audio:"etalase8.mp3", link:"", penjual:"", wa:"" },
+  { judul:"bosil kompeng", harga:"IDR. 80k", kategori:"Jastip", gambar:"etalase1.jpg", audio:"etalase9.mp3", link:"", penjual:"", wa:"" },
+];
 
+/* Testimoni permanen (tampil untuk semua pengunjung). Contoh:
+   { nama:"Nama", teks:"Isi testimoni", foto:"testi1.jpg" } */
+const TESTI = [
 ];
 const KATEGORI = ["Semua","Anonym","Jastip","Jasa RMX"];
 /* ========================================= */
 
 const $ = (s) => document.querySelector(s);
-const wa = (t) => "https://wa.me/" + NOMOR_WA + (t ? "?text=" + encodeURIComponent(PESAN_WA + t) : "");
+const noWa = (n) => { n = String(n).replace(/\D/g, ""); return n.startsWith("0") ? "62" + n.slice(1) : n; };
+const waTo = (nomor, teks) => "https://wa.me/" + nomor + (teks ? "?text=" + encodeURIComponent(teks) : "");
+const wa = (t) => waTo(NOMOR_WA, t ? PESAN_WA + t : "");
 const PLAY = '<path d="M7 4.500v15l13-7.500z"/>', PAUSE = '<path d="M6 4h4.500v16H6zM13.500 4H18v16h-4.500z"/>';
 document.title = NAMA_TOKO;
 ["#logo","#fLogo","#fNama"].forEach((s) => $(s).textContent = NAMA_TOKO);
 $("#fWa").href = $("#fab").href = wa("");
 
-/* Slider */
+/* ---------- Penyimpanan lokal (IndexedDB) ---------- */
+let DB = null, LOKAL = [];
+function bukaDB() {
+  return new Promise((res) => {
+    try {
+      const r = indexedDB.open("flm-resale", 1);
+      r.onupgradeneeded = () => r.result.createObjectStore("it", { keyPath: "id" });
+      r.onsuccess = () => res(r.result);
+      r.onerror = () => res(null);
+    } catch (e) { res(null); }
+  });
+}
+const dbAll = () => new Promise((res) => { if (!DB) return res([]); const q = DB.transaction("it").objectStore("it").getAll(); q.onsuccess = () => res(q.result); q.onerror = () => res([]); });
+const dbPut = (o) => new Promise((res) => { if (!DB) return res(); const t = DB.transaction("it", "readwrite"); t.objectStore("it").put(o); t.oncomplete = res; t.onerror = res; });
+const dbDel = (id) => new Promise((res) => { if (!DB) return res(); const t = DB.transaction("it", "readwrite"); t.objectStore("it").delete(id); t.oncomplete = res; t.onerror = res; });
+
+/* perkecil foto agar hemat ruang */
+function kecil(file, maks = 900) {
+  return new Promise((res) => {
+    const im = new Image(), u = URL.createObjectURL(file);
+    im.onload = () => {
+      const k = Math.min(1, maks / Math.max(im.width, im.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+      c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+      c.toBlob((b) => { URL.revokeObjectURL(u); res(b || file); }, "image/jpeg", .82);
+    };
+    im.onerror = () => { URL.revokeObjectURL(u); res(file); };
+    im.src = u;
+  });
+}
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const penjual = () => { try { return JSON.parse(localStorage.getItem("flm-penjual")); } catch (e) { return null; } };
+
+function semuaProduk() {
+  const lokal = LOKAL.filter((x) => x.tipe === "produk").sort((a, b) => b.waktu - a.waktu).map((x) => ({
+    judul: x.judul, harga: x.harga, kategori: x.kategori, link: "", penjual: x.penjual, wa: x.wa,
+    gambar: x.foto ? URL.createObjectURL(x.foto) : "", audio: x.audio ? URL.createObjectURL(x.audio) : ""
+  }));
+  return lokal.concat(PRODUK);
+}
+
+/* ---------- Slider ---------- */
 let sl = 0, timer;
 SLIDES.forEach((s, i) => {
   const d = document.createElement("div");
@@ -175,50 +291,139 @@ function mulai() {
 }
 go(0); mulai();
 
-/* Kategori + produk */
-let filter = "Semua", aktif = null;
+/* ---------- Kategori + produk (maks 4, tombol lihat lainnya) ---------- */
+let filter = "Semua", aktif = null, tampil = PER_HALAMAN, DAFTAR = [];
 function kategori() {
   $("#kat").innerHTML = "";
   KATEGORI.forEach((k) => {
-    const n = k === "Semua" ? PRODUK.length : PRODUK.filter((p) => p.kategori === k).length;
+    const n = k === "Semua" ? DAFTAR.length : DAFTAR.filter((p) => p.kategori === k).length;
     const b = document.createElement("button");
     b.setAttribute("aria-pressed", k === filter);
     b.innerHTML = "<b></b><span></span>";
     b.querySelector("b").textContent = k;
     b.querySelector("span").textContent = n + " produk";
-    b.onclick = () => { filter = k; kategori(); grid(); };
+    b.onclick = () => { filter = k; tampil = PER_HALAMAN; kategori(); grid(); };
     $("#kat").appendChild(b);
   });
 }
 function grid() {
-  if (aktif) aktif.pause();
-  $("#grid").innerHTML = "";
-  PRODUK.filter((p) => filter === "Semua" || p.kategori === filter).forEach((p) => {
+  if (aktif) { aktif.pause(); aktif = null; }
+  $("#grid").innerHTML = ""; $("#more").innerHTML = "";
+  const list = DAFTAR.filter((p) => filter === "Semua" || p.kategori === filter);
+  if (!list.length) { $("#grid").innerHTML = '<div class="kosong">Belum ada produk di kategori ini.</div>'; return; }
+  list.slice(0, tampil).forEach((p) => {
     const c = document.createElement("article");
     c.className = "p";
-    c.innerHTML = '<div class="th"></div><h4></h4><span class="tag"></span>' +
+    c.innerHTML = '<div class="th"></div><h4></h4><span class="asli" hidden></span><span class="tag"></span>' +
       '<div class="pl"><button type="button"><svg viewBox="0 0 24 24">' + PLAY + '</svg></button><div class="bar"><i></i></div></div>' +
-      '<div class="hrg"></div><a class="beli" target="_blank" rel="noopener">Beli Seakarang</a>';
+      '<div class="hrg"></div><div class="acts"><a class="beli" target="_blank" rel="noopener">Beli Sekarang</a><a class="chat" target="_blank" rel="noopener">Chat Penjual Asli</a></div>';
     const th = c.querySelector(".th");
-    if (p.gambar) { const im = document.createElement("img"); im.src = p.gambar; im.alt = p.judul; th.appendChild(im); } else th.textContent = " ";
+    if (p.gambar) { const im = document.createElement("img"); im.src = p.gambar; im.alt = p.judul; im.loading = "lazy"; th.appendChild(im); } else th.textContent = " ";
     c.querySelector("h4").textContent = p.judul;
     c.querySelector(".tag").textContent = p.kategori;
     c.querySelector(".hrg").textContent = p.harga;
+    if (p.penjual) { const a = c.querySelector(".asli"); a.hidden = false; a.textContent = "✔ Penjual Asli: " + p.penjual; }
+    /* beli: lewat admin; chat: langsung ke penjual asli jika ada nomornya */
     c.querySelector(".beli").href = p.link || wa(p.judul);
+    c.querySelector(".chat").href = p.wa
+      ? waTo(p.wa, "Halo kak " + (p.penjual || "") + ", saya mau tanya produk " + p.judul)
+      : waTo(NOMOR_WA, "Halo admin, saya mau chat penjual asli produk " + p.judul);
 
-    const au = new Audio(p.audio); au.preload = "none";
-    const btn = c.querySelector("button"), ik = btn.querySelector("svg"), bar = c.querySelector(".bar"), isi = bar.querySelector("i");
-    btn.setAttribute("aria-label", "Putar " + p.judul);
-    btn.onclick = () => { if (au.paused) { if (aktif && aktif !== au) aktif.pause(); aktif = au; au.play(); } else au.pause(); };
-    au.onplay = () => ik.innerHTML = PAUSE;
-    au.onpause = () => ik.innerHTML = PLAY;
-    au.onended = () => { au.currentTime = 0; };
-    au.ontimeupdate = () => { isi.style.transform = "scaleX(" + (au.duration ? au.currentTime / au.duration : 0) + ")"; };
-    bar.onclick = (e) => { if (au.duration) { const r = bar.getBoundingClientRect(); au.currentTime = ((e.clientX - r.left) / r.width) * au.duration; } };
+    if (!p.audio) { c.querySelector(".pl").hidden = true; }
+    else {
+      const au = new Audio(p.audio); au.preload = "none";
+      const btn = c.querySelector("button"), ik = btn.querySelector("svg"), bar = c.querySelector(".bar"), isi = bar.querySelector("i");
+      btn.setAttribute("aria-label", "Putar " + p.judul);
+      btn.onclick = () => { if (au.paused) { if (aktif && aktif !== au) aktif.pause(); aktif = au; au.play(); } else au.pause(); };
+      au.onplay = () => ik.innerHTML = PAUSE;
+      au.onpause = () => ik.innerHTML = PLAY;
+      au.onended = () => { au.currentTime = 0; };
+      au.ontimeupdate = () => { isi.style.transform = "scaleX(" + (au.duration ? au.currentTime / au.duration : 0) + ")"; };
+      bar.onclick = (e) => { if (au.duration) { const r = bar.getBoundingClientRect(); au.currentTime = ((e.clientX - r.left) / r.width) * au.duration; } };
+    }
     $("#grid").appendChild(c);
   });
+  if (list.length > tampil) {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = "Lihat lainnya (" + (list.length - tampil) + ")";
+    b.onclick = () => { tampil += PER_HALAMAN; grid(); };
+    $("#more").appendChild(b);
+  } else if (list.length > PER_HALAMAN) {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = "Tampilkan lebih sedikit";
+    b.onclick = () => { tampil = PER_HALAMAN; grid(); $("#produk").scrollIntoView(); };
+    $("#more").appendChild(b);
+  }
 }
-kategori(); grid();
+
+/* ---------- Testimoni ---------- */
+function testimoni() {
+  const box = $("#tgrid"); box.innerHTML = "";
+  const lokal = LOKAL.filter((x) => x.tipe === "testi").sort((a, b) => b.waktu - a.waktu)
+    .map((x) => ({ nama: x.nama, teks: x.teks, foto: x.foto ? URL.createObjectURL(x.foto) : "" }));
+  const semua = lokal.concat(TESTI);
+  if (!semua.length) { box.innerHTML = '<div class="kosong">Belum ada testimoni. Jadilah yang pertama!</div>'; return; }
+  semua.forEach((t) => {
+    const c = document.createElement("article");
+    c.className = "tc";
+    c.innerHTML = (t.foto ? '<img alt="" loading="lazy">' : "") + "<div><b></b><span></span></div>";
+    if (t.foto) { const im = c.querySelector("img"); im.src = t.foto; im.alt = "Testimoni " + t.nama; }
+    c.querySelector("b").textContent = t.nama;
+    c.querySelector("span").textContent = t.teks;
+    box.appendChild(c);
+  });
+}
+$("#tform").onsubmit = async (e) => {
+  e.preventDefault();
+  const f = e.target, d = new FormData(f), file = d.get("foto");
+  await dbPut({ id: uid(), tipe: "testi", waktu: Date.now(), nama: d.get("nama").trim(), teks: d.get("teks").trim(), foto: await kecil(file) });
+  LOKAL = await dbAll(); f.reset(); testimoni();
+};
+
+/* ---------- Menu penjual asli ---------- */
+function panelPenjual() {
+  const p = penjual();
+  $("#pbox").hidden = !p;
+  if (!p) return;
+  const f = $("#pform");
+  f.nama.value = p.nama; f.wa.value = p.wa;
+  $("#pnama").textContent = "— " + p.nama;
+  const m = $("#mine"); m.innerHTML = "";
+  LOKAL.filter((x) => x.tipe === "produk" && x.wa === p.wa).forEach((x) => {
+    const r = document.createElement("div");
+    r.innerHTML = "<span></span><button type=\"button\">Hapus</button>";
+    r.querySelector("span").textContent = x.judul + " · " + x.harga + " · " + x.kategori;
+    r.querySelector("button").onclick = async () => { await dbDel(x.id); await muat(); };
+    m.appendChild(r);
+  });
+}
+$("#pform").onsubmit = (e) => {
+  e.preventDefault();
+  const d = new FormData(e.target), nomor = noWa(d.get("wa"));
+  if (nomor.length < 9) { alert("Nomor WhatsApp tidak valid."); return; }
+  try { localStorage.setItem("flm-penjual", JSON.stringify({ nama: d.get("nama").trim(), wa: nomor })); } catch (x) {}
+  panelPenjual();
+  $("#pbox").scrollIntoView({ behavior: "smooth" });
+};
+$("#prodform").onsubmit = async (e) => {
+  e.preventDefault();
+  const p = penjual(); if (!p) return;
+  const f = e.target, d = new FormData(f), au = d.get("audio");
+  await dbPut({
+    id: uid(), tipe: "produk", waktu: Date.now(), judul: d.get("judul").trim(), harga: d.get("harga").trim(),
+    kategori: d.get("kategori"), penjual: p.nama, wa: p.wa,
+    foto: await kecil(d.get("foto")), audio: au && au.size ? au : null
+  });
+  f.reset(); await muat();
+};
+
+/* ---------- Muat ulang semua ---------- */
+async function muat() {
+  LOKAL = await dbAll();
+  DAFTAR = semuaProduk();
+  kategori(); grid(); testimoni(); panelPenjual();
+}
+(async () => { DB = await bukaDB(); await muat(); })();
 </script>
 </body>
 </html>
