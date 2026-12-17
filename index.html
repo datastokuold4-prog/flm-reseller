@@ -838,7 +838,7 @@ function tabPenjual(el) {
         h("button", { class: "pbtn sm alt", type: "button", onclick: async () => {
           const r = await SB.from("profiles").update({ aktif: !x.aktif }).eq("id", x.id);
           if (r.error) alert("Gagal: " + r.error.message); else isi();
-        } }, x.aktif ? "Aktifkan")))));
+        } }, x.aktif ? ""Aktifkan")))));
   }
   isi();
 }
