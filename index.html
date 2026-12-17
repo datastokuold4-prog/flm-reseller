@@ -109,6 +109,10 @@ dialog::backdrop{background:rgba(4,25,32,.35);backdrop-filter:blur(5px)}
 .note-actions button{border:0;border-radius:99px;padding:10px 16px;background:linear-gradient(120deg,#4ac9dd,#4a9fcb);color:#062e39;font-weight:800;cursor:pointer}
 .note-actions .secondary{background:rgba(120,170,185,.2);color:inherit}
 .note-hint{font-size:.74rem;color:var(--mut);line-height:1.5}
+.info-sections{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:34px 0 28px}
+.info-card{padding:20px 21px;border-radius:22px;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);background:rgba(255,255,255,.48);border:1px solid rgba(255,255,255,.62);box-shadow:0 10px 30px rgba(40,90,110,.07)}
+.info-card h3{margin:0 0 9px;font-size:1rem;color:var(--ink,#12313b)}
+.info-card p{margin:0;color:var(--mut,#58717a);font-size:.88rem;line-height:1.7}
 .equalizer{height:22px;display:flex;align-items:center;gap:3px;margin-left:2px;opacity:0;transition:opacity .2s}
 .equalizer i{display:block;width:3px;height:5px;border-radius:4px;background:linear-gradient(#4ac9dd,#6a9fdb)}
 .is-playing .equalizer{opacity:1}
@@ -129,8 +133,23 @@ dialog::backdrop{background:rgba(4,25,32,.35);backdrop-filter:blur(5px)}
  <div class="search-box"><input type="search" id="cari" placeholder="Cari produk atau kategori..." aria-label="Cari produk"></div>
  <h3 class="t" id="produk">Semua produk</h3>
  <div class="grid" id="grid"></div><div class="more" id="more"></div>
+
+ <section class="info-sections" aria-label="Informasi toko">
+  <article class="info-card glass">
+   <h3>Preview dulu</h3>
+   <p>Putar audio di tiap produk sebelum membeli.</p>
+  </article>
+  <article class="info-card glass">
+   <h3>Anonym &amp; Jastip</h3>
+   <p>Kami menghargai privasi anda sebagai penjual untuk tidak dikenali &amp; mengapresiasi bagi yang menitipkan produknya. Jastip bisa dibeli langsung dari penjual tanpa melalui admin &amp; bisa melalui admin jika anda memiliki keraguan produk tersebut.</p>
+  </article>
+  <article class="info-card glass">
+   <h3>Order lewat WhatsApp &amp; Ketentuan</h3>
+   <p>Tekan tombol beli, pesan otomatis terisi. Produk dikirim langsung dari penjual, bisa dikirim dari admin jika penjual berkenan. Produk tidak sesuai bisa banding dan mendapat pengembalian dana yang sesuai (Sistem Admin).</p>
+  </article>
+ </section>
 </main>
-<footer><div class="wrap"><strong>RESALE FLM / JASTIP</strong><p>Tempat jual / beli FLM. Dengarkan preview sebelum membeli. Hubungi kami lewat WhatsApp untuk order dan pertanyaan.</p><p><a id="fWa" href="#" target="_blank" rel="noopener">Chat WhatsApp</a></p>© 2027 RESALE FLM / JASTIP</div></footer>
+<footer><div class="wrap"><strong>RESALE FLM / JASTIP</strong><p>Tempat jual / beli FLM. Hubungi kami lewat WhatsApp untuk order dan pertanyaan.</p><p><a id="fWa" href="#" target="_blank" rel="noopener">Chat WhatsApp</a></p>© 2027</div></footer>
 
 <dialog id="dnotes">
  <div class="dh"><span>Catatan Etalase</span><button type="button" id="closeNotes" aria-label="Tutup">×</button></div>
