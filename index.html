@@ -1,3 +1,11 @@
+Berikut pembaruan pada kode `index (4).html` sesuai permintaanmu:
+
+1. **Warna dasar Aqua Splash & Putih**: Seluruh palet warna tema terang diubah ke nuansa Aqua Splash (`#00b4d8`, `#0096c7`, `#e6f9fc`, `#b8eef7`) dengan latar putih bersih (`#ffffff`), termasuk mode gelap yang disesuaikan ke nuansa aqua gelap.
+2. **Menu Penjual Asli dihapus**: Dihapus dari navigasi atas, daftar kategori, dan kotak informasi.
+3. **Login Admin khusus di bagian Komunitas**: Saat membuka tab/kategori **Komunitas**, muncul tombol **Login Admin**. Login hanya menggunakan key **`097867`** (berjalan lokal di browser via `localStorage`, tidak perlu mengisi Supabase).
+4. **Akses penuh Admin untuk setiap etalase**: Setelah login, tombol **Tambah Produk / Postingan**, **Edit**, dan **Hapus** muncul di semua kategori etalase (Anonym, Jastip, Jasa RMX) maupun Komunitas. Perubahan langsung tersimpan di `localStorage` browser.
+
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -5,20 +13,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FLM Resale Ori/KW</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{
-  --bg:#fffaf5;--card:#ffffff;--soft:#fff0e3;--line:#f2d2b5;
-  --pri:#f28c28;--pri2:#d96b12;--onpri:#ffffff;--sage:#ffc27f;
-  --txt:#34271f;--mut:#806b5c;--track:rgba(242,140,40,.24);
-  --hbg:#f28c28;--htx:#ffffff;--info:#d96b12;--infotx:#ffffff;--shadow:rgba(110,65,25,.09);
+  --bg:#ffffff;--card:#ffffff;--soft:#e6f9fc;--line:#b8eef7;
+  --pri:#00b4d8;--pri2:#0096c7;--onpri:#ffffff;--sage:#90e0ef;
+  --txt:#0d2b36;--mut:#527a88;--track:rgba(0,180,216,.22);
+  --hbg:#00b4d8;--htx:#ffffff;--info:#0096c7;--infotx:#ffffff;--shadow:rgba(0,120,150,.10);
   color-scheme:light;
 }
 :root[data-theme=dark]{
-  --bg:#1f1914;--card:#2b2119;--soft:#39291d;--line:#59402d;
-  --pri:#ff9b3d;--pri2:#ffb66f;--onpri:#24170e;--sage:#a9652c;
-  --txt:#fff0e3;--mut:#c6a990;--track:rgba(255,155,61,.28);
-  --hbg:#392316;--htx:#fff0e3;--info:#4a2b17;--infotx:#ffe2c6;--shadow:rgba(0,0,0,.35);
+  --bg:#0b1f26;--card:#102b35;--soft:#143a47;--line:#1f5668;
+  --pri:#2ec4e6;--pri2:#66d9f2;--onpri:#072029;--sage:#165466;
+  --txt:#e8f9fc;--mut:#90bfc9;--track:rgba(46,196,230,.28);
+  --hbg:#0f3340;--htx:#e8f9fc;--info:#0c2a35;--infotx:#cdf3fa;--shadow:rgba(0,0,0,.38);
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -44,18 +51,18 @@ nav a{text-decoration:none}nav a:hover{text-decoration:underline}
 .hero{position:relative;margin:18px 0;border-radius:24px;overflow:hidden;min-height:260px}
 .slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:28px;opacity:0;visibility:hidden;transition:opacity .5s}
 .slide.on{opacity:1;visibility:visible;position:relative;min-height:260px}
-.s1{background:linear-gradient(120deg,#ffad5c,#e87518);color:#ffffff}
+.s1{background:linear-gradient(120deg,#48cae4,#0096c7);color:#ffffff}
 .s2{background:var(--card);color:var(--txt);border:2px solid var(--pri);border-radius:24px}
-.s3{background:linear-gradient(120deg,#c9651b,#8f4215);color:#ffffff}
-:root[data-theme=dark] .s3{background:linear-gradient(120deg,#6f391b,#432313)}
+.s3{background:linear-gradient(120deg,#00b4d8,#00779e);color:#ffffff}
+:root[data-theme=dark] .s3{background:linear-gradient(120deg,#124a5e,#092c38)}
 .slide h2{margin:0 0 10px;font-size:clamp(1.4rem,6vw,2.2rem);line-height:1.1;font-weight:800}
 .slide p{margin:0 0 18px;max-width:34ch;font-weight:500;line-height:1.5}
-.btn{display:inline-block;background:#ffffff;color:#d96b12;text-decoration:none;font-weight:700;font-size:.9rem;padding:12px 20px;border-radius:99px}
+.btn{display:inline-block;background:#ffffff;color:#00779e;text-decoration:none;font-weight:700;font-size:.9rem;padding:12px 20px;border-radius:99px}
 .s2 .btn{background:var(--pri);color:var(--onpri)}
-.s3 .btn{background:#ffffff;color:#b95712}
+.s3 .btn{background:#ffffff;color:#00779e}
 .slide img{width:clamp(110px,34%,220px);aspect-ratio:1/1;object-fit:cover;border-radius:20px}
 .dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:8px;z-index:2}
-.dots button{all:unset;cursor:pointer;width:10px;height:10px;border-radius:50%;background:rgba(128,128,128,.55)}
+.dots button{all:unset;cursor:pointer;width:10px;height:10px;border-radius:50%;background:rgba(128,128,128,.45)}
 .dots button[aria-current=true]{background:var(--pri);width:24px;border-radius:99px}
 
 h3.t{font-size:1.25rem;font-weight:800;margin:26px 0 14px;color:var(--pri2)}
@@ -63,7 +70,7 @@ h3.t{font-size:1.25rem;font-weight:800;margin:26px 0 14px;color:var(--pri2)}
 .kat button{all:unset;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-weight:700;font-size:.8rem;color:var(--txt)}
 .kat button span{color:var(--mut);font-weight:500;margin-left:6px;font-size:.72rem}
 .kat button[aria-pressed=true]{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
-.kat button[aria-pressed=true] span{color:var(--onpri);opacity:.8}
+.kat button[aria-pressed=true] span{color:var(--onpri);opacity:.85}
 .kat button:focus-visible{outline:2px solid var(--pri);outline-offset:3px}
 
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
@@ -73,7 +80,6 @@ h3.t{font-size:1.25rem;font-weight:800;margin:26px 0 14px;color:var(--pri2)}
 .th img{width:100%;height:100%;object-fit:cover;display:block}
 .p h4{margin:0;font-size:.9rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;line-height:1.3}
 .tag{font-size:.7rem;color:var(--mut);font-weight:500}
-.asli{display:inline-block;background:var(--pri);color:var(--onpri);font-size:.65rem;font-weight:700;padding:3px 8px;border-radius:99px;align-self:flex-start}
 .pl{display:flex;align-items:center;gap:8px}
 .pl button{all:unset;cursor:pointer;width:26px;height:26px;display:grid;place-items:center;flex:none}
 .pl svg{width:22px;height:22px;fill:var(--pri)}
@@ -133,15 +139,7 @@ h4{margin:0 0 10px}
 .row img.mini{width:56px;height:56px;border-radius:10px;object-fit:cover;flex:none;background:var(--soft)}
 .row .inf{flex:1;min-width:0;font-size:.85rem;line-height:1.5}
 .row .inf b{display:block;overflow-wrap:anywhere}
-.row .inf audio{width:100%;height:32px;margin-top:6px}
 .row .bt{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.chip{display:inline-block;font-size:.68rem;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--soft);color:var(--mut)}
-.chip.pending{background:rgba(201,162,39,.2);color:#8a6a00}
-.chip.approved{background:rgba(95,125,92,.22);color:var(--pri2)}
-.chip.rejected{background:rgba(181,97,79,.2);color:#a24a38}
-:root[data-theme=dark] .chip.pending{color:#e5c76b}
-:root[data-theme=dark] .chip.rejected{color:#e08b78}
-.cred{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:.85rem;line-height:1.7;margin-top:10px;overflow-wrap:anywhere}
 
 .bdg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:40px}
 .bdg div{border:1px solid var(--line);border-radius:18px;padding:16px;background:var(--card)}
@@ -149,7 +147,7 @@ h4{margin:0 0 10px}
 .bdg span{color:var(--mut);font-size:.85rem;line-height:1.5}
 
 footer{margin-top:48px;background:var(--info);color:var(--infotx);padding:30px 0 calc(90px + env(safe-area-inset-bottom,0px))}
-footer p{opacity:.85;font-size:.85rem;line-height:1.6;margin:6px 0}
+footer p{opacity:.9;font-size:.85rem;line-height:1.6;margin:6px 0}
 footer a{font-weight:700}
 .fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.35);z-index:30}
 .fab svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -157,7 +155,7 @@ footer a{font-weight:700}
 </style>
 <script>
 (function(){var t=null;try{t=localStorage.getItem("flm-tema")}catch(e){}
-if(!t)t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";
+if(!t)t="light";
 document.documentElement.dataset.theme=t})();
 </script>
 </head>
@@ -167,7 +165,6 @@ document.documentElement.dataset.theme=t})();
   <a class="logo" href="#" id="logo"></a>
   <nav>
     <a href="#produk" data-kat="Semua">Produk</a>
-    <a href="#produk" data-kat="Penjual Asli">Penjual Asli</a>
     <a href="#produk" data-kat="Komunitas">Komunitas</a>
     <a href="#info">Cara order</a>
     <a href="#kontak">Kontak</a>
@@ -188,7 +185,6 @@ document.documentElement.dataset.theme=t})();
   <div class="bdg" id="info">
     <div><b>Preview dulu</b><span>Putar audio di tiap produk sebelum membeli.</span></div>
     <div><b>Anonym &amp; Jastip</b><span>Kami menghargai privasi anda sebagai penjual untuk tidak dikenali &amp; mengapresiasi bagi yang menitipkan produknya. Jastip bisa dibeli langsung dari penjual tanpa melalui admin &amp; bisa melalui admin jika anda memiliki keraguan produk tersebut.</span></div>
-    <div><b>Penjual Asli</b><span>Akun penjual asli dibuat oleh admin. Setiap produk mereka diperiksa dan disetujui admin dulu sebelum tampil. Tombol "Chat Penjual Asli" membuka WhatsApp penjual langsung.</span></div>
     <div><b>Order lewat WhatsApp &amp; Ketentuan</b><span>Tekan tombol beli, pesan otomatis terisi. Produk dikirim langsung dari penjual, bisa dikirim dari admin jika penjual berkenan. Produk tidak sesuai bisa banding dan mendapat pengembalian dana yang sesuai (Sistem Admin).</span></div>
   </div>
 </main>
@@ -205,27 +201,17 @@ document.documentElement.dataset.theme=t})();
 </a>
 
 <dialog id="dlogin">
-  <div class="dh"><b>Masuk</b><button type="button" aria-label="Tutup" data-close>×</button></div>
+  <div class="dh"><b>Login Admin</b><button type="button" aria-label="Tutup" data-close>×</button></div>
   <div class="db">
-    <div class="warn" id="lwarn" hidden></div>
-    <div class="tabs">
-      <button type="button" id="tpj" aria-pressed="true">Penjual Asli</button>
-      <button type="button" id="tad" aria-pressed="false">Admin</button>
-    </div>
-    <form class="f" id="lform">
-      <label class="full">Username<input name="user" required autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20"></label>
-      <label class="full">Password<input name="pw" type="password" required autocomplete="current-password"></label>
-      <div class="full"><button class="pbtn" type="submit">Masuk</button></div>
-    </form>
-    <form class="f" id="aform" hidden>
-      <label class="full">Key privat admin<input name="key" type="password" required autocomplete="current-password"></label>
+    <form class="f" id="aform">
+      <label class="full">Key Admin<input name="key" type="password" required placeholder="Masukkan key admin" autocomplete="off"></label>
       <div class="full"><button class="pbtn" type="submit">Masuk sebagai admin</button></div>
     </form>
-    <p class="note" id="lnote">Akun penjual dibuat oleh admin. Belum punya akun? Hubungi admin lewat WhatsApp.</p>
+    <p class="note">Masukkan key admin untuk menambah, mengedit, atau menghapus setiap etalase produk dan postingan komunitas.</p>
   </div>
 </dialog>
 <dialog id="dpanel">
-  <div class="dh"><b id="ptitle">Panel</b><button type="button" aria-label="Tutup" data-close>×</button></div>
+  <div class="dh"><b id="ptitle">Panel Admin</b><button type="button" aria-label="Tutup" data-close>×</button></div>
   <div class="db" id="pbody"></div>
 </dialog>
 <dialog id="dlight"><img alt="" id="limg"></dialog>
@@ -233,17 +219,10 @@ document.documentElement.dataset.theme=t})();
 <script>
 /* ============ UBAH BAGIAN INI ============ */
 const NAMA_TOKO = "RESALE FLM / JASTIP";
-const NOMOR_WA  = "6285113287680";          // nomor admin: 62 + nomor tanpa 0 di depan
-const PESAN_WA  = "Halo, saya mau beli ";    // nama produk ditambahkan otomatis
-const PER_HALAMAN = 4;                       // maksimal kartu tampil per tahap
-
-/* Isi dari Supabase (lihat panduan). Kosong = fitur akun, admin, dan komunitas belum aktif */
-const SUPABASE_URL = "https://abcdxyz7.supabase.co";   // contoh: "https://abcdxyz.supabase.co"
-const SUPABASE_KEY = "0978";   // anon public key
-
-/* Email akun admin di Supabase. Boleh diganti apa saja, asal SAMA dengan yang dibuat di Supabase.
-   Password akun itu = KEY PRIVAT kamu. */
-const ADMIN_EMAIL  = "admin0978@flm-resale.example.com";
+const NOMOR_WA  = "6285113287680";
+const PESAN_WA  = "Halo, saya mau beli ";
+const PER_HALAMAN = 4;
+const ADMIN_KEY = "097867";
 
 const SLIDES = [
   { kelas:"s1", judul:"Resale FLM", teks:"Dengarkan preview, pilih yang cocok, order lewat WhatsApp.", tombol:"Lihat produk", href:"#produk", gambar:"" },
@@ -252,28 +231,22 @@ const SLIDES = [
   { kelas:"s3", judul:"Note", teks:"Jangan lupa pakai admin untuk pembelian produk.", tombol:"Chat sekarang", href:"WA:", gambar:"" },
 ];
 
-/* Produk bawaan. Tampil hanya kalau Supabase belum diisi.
-   Kalau sudah aktif: Panel Admin > Produk > "Impor produk bawaan" memindahkannya ke database,
-   setelah itu semua dikelola lewat web (tambah / edit / hapus). */
-const PRODUK = [
-  { judul:"Melodi Onty", harga:"IDR. 280k", kategori:"Anonym", gambar:"etalase1.jpg", audio:"etalase1.mp3", link:"" },
-  { judul:"Epam Old", harga:"IDR. 80k", kategori:"Jastip", gambar:"etalase1.jpg", audio:"etalase2.mp3", link:"" },
-  { judul:"Alive tante V2", harga:"IDR. 110k", kategori:"Anonym", gambar:"etalase1.jpg", audio:"etalase3.mp3", link:"" },
-  { judul:"Thailand edit", harga:"IDR. Start 85k", kategori:"Jasa RMX", gambar:"etalase1.jpg", audio:"etalase4.mp3", link:"" },
-  { judul:"Acc old pack", harga:"IDR. 100k", kategori:"Jastip", gambar:"etalase1.jpg", audio:"etalase5.mp3", link:"" },
-  { judul:"style jdm", harga:"IDR. 50k", kategori:"Jastip", gambar:"etalase1.jpg", audio:"etalase6.mp3", link:"" },
-  { judul:"remake arxie", harga:"IDR. 50k", kategori:"Jastip", gambar:"etalase1.jpg", audio:"etalase7.mp3", link:"" },
-  { judul:"bootleg niru farijj", harga:"IDR. 50k", kategori:"Jastip", gambar:"etalase1.jpg", audio:"etalase8.mp3", link:"" },
-  { judul:"bosil kompeng", harga:"IDR. 80k", kategori:"Jastip", gambar:"etalase1.jpg", audio:"etalase9.mp3", link:"" },
+const PRODUK_AWAL = [
+  { id:"p1", judul:"Melodi Onty", harga:"IDR. 280k", kategori:"Anonym", gambar:"etalase1.jpg", audio:"etalase1.mp3", link:"" },
+  { id:"p2", judul:"Epam Old", harga:"IDR. 80k", kategori:"Jastip", gambar:"etalase1.jpg", audio:"etalase2.mp3", link:"" },
+  { id:"p3", judul:"Alive tante V2", harga:"IDR. 110k", kategori:"Anonym", gambar:"etalase1.jpg", audio:"etalase3.mp3", link:"" },
+  { id:"p4", judul:"Thailand edit", harga:"IDR. Start 85k", kategori:"Jasa RMX", gambar:"etalase1.jpg", audio:"etalase4.mp3", link:"" },
+  { id:"p5", judul:"Acc old pack", harga:"IDR. 100k", kategori:"Jastip", gambar:"etalase1.jpg", audio:"etalase5.mp3", link:"" },
+  { id:"p6", judul:"style jdm", harga:"IDR. 50k", kategori:"Jastip", gambar:"etalase1.jpg", audio:"etalase6.mp3", link:"" },
+  { id:"p7", judul:"remake arxie", harga:"IDR. 50k", kategori:"Jastip", gambar:"etalase1.jpg", audio:"etalase7.mp3", link:"" },
+  { id:"p8", judul:"bootleg niru farijj", harga:"IDR. 50k", kategori:"Jastip", gambar:"etalase1.jpg", audio:"etalase8.mp3", link:"" },
+  { id:"p9", judul:"bosil kompeng", harga:"IDR. 80k", kategori:"Jastip", gambar:"etalase1.jpg", audio:"etalase9.mp3", link:"" },
 ];
-const KATEGORI = ["Semua","Anonym","Jastip","Jasa RMX","Penjual Asli","Komunitas"];
+const KATEGORI = ["Semua","Anonym","Jastip","Jasa RMX","Komunitas"];
+const KATEGORI_PRODUK = ["Anonym","Jastip","Jasa RMX"];
 /* ========================================= */
 
-const DOMAIN_USER = "@penjual.flm-resale.example.com"; // username penjual dipetakan ke email ini (tidak ada email yang dikirim)
-const MAX_AUDIO = 10 * 1048576, MAX_VIDEO = 40 * 1048576;
-
 const $ = (s) => document.querySelector(s);
-const noWa = (n) => { n = String(n || "").replace(/\D/g, ""); return n.startsWith("0") ? "62" + n.slice(1) : n; };
 const waTo = (nomor, teks) => "https://wa.me/" + nomor + (teks ? "?text=" + encodeURIComponent(teks) : "");
 const wa = (t) => waTo(NOMOR_WA, t ? PESAN_WA + t : "");
 const aman = (u) => (/^https?:\/\//i.test(u || "") ? u : "");
@@ -297,11 +270,37 @@ function h(tag, attrs = {}, ...kids) {
 const fld = (label, input, full) => h("label", { class: full ? "full" : "" }, label, input);
 const pilihan = (name, opsi, nilai) => h("select", { name }, opsi.map((o) => h("option", { value: o, selected: o === nilai }, o)));
 
-/* ---------- Supabase & sesi ---------- */
-const ADA_BACKEND = !!(SUPABASE_URL && SUPABASE_KEY && window.supabase);
-const SB = ADA_BACKEND ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
-let ME = null;
-const isAdmin = () => !!(ME && ME.role === "admin");
+/* ---------- Penyimpanan Lokal ---------- */
+const LS_PRODUK = "flm_produk_v2";
+const LS_POSTS  = "flm_posts_v2";
+const LS_ADMIN  = "flm_admin_login";
+
+function loadProduk() {
+  try {
+    const raw = localStorage.getItem(LS_PRODUK);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return PRODUK_AWAL.map((p) => Object.assign({}, p));
+}
+function saveProduk(list) {
+  try { localStorage.setItem(LS_PRODUK, JSON.stringify(list)); }
+  catch (e) { alert("Penyimpanan browser penuh. Gunakan URL gambar/audio atau file yang lebih kecil."); }
+}
+function loadPosts() {
+  try {
+    const raw = localStorage.getItem(LS_POSTS);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return [];
+}
+function savePosts(list) {
+  try { localStorage.setItem(LS_POSTS, JSON.stringify(list)); }
+  catch (e) { alert("Penyimpanan browser penuh. Gunakan gambar yang lebih kecil atau URL."); }
+}
+
+let isAdminState = false;
+try { isAdminState = localStorage.getItem(LS_ADMIN) === "1"; } catch (e) {}
+const isAdmin = () => isAdminState;
 
 /* ---------- Tema ---------- */
 const gelap = () => document.documentElement.dataset.theme === "dark";
@@ -314,9 +313,12 @@ function ganti() {
 function headerAkun() {
   const k = $("#akun"); k.innerHTML = "";
   k.append(h("button", { class: "hb ic", type: "button", "aria-label": gelap() ? "Ganti ke mode terang" : "Ganti ke mode gelap", onclick: ganti }, gelap() ? "☀" : "☾"));
-  if (ME) k.append(
-    h("button", { class: "hb", type: "button", onclick: () => bukaPanel() }, isAdmin() ? "Panel Admin" : "Panel Saya"),
-    h("button", { class: "hb g", type: "button", onclick: keluar }, "Keluar"));
+  if (isAdmin()) {
+    k.append(
+      h("button", { class: "hb", type: "button", onclick: () => bukaPanel() }, "Panel Admin"),
+      h("button", { class: "hb g", type: "button", onclick: keluar }, "Keluar")
+    );
+  }
   sbar();
 }
 
@@ -350,7 +352,7 @@ function mulai() {
 go(0); mulai();
 
 /* ---------- Etalase publik ---------- */
-let filter = "Semua", aktif = null, tampil = PER_HALAMAN, DAFTAR = [], POSTS = [];
+let filter = "Semua", aktif = null, tampil = PER_HALAMAN, DAFTAR = loadProduk(), POSTS = loadPosts();
 
 function kategori() {
   $("#kat").innerHTML = "";
@@ -378,12 +380,15 @@ function sbar() {
   const b = $("#sbar"); b.innerHTML = "";
   let isi = null;
   if (isAdmin()) {
-    isi = [h("span", {}, "Mode admin: tambah, edit, dan hapus langsung dari sini."),
-      h("button", { class: "pbtn sm", type: "button", onclick: () => bukaPanel(filter === "Komunitas" ? "posting" : "produk") }, filter === "Komunitas" ? "+ Buat postingan" : "+ Tambah produk")];
-  } else if (filter === "Penjual Asli") {
-    isi = ME
-      ? [h("span", {}, "Masuk sebagai " + ME.nama + "."), h("button", { class: "pbtn sm", type: "button", onclick: () => bukaPanel() }, "Buka panel saya")]
-      : [h("span", {}, "Penjual asli? Masuk untuk upload produkmu (disetujui admin sebelum tampil)."), h("button", { class: "pbtn sm", type: "button", onclick: tampilLogin }, "Masuk")];
+    isi = [
+      h("span", {}, "Mode admin aktif: tambah, edit, dan hapus setiap etalase produk maupun postingan komunitas."),
+      h("button", { class: "pbtn sm", type: "button", onclick: () => bukaPanel(filter === "Komunitas" ? "posting" : "produk") }, filter === "Komunitas" ? "+ Buat postingan" : "+ Tambah produk")
+    ];
+  } else if (filter === "Komunitas") {
+    isi = [
+      h("span", {}, "Admin? Masuk dengan key untuk mengelola etalase & komunitas."),
+      h("button", { class: "pbtn sm", type: "button", onclick: tampilLogin }, "Login Admin")
+    ];
   }
   b.hidden = !isi;
   if (isi) b.append(h("div", { class: "warn sb" }, isi));
@@ -392,24 +397,17 @@ function sbar() {
 function kartuProduk(p) {
   const c = document.createElement("article");
   c.className = "p";
-  c.innerHTML = '<div class="th"></div><h4></h4><span class="asli" hidden></span><span class="tag"></span>' +
+  c.innerHTML = '<div class="th"></div><h4></h4><span class="tag"></span>' +
     '<div class="pl"><button type="button"><svg viewBox="0 0 24 24">' + PLAY + '</svg></button><div class="bar"><i></i></div></div>' +
-    '<div class="hrg"></div><div class="acts"><a class="beli" target="_blank" rel="noopener">Beli Sekarang</a><a class="chat" target="_blank" rel="noopener"></a></div>';
+    '<div class="hrg"></div><div class="acts"><a class="beli" target="_blank" rel="noopener">Beli Sekarang</a><a class="chat" target="_blank" rel="noopener">Tanya Admin</a></div>';
   const th = c.querySelector(".th");
   if (p.gambar) { const im = document.createElement("img"); im.src = p.gambar; im.alt = p.judul; im.loading = "lazy"; th.appendChild(im); } else th.textContent = " ";
   c.querySelector("h4").textContent = p.judul;
   c.querySelector(".tag").textContent = p.kategori;
   c.querySelector(".hrg").textContent = p.harga;
-  const chat = c.querySelector(".chat");
-  if (p.penjual) { const a = c.querySelector(".asli"); a.hidden = false; a.textContent = "✔ Penjual Asli: " + p.penjual; }
-  c.querySelector(".beli").href = aman(p.link) || wa(p.judul + (p.penjual ? " (penjual: " + p.penjual + ")" : ""));
-  if (p.wa && noWa(p.wa).length > 8) {
-    chat.href = waTo(noWa(p.wa), "Halo kak " + p.penjual + ", saya mau tanya produk " + p.judul);
-    chat.textContent = "Chat Penjual Asli";
-  } else {
-    chat.href = waTo(NOMOR_WA, "Halo admin, saya mau tanya produk " + p.judul);
-    chat.textContent = "Tanya Admin";
-  }
+  c.querySelector(".beli").href = aman(p.link) || wa(p.judul);
+  c.querySelector(".chat").href = waTo(NOMOR_WA, "Halo admin, saya mau tanya produk " + p.judul);
+
   if (!p.audio) c.querySelector(".pl").hidden = true;
   else {
     const au = new Audio(p.audio); au.preload = "none";
@@ -422,7 +420,12 @@ function kartuProduk(p) {
     au.ontimeupdate = () => { isi.style.transform = "scaleX(" + (au.duration ? au.currentTime / au.duration : 0) + ")"; };
     bar.onclick = (e) => { if (au.duration) { const r = bar.getBoundingClientRect(); au.currentTime = ((e.clientX - r.left) / r.width) * au.duration; } };
   }
-  if (isAdmin() && p.raw) c.append(tombolAdmin(() => bukaPanel("produk", { edit: p.raw }), () => hapusProduk(p.raw, async () => {})));
+  if (isAdmin()) {
+    c.append(tombolAdmin(
+      () => bukaPanel("produk", { edit: p }),
+      () => hapusProduk(p)
+    ));
+  }
   return c;
 }
 function kartuPost(p) {
@@ -433,7 +436,12 @@ function kartuPost(p) {
     c.append(im);
   }
   if (p.video) c.append(h("video", { src: p.video, controls: true, preload: "metadata", playsinline: true }));
-  if (isAdmin()) c.append(tombolAdmin(() => bukaPanel("posting", { edit: p.raw }), () => hapusPost(p.raw, async () => {})));
+  if (isAdmin()) {
+    c.append(tombolAdmin(
+      () => bukaPanel("posting", { edit: p }),
+      () => hapusPost(p)
+    ));
+  }
   return c;
 }
 function grid() {
@@ -455,91 +463,44 @@ function grid() {
 $("#dlight").onclick = () => $("#dlight").close();
 document.querySelectorAll("dialog [data-close]").forEach((b) => b.onclick = () => b.closest("dialog").close());
 
-async function muat() {
-  let produk = null, posts = [];
-  if (SB) {
-    try {
-      const a = await SB.from("products").select("*, profiles(nama,wa)").eq("status", "approved").order("created_at", { ascending: false });
-      if (!a.error) produk = a.data.map((x) => ({
-        raw: x, judul: x.judul, harga: x.harga, kategori: x.kategori, gambar: x.gambar_url || "", audio: x.audio_url || "", link: x.link || "",
-        penjual: x.kategori === "Penjual Asli" ? (x.profiles && x.profiles.nama) || "" : "",
-        wa: x.kategori === "Penjual Asli" ? (x.profiles && x.profiles.wa) || "" : ""
-      }));
-      const b = await SB.from("posts").select("*").order("created_at", { ascending: false });
-      if (!b.error) posts = b.data.map((x) => ({ raw: x, teks: x.teks, gambar: x.gambar_url || "", video: x.video_url || "", tanggal: x.created_at }));
-    } catch (e) { /* pakai data bawaan */ }
-  }
-  DAFTAR = produk || PRODUK.map((p) => Object.assign({ penjual: "", wa: "" }, p));
-  POSTS = posts;
-  kategori(); grid();
-}
-
-/* ---------- Login ---------- */
-const emailPenjual = (u) => u + DOMAIN_USER;
-const userOk = (u) => /^[a-z0-9_.-]{3,20}$/.test(u);
-function modeLogin(m) {
-  const pj = m === "pj";
-  $("#lform").hidden = !pj; $("#aform").hidden = pj;
-  $("#tpj").setAttribute("aria-pressed", pj); $("#tad").setAttribute("aria-pressed", !pj);
-  $("#lnote").textContent = pj ? "Akun penjual dibuat oleh admin. Belum punya akun? Hubungi admin lewat WhatsApp." : "Masukkan key privat admin. Key tidak disimpan di web; hanya dipakai untuk masuk.";
-}
-$("#tpj").onclick = () => modeLogin("pj");
-$("#tad").onclick = () => modeLogin("ad");
+/* ---------- Login Admin (Key: 097867) ---------- */
 function tampilLogin() {
-  const w = $("#lwarn");
-  w.hidden = ADA_BACKEND;
-  if (!ADA_BACKEND) w.textContent = "Fitur akun belum diaktifkan. Admin perlu mengisi SUPABASE_URL dan SUPABASE_KEY di file index.html.";
-  modeLogin("pj");
+  $("#aform").reset();
   $("#dlogin").showModal();
 }
-async function setUser(u, render = true) {
-  ME = null;
-  if (u) {
-    const { data } = await SB.from("profiles").select("*").eq("id", u.id).maybeSingle();
-    if (data) ME = Object.assign({}, data, { email: u.email });
-  }
-  headerAkun();
-  if (render) grid();
-}
-async function masuk(email, pw, sebagaiAdmin) {
-  const { data, error } = await SB.auth.signInWithPassword({ email, password: pw });
-  if (error) { alert(sebagaiAdmin ? "Key salah." : "Username atau password salah."); return false; }
-  await setUser(data.user, false);
-  let pesan = "";
-  if (!ME || !ME.aktif) pesan = "Akun belum aktif. Hubungi admin.";
-  else if (sebagaiAdmin && ME.role !== "admin") pesan = "Akun ini bukan admin.";
-  else if (!sebagaiAdmin && ME.role === "admin") pesan = "Admin masuk lewat tab Admin.";
-  if (pesan) { await SB.auth.signOut(); await setUser(null, false); alert(pesan); return false; }
-  return true;
-}
-async function kirimLogin(e, sebagaiAdmin) {
+$("#aform").onsubmit = (e) => {
   e.preventDefault();
-  if (!ADA_BACKEND) return;
-  const f = e.target, btn = f.querySelector("button[type=submit]"), d = new FormData(f);
-  btn.disabled = true;
-  try {
-    let email, pw;
-    if (sebagaiAdmin) { email = ADMIN_EMAIL; pw = d.get("key"); }
-    else {
-      const u = String(d.get("user")).trim().toLowerCase();
-      if (!userOk(u)) { alert("Username tidak valid."); return; }
-      email = emailPenjual(u); pw = d.get("pw");
-    }
-    if (await masuk(email, pw, sebagaiAdmin)) { f.reset(); $("#dlogin").close(); grid(); bukaPanel(); }
-  } finally { btn.disabled = false; }
-}
-$("#lform").onsubmit = (e) => kirimLogin(e, false);
-$("#aform").onsubmit = (e) => kirimLogin(e, true);
-async function keluar() { await SB.auth.signOut(); await setUser(null); $("#dpanel").close(); }
-
-(async () => {
+  const key = String(new FormData(e.target).get("key") || "").trim();
+  if (key !== ADMIN_KEY) {
+    alert("Key admin salah!");
+    return;
+  }
+  isAdminState = true;
+  try { localStorage.setItem(LS_ADMIN, "1"); } catch (err) {}
+  $("#dlogin").close();
   headerAkun();
-  if (SB) { const { data } = await SB.auth.getSession(); if (data.session) await setUser(data.session.user, false); }
-  await muat();
-})();
+  grid();
+  bukaPanel(filter === "Komunitas" ? "posting" : "produk");
+};
+function keluar() {
+  isAdminState = false;
+  try { localStorage.removeItem(LS_ADMIN); } catch (err) {}
+  $("#dpanel").close();
+  headerAkun();
+  grid();
+}
 
-/* ---------- Utilitas unggah ---------- */
-function kecil(file, maks = 1000) {
+/* ---------- Utilitas Baca File ---------- */
+const ada = (f) => f && f.size > 0;
+function fileKeDataUrl(file) {
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(r.result);
+    r.onerror = () => rej(new Error("Gagal membaca file"));
+    r.readAsDataURL(file);
+  });
+}
+function kecil(file, maks = 800) {
   return new Promise((res) => {
     const im = new Image(), u = URL.createObjectURL(file);
     im.onload = () => {
@@ -547,135 +508,46 @@ function kecil(file, maks = 1000) {
       const c = document.createElement("canvas");
       c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
       c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
-      c.toBlob((b) => { URL.revokeObjectURL(u); res(b || file); }, "image/jpeg", .85);
+      URL.revokeObjectURL(u);
+      res(c.toDataURL("image/jpeg", 0.8));
     };
-    im.onerror = () => { URL.revokeObjectURL(u); res(file); };
+    im.onerror = () => { URL.revokeObjectURL(u); fileKeDataUrl(file).then(res); };
     im.src = u;
   });
 }
-async function unggah(file, ext) {
-  const path = ME.id + "/" + uid() + "." + ext;
-  const { error } = await SB.storage.from("media").upload(path, file, { contentType: file.type || undefined, cacheControl: "3600" });
-  if (error) throw error;
-  return SB.storage.from("media").getPublicUrl(path).data.publicUrl;
-}
-const ekstensi = (n, awal) => ((String(n).split(".").pop() || awal).toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 5)) || awal;
-function hapusFile(url) {
-  if (!url) return;
-  const i = url.indexOf("/media/");
-  if (i > 0) SB.storage.from("media").remove([decodeURIComponent(url.slice(i + 7))]);
-}
-const ada = (f) => f && f.size > 0;
-const STATUS = { pending: "Menunggu persetujuan", approved: "Tampil di web", rejected: "Ditolak" };
-const chip = (s) => h("span", { class: "chip " + s }, STATUS[s] || s);
 
-async function hapusProduk(x, ulang) {
-  if (!confirm("Hapus produk \"" + x.judul + "\"?")) return;
-  const { error } = await SB.from("products").delete().eq("id", x.id);
-  if (error) { alert("Gagal: " + error.message); return; }
-  hapusFile(x.gambar_url); hapusFile(x.audio_url);
-  await ulang(); muat();
+/* ---------- Hapus Produk & Post ---------- */
+function hapusProduk(x, ulang) {
+  if (!confirm('Hapus produk "' + x.judul + '"?')) return;
+  DAFTAR = DAFTAR.filter((item) => item.id !== x.id);
+  saveProduk(DAFTAR);
+  kategori(); grid();
+  if (ulang) ulang();
 }
-async function hapusPost(x, ulang) {
+function hapusPost(x, ulang) {
   if (!confirm("Hapus postingan ini?")) return;
-  const { error } = await SB.from("posts").delete().eq("id", x.id);
-  if (error) { alert("Gagal: " + error.message); return; }
-  hapusFile(x.gambar_url); hapusFile(x.video_url);
-  await ulang(); muat();
+  POSTS = POSTS.filter((item) => item.id !== x.id);
+  savePosts(POSTS);
+  kategori(); grid();
+  if (ulang) ulang();
 }
 
-/* ---------- Panel ---------- */
+/* ---------- Panel Admin ---------- */
 function bukaPanel(tab, opts) {
-  if (!ME) return;
+  if (!isAdmin()) return;
   const el = $("#pbody"); el.innerHTML = "";
-  $("#ptitle").textContent = isAdmin() ? "Panel Admin" : "Panel Penjual Asli — " + ME.nama;
-  if (isAdmin()) panelAdmin(el, tab || "persetujuan", opts || {}); else panelPenjual(el);
-  if (!$("#dpanel").open) $("#dpanel").showModal();
-}
-
-/* Penjual */
-function panelPenjual(el) {
-  const daftar = h("div", { class: "rows" });
-  const form = h("form", { class: "f" },
-    fld("Nama produk", h("input", { name: "judul", required: true, maxlength: 50 })),
-    fld("Harga", h("input", { name: "harga", required: true, maxlength: 30, placeholder: "IDR. 100k" })),
-    fld("Foto produk", h("input", { name: "foto", type: "file", accept: "image/*", required: true })),
-    fld("Audio preview (opsional, maks 10MB)", h("input", { name: "audio", type: "file", accept: "audio/*" })),
-    h("div", { class: "full" }, h("button", { class: "pbtn", type: "submit" }, "Kirim untuk disetujui admin")));
-  form.onsubmit = async (e) => {
-    e.preventDefault();
-    const btn = form.querySelector("button[type=submit]"), lama = btn.textContent;
-    btn.disabled = true; btn.textContent = "Mengunggah...";
-    try {
-      const d = new FormData(form), au = d.get("audio");
-      if (ada(au) && au.size > MAX_AUDIO) throw new Error("Audio maksimal 10MB.");
-      const gambar = await unggah(await kecil(d.get("foto")), "jpg");
-      const audio = ada(au) ? await unggah(au, ekstensi(au.name, "mp3")) : null;
-      const { error } = await SB.from("products").insert({ seller_id: ME.id, judul: d.get("judul").trim(), harga: d.get("harga").trim(), kategori: "Penjual Asli", gambar_url: gambar, audio_url: audio, status: "pending" });
-      if (error) throw error;
-      form.reset(); alert("Terkirim! Produk tampil di web setelah disetujui admin."); isi();
-    } catch (x) { alert("Gagal: " + (x.message || x)); }
-    finally { btn.disabled = false; btn.textContent = lama; }
-  };
-  const pwForm = h("form", { class: "f" },
-    fld("Password baru (min. 8 karakter)", h("input", { name: "pw", type: "password", required: true, minlength: 8, autocomplete: "new-password" })),
-    h("div", { class: "full" }, h("button", { class: "pbtn sm alt", type: "submit" }, "Ganti password")));
-  pwForm.onsubmit = async (e) => {
-    e.preventDefault();
-    const { error } = await SB.auth.updateUser({ password: new FormData(pwForm).get("pw") });
-    if (error) alert("Gagal: " + error.message); else { alert("Password diganti."); pwForm.reset(); }
-  };
-  el.append(
-    h("div", { class: "warn" }, "Produk yang kamu upload ", h("b", {}, "tidak langsung tampil"), ". Admin memeriksa dulu, lalu menyetujui atau menolaknya. Pembeli chat ke WhatsApp: " + (ME.wa || "(belum diisi, hubungi admin)")),
-    h("h4", {}, "Upload produk baru"), form, h("div", { class: "sep" }), h("h4", {}, "Produk saya"), daftar,
-    h("div", { class: "sep" }), h("h4", {}, "Keamanan akun"), pwForm);
-  async function isi() {
-    daftar.innerHTML = "";
-    const { data, error } = await SB.from("products").select("*").eq("seller_id", ME.id).order("created_at", { ascending: false });
-    if (error || !data.length) { daftar.append(h("div", { class: "kosong" }, "Belum ada produk.")); return; }
-    data.forEach((x) => daftar.append(h("div", { class: "row" },
-      h("img", { class: "mini", src: x.gambar_url || "", alt: "" }),
-      h("div", { class: "inf" }, h("b", {}, x.judul), x.harga, " ", chip(x.status)),
-      h("div", { class: "bt" }, h("button", { class: "pbtn sm alt", type: "button", onclick: () => hapusProduk(x, isi) }, "Hapus")))));
-  }
-  isi();
-}
-
-/* Admin */
-function panelAdmin(el, tab, opts) {
+  $("#ptitle").textContent = "Panel Admin";
   const isiTab = h("div"), tabs = h("div", { class: "tabs" });
-  const fn = { persetujuan: tabPersetujuan, produk: tabProduk, posting: tabPosting, penjual: tabPenjual };
-  const nama = [["persetujuan", "Persetujuan"], ["produk", "Produk"], ["posting", "Komunitas"], ["penjual", "Penjual"]];
+  const fn = { produk: tabProduk, posting: tabPosting };
+  const nama = [["produk", "Etalase Produk"], ["posting", "Komunitas"]];
   function buka(k, o) {
     tabs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.k === k));
     isiTab.innerHTML = ""; fn[k](isiTab, o || {});
   }
   nama.forEach(([k, t]) => tabs.append(h("button", { type: "button", "data-k": k, onclick: () => buka(k) }, t)));
-  el.append(tabs, isiTab); buka(tab, opts);
-}
-
-function tabPersetujuan(el) {
-  const daftar = h("div", { class: "rows" });
-  el.append(h("p", { class: "note" }, "Produk penjual asli yang menunggu. Hanya yang kamu setujui yang tampil di web."), daftar);
-  async function isi() {
-    daftar.innerHTML = "";
-    const { data, error } = await SB.from("products").select("*, profiles(nama,wa)").eq("status", "pending").order("created_at");
-    if (error) { daftar.append(h("div", { class: "kosong" }, "Gagal memuat: " + error.message)); return; }
-    if (!data.length) { daftar.append(h("div", { class: "kosong" }, "Tidak ada produk yang menunggu.")); return; }
-    data.forEach((x) => daftar.append(h("div", { class: "row" },
-      h("img", { class: "mini", src: x.gambar_url || "", alt: "" }),
-      h("div", { class: "inf" }, h("b", {}, x.judul), x.harga, h("br"), "Penjual: " + ((x.profiles && x.profiles.nama) || "-") + " · " + ((x.profiles && x.profiles.wa) || "-"),
-        x.audio_url ? h("audio", { controls: true, preload: "none", src: x.audio_url }) : null),
-      h("div", { class: "bt" },
-        h("button", { class: "pbtn sm", type: "button", onclick: () => ubah(x, "approved") }, "Setujui"),
-        h("button", { class: "pbtn sm alt", type: "button", onclick: () => ubah(x, "rejected") }, "Tolak")))));
-  }
-  async function ubah(x, s) {
-    const { error } = await SB.from("products").update({ status: s }).eq("id", x.id);
-    if (error) { alert("Gagal: " + error.message); return; }
-    await isi(); muat();
-  }
-  isi();
+  el.append(tabs, isiTab);
+  buka(tab || "produk", opts || {});
+  if (!$("#dpanel").open) $("#dpanel").showModal();
 }
 
 function tabProduk(el, opts) {
@@ -683,57 +555,86 @@ function tabProduk(el, opts) {
   function form(x) {
     area.innerHTML = "";
     const f = h("form", { class: "f" },
-      fld("Nama produk", h("input", { name: "judul", required: true, maxlength: 50, value: x ? x.judul : "" })),
+      fld("Nama produk", h("input", { name: "judul", required: true, maxlength: 60, value: x ? x.judul : "" })),
       fld("Harga", h("input", { name: "harga", required: true, maxlength: 30, placeholder: "IDR. 100k", value: x ? x.harga : "" })),
-      fld("Kategori", pilihan("kategori", ["Anonym", "Jastip", "Jasa RMX", "Penjual Asli"], x ? x.kategori : "Anonym")),
+      fld("Kategori", pilihan("kategori", KATEGORI_PRODUK, x ? x.kategori : "Anonym")),
       fld("Link beli kustom (opsional)", h("input", { name: "link", type: "url", placeholder: "https://...", value: x && x.link ? x.link : "" })),
-      fld(x ? "Ganti foto (kosongkan jika tetap)" : "Foto produk", h("input", { name: "foto", type: "file", accept: "image/*", required: !x })),
-      fld(x ? "Ganti audio (opsional)" : "Audio preview (opsional, maks 10MB)", h("input", { name: "audio", type: "file", accept: "audio/*" })),
-      x && x.audio_url ? h("label", { class: "full cek" }, h("input", { type: "checkbox", name: "hapusAudio" }), "Hapus audio yang ada") : null,
+      fld("Upload foto produk (opsional)", h("input", { name: "foto", type: "file", accept: "image/*" })),
+      fld("Atau URL/path foto (opsional)", h("input", { name: "fotoUrl", placeholder: "etalase1.jpg", value: x && x.gambar && !x.gambar.startsWith("data:") ? x.gambar : "" })),
+      fld("Upload audio preview (opsional)", h("input", { name: "audio", type: "file", accept: "audio/*" })),
+      fld("Atau URL/path audio (opsional)", h("input", { name: "audioUrl", placeholder: "etalase1.mp3", value: x && x.audio && !x.audio.startsWith("data:") ? x.audio : "" })),
+      x && x.audio ? h("label", { class: "full cek" }, h("input", { type: "checkbox", name: "hapusAudio" }), "Hapus audio yang ada") : null,
       h("div", { class: "full bts" },
-        h("button", { class: "pbtn", type: "submit" }, x ? "Simpan perubahan" : "Tambah produk (langsung tampil)"),
+        h("button", { class: "pbtn", type: "submit" }, x ? "Simpan perubahan" : "+ Tambah produk"),
         x ? h("button", { class: "pbtn alt", type: "button", onclick: () => form(null) }, "Batal") : null));
+
     f.onsubmit = async (e) => {
       e.preventDefault();
       const btn = f.querySelector("button[type=submit]"), lama = btn.textContent;
       btn.disabled = true; btn.textContent = "Menyimpan...";
       try {
-        const d = new FormData(f), foto = d.get("foto"), au = d.get("audio");
-        if (ada(au) && au.size > MAX_AUDIO) throw new Error("Audio maksimal 10MB.");
-        const rec = { judul: d.get("judul").trim(), harga: d.get("harga").trim(), kategori: d.get("kategori"), link: (d.get("link") || "").trim() || null };
-        const lamaFile = [];
-        if (ada(foto)) { rec.gambar_url = await unggah(await kecil(foto), "jpg"); if (x) lamaFile.push(x.gambar_url); }
-        if (ada(au)) { rec.audio_url = await unggah(au, ekstensi(au.name, "mp3")); if (x) lamaFile.push(x.audio_url); }
-        else if (x && d.get("hapusAudio")) { rec.audio_url = null; lamaFile.push(x.audio_url); }
-        const r = x ? await SB.from("products").update(rec).eq("id", x.id)
-                    : await SB.from("products").insert(Object.assign(rec, { seller_id: ME.id, status: "approved" }));
-        if (r.error) throw r.error;
-        lamaFile.forEach(hapusFile); form(null); isi(); muat();
-      } catch (err) { alert("Gagal: " + (err.message || err)); }
-      finally { btn.disabled = false; btn.textContent = lama; }
+        const d = new FormData(f);
+        const foto = d.get("foto"), au = d.get("audio");
+        const fotoUrl = String(d.get("fotoUrl") || "").trim();
+        const audioUrl = String(d.get("audioUrl") || "").trim();
+
+        let gambar = x ? x.gambar : "";
+        if (ada(foto)) gambar = await kecil(foto);
+        else if (fotoUrl) gambar = fotoUrl;
+
+        let audio = x ? x.audio : "";
+        if (ada(au)) audio = await fileKeDataUrl(au);
+        else if (audioUrl) audio = audioUrl;
+        else if (x && d.get("hapusAudio")) audio = "";
+
+        const rec = {
+          id: x ? x.id : uid(),
+          judul: String(d.get("judul")).trim(),
+          harga: String(d.get("harga")).trim(),
+          kategori: String(d.get("kategori")),
+          link: String(d.get("link") || "").trim(),
+          gambar,
+          audio
+        };
+
+        if (x) {
+          DAFTAR = DAFTAR.map((item) => item.id === x.id ? rec : item);
+        } else {
+          DAFTAR.unshift(rec);
+        }
+        saveProduk(DAFTAR);
+        form(null); isi(); kategori(); grid();
+      } catch (err) {
+        alert("Gagal: " + (err.message || err));
+      } finally {
+        btn.disabled = false; btn.textContent = lama;
+      }
     };
-    area.append(h("h4", {}, x ? "Edit produk" : "Tambah produk"), f);
+    area.append(h("h4", {}, x ? "Edit produk" : "Tambah produk baru"), f);
   }
-  async function impor() {
-    if (!confirm("Tambahkan " + PRODUK.length + " produk bawaan dari file ke database? Lakukan sekali saja.")) return;
-    const now = Date.now();
-    const rows = PRODUK.map((p, i) => ({ seller_id: ME.id, judul: p.judul, harga: p.harga, kategori: p.kategori, gambar_url: p.gambar || null, audio_url: p.audio || null, link: aman(p.link) || null, status: "approved", created_at: new Date(now - i * 1000).toISOString() }));
-    const { error } = await SB.from("products").insert(rows);
-    if (error) { alert("Gagal: " + error.message); return; }
-    isi(); muat();
+
+  function resetAwal() {
+    if (!confirm("Kembalikan daftar produk ke bawaan awal?")) return;
+    DAFTAR = PRODUK_AWAL.map((p) => Object.assign({}, p));
+    saveProduk(DAFTAR);
+    form(null); isi(); kategori(); grid();
   }
-  el.append(area,
-    h("div", { class: "sep" }), h("h4", {}, "Semua produk di database"), daftar,
+
+  el.append(
+    area,
     h("div", { class: "sep" }),
-    h("p", { class: "note" }, "Belum memindahkan produk bawaan dari file? Impor sekali, lalu semuanya bisa kamu edit di sini."),
-    h("button", { class: "pbtn sm alt", type: "button", onclick: impor }, "Impor produk bawaan"));
-  async function isi() {
+    h("h4", {}, "Daftar semua produk (" + DAFTAR.length + ")"),
+    daftar,
+    h("div", { class: "sep" }),
+    h("button", { class: "pbtn sm alt", type: "button", onclick: resetAwal }, "Reset ke produk bawaan")
+  );
+
+  function isi() {
     daftar.innerHTML = "";
-    const { data, error } = await SB.from("products").select("*, profiles(nama)").neq("status", "pending").order("created_at", { ascending: false });
-    if (error || !data.length) { daftar.append(h("div", { class: "kosong" }, "Belum ada produk di database.")); return; }
-    data.forEach((x) => daftar.append(h("div", { class: "row" },
-      h("img", { class: "mini", src: x.gambar_url || "", alt: "" }),
-      h("div", { class: "inf" }, h("b", {}, x.judul), x.harga + " · " + x.kategori + (x.kategori === "Penjual Asli" && x.profiles ? " · " + x.profiles.nama : ""), " ", chip(x.status)),
+    if (!DAFTAR.length) { daftar.append(h("div", { class: "kosong" }, "Belum ada produk.")); return; }
+    DAFTAR.forEach((x) => daftar.append(h("div", { class: "row" },
+      h("img", { class: "mini", src: x.gambar || "", alt: "" }),
+      h("div", { class: "inf" }, h("b", {}, x.judul), x.harga + " · " + x.kategori),
       h("div", { class: "bt" },
         h("button", { class: "pbtn sm alt", type: "button", onclick: () => { form(x); area.scrollIntoView(); } }, "Edit"),
         h("button", { class: "pbtn sm alt", type: "button", onclick: () => hapusProduk(x, isi) }, "Hapus")))));
@@ -748,40 +649,54 @@ function tabPosting(el, opts) {
     const f = h("form", { class: "f" },
       fld("Isi postingan", h("textarea", { name: "teks", required: true, maxlength: 2000 }, x ? x.teks : ""), true),
       fld(x ? "Ganti gambar (opsional)" : "Gambar (opsional)", h("input", { name: "gambar", type: "file", accept: "image/*" })),
-      fld(x ? "Ganti video (opsional, maks 40MB)" : "Video (opsional, maks 40MB)", h("input", { name: "video", type: "file", accept: "video/*" })),
-      x && x.gambar_url ? h("label", { class: "full cek" }, h("input", { type: "checkbox", name: "hapusGambar" }), "Hapus gambar yang ada") : null,
-      x && x.video_url ? h("label", { class: "full cek" }, h("input", { type: "checkbox", name: "hapusVideo" }), "Hapus video yang ada") : null,
+      fld(x ? "URL Video (opsional)" : "URL Video (opsional)", h("input", { name: "videoUrl", placeholder: "https://...", value: x && x.video && !x.video.startsWith("data:") ? x.video : "" })),
+      x && x.gambar ? h("label", { class: "full cek" }, h("input", { type: "checkbox", name: "hapusGambar" }), "Hapus gambar yang ada") : null,
       h("div", { class: "full bts" },
-        h("button", { class: "pbtn", type: "submit" }, x ? "Simpan perubahan" : "Posting"),
+        h("button", { class: "pbtn", type: "submit" }, x ? "Simpan perubahan" : "+ Posting"),
         x ? h("button", { class: "pbtn alt", type: "button", onclick: () => form(null) }, "Batal") : null));
+
     f.onsubmit = async (e) => {
       e.preventDefault();
       const btn = f.querySelector("button[type=submit]"), lama = btn.textContent;
-      btn.disabled = true; btn.textContent = "Mengunggah...";
+      btn.disabled = true; btn.textContent = "Menyimpan...";
       try {
-        const d = new FormData(f), gb = d.get("gambar"), vd = d.get("video");
-        if (ada(vd) && vd.size > MAX_VIDEO) throw new Error("Video maksimal 40MB.");
-        const rec = { teks: d.get("teks").trim() }, lamaFile = [];
-        if (ada(gb)) { rec.gambar_url = await unggah(await kecil(gb, 1400), "jpg"); if (x) lamaFile.push(x.gambar_url); }
-        else if (x && d.get("hapusGambar")) { rec.gambar_url = null; lamaFile.push(x.gambar_url); }
-        if (ada(vd)) { rec.video_url = await unggah(vd, ekstensi(vd.name, "mp4")); if (x) lamaFile.push(x.video_url); }
-        else if (x && d.get("hapusVideo")) { rec.video_url = null; lamaFile.push(x.video_url); }
-        const r = x ? await SB.from("posts").update(rec).eq("id", x.id) : await SB.from("posts").insert(rec);
-        if (r.error) throw r.error;
-        lamaFile.forEach(hapusFile); form(null); isi(); muat();
-      } catch (err) { alert("Gagal: " + (err.message || err)); }
-      finally { btn.disabled = false; btn.textContent = lama; }
+        const d = new FormData(f), gb = d.get("gambar");
+        let gambar = x ? x.gambar : "";
+        if (ada(gb)) gambar = await kecil(gb, 1000);
+        else if (x && d.get("hapusGambar")) gambar = "";
+
+        const rec = {
+          id: x ? x.id : uid(),
+          teks: String(d.get("teks")).trim(),
+          gambar,
+          video: String(d.get("videoUrl") || "").trim(),
+          tanggal: x ? x.tanggal : new Date().toISOString()
+        };
+
+        if (x) {
+          POSTS = POSTS.map((item) => item.id === x.id ? rec : item);
+        } else {
+          POSTS.unshift(rec);
+        }
+        savePosts(POSTS);
+        form(null); isi(); kategori(); grid();
+      } catch (err) {
+        alert("Gagal: " + (err.message || err));
+      } finally {
+        btn.disabled = false; btn.textContent = lama;
+      }
     };
     area.append(h("h4", {}, x ? "Edit postingan" : "Buat postingan komunitas"), f);
   }
-  el.append(area, h("div", { class: "sep" }), h("h4", {}, "Postingan"), daftar);
-  async function isi() {
+
+  el.append(area, h("div", { class: "sep" }), h("h4", {}, "Postingan komunitas"), daftar);
+
+  function isi() {
     daftar.innerHTML = "";
-    const { data, error } = await SB.from("posts").select("*").order("created_at", { ascending: false });
-    if (error || !data.length) { daftar.append(h("div", { class: "kosong" }, "Belum ada postingan.")); return; }
-    data.forEach((x) => daftar.append(h("div", { class: "row" },
-      x.gambar_url ? h("img", { class: "mini", src: x.gambar_url, alt: "" }) : null,
-      h("div", { class: "inf" }, h("b", {}, x.teks.length > 80 ? x.teks.slice(0, 80) + "…" : x.teks), tgl(x.created_at) + (x.video_url ? " · ada video" : "")),
+    if (!POSTS.length) { daftar.append(h("div", { class: "kosong" }, "Belum ada postingan.")); return; }
+    POSTS.forEach((x) => daftar.append(h("div", { class: "row" },
+      x.gambar ? h("img", { class: "mini", src: x.gambar, alt: "" }) : null,
+      h("div", { class: "inf" }, h("b", {}, x.teks.length > 80 ? x.teks.slice(0, 80) + "…" : x.teks), tgl(x.tanggal)),
       h("div", { class: "bt" },
         h("button", { class: "pbtn sm alt", type: "button", onclick: () => { form(x); area.scrollIntoView(); } }, "Edit"),
         h("button", { class: "pbtn sm alt", type: "button", onclick: () => hapusPost(x, isi) }, "Hapus")))));
@@ -789,59 +704,13 @@ function tabPosting(el, opts) {
   form(opts.edit || null); isi();
 }
 
-function tabPenjual(el) {
-  const hasil = h("div"), daftar = h("div", { class: "rows" });
-  const form = h("form", { class: "f" },
-    fld("Nama tampil penjual", h("input", { name: "nama", required: true, maxlength: 40 })),
-    fld("Nomor WhatsApp penjual", h("input", { name: "wa", required: true, inputmode: "tel", placeholder: "08xxxxxxxxxx" })),
-    fld("Username (huruf kecil/angka, 3–20)", h("input", { name: "user", required: true, maxlength: 20, autocapitalize: "none", spellcheck: "false" })),
-    fld("Password (min. 8 karakter)", h("input", { name: "pw", type: "text", required: true, minlength: 8 })),
-    h("div", { class: "full" }, h("button", { class: "pbtn", type: "submit" }, "Buat akun penjual")));
-  form.onsubmit = async (e) => {
-    e.preventDefault();
-    const btn = form.querySelector("button"), d = new FormData(form);
-    const nm = d.get("nama").trim(), nomor = noWa(d.get("wa")), us = d.get("user").trim().toLowerCase(), pw = d.get("pw");
-    if (nomor.length < 9) { alert("Nomor WhatsApp tidak valid."); return; }
-    if (!userOk(us)) { alert("Username hanya boleh huruf kecil, angka, titik, strip, underscore (3–20 karakter)."); return; }
-    btn.disabled = true; hasil.innerHTML = "";
-    try {
-      /* klien terpisah supaya sesi admin tidak tergantikan */
-      const tmp = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: "tmp-signup" } });
-      const { data, error } = await tmp.auth.signUp({ email: emailPenjual(us), password: pw, options: { data: { nama: nm, wa: nomor, username: us } } });
-      if (error) throw error;
-      if (!data.user || (data.user.identities && !data.user.identities.length)) throw new Error("Username sudah dipakai.");
-      const up = await SB.from("profiles").update({ aktif: true, nama: nm, wa: nomor }).eq("id", data.user.id);
-      if (up.error) throw up.error;
-      hasil.append(h("div", { class: "cred" }, h("b", {}, "Akun dibuat. Kirim data ini ke penjual:"), h("br"), "Username: " + us, h("br"), "Password: " + pw,
-        data.session ? null : h("div", { style: "color:#a24a38" }, "Catatan: matikan \"Confirm email\" di Supabase (Authentication > Providers > Email) supaya penjual bisa langsung masuk.")));
-      form.reset(); isi();
-    } catch (x) { alert("Gagal: " + (x.message || x)); }
-    finally { btn.disabled = false; }
-  };
-  el.append(h("h4", {}, "Buat akun penjual asli"), form, hasil, h("div", { class: "sep" }), h("h4", {}, "Daftar penjual"), daftar);
-  async function isi() {
-    daftar.innerHTML = "";
-    const [p, k] = await Promise.all([
-      SB.from("profiles").select("*").eq("role", "seller").order("created_at", { ascending: false }),
-      SB.from("kredensial").select("*")]);
-    if (p.error || !p.data.length) { daftar.append(h("div", { class: "kosong" }, "Belum ada penjual.")); return; }
-    const nama = {}; (k.data || []).forEach((x) => nama[x.id] = x.username);
-    p.data.forEach((x) => daftar.append(h("div", { class: "row" },
-      h("div", { class: "inf" }, h("b", {}, x.nama || "(tanpa nama)"), "@" + (nama[x.id] || "-") + " · " + (x.wa || "-"), " ", h("span", { class: "chip " + (x.aktif ? "approved" : "rejected") }, x.aktif ? "Aktif" : "Nonaktif")),
-      h("div", { class: "bt" },
-        h("button", { class: "pbtn sm alt", type: "button", onclick: async () => {
-          const nn = prompt("Nama tampil:", x.nama); if (nn === null) return;
-          const ww = prompt("Nomor WhatsApp:", x.wa); if (ww === null) return;
-          const r = await SB.from("profiles").update({ nama: nn.trim().slice(0, 40), wa: noWa(ww) }).eq("id", x.id);
-          if (r.error) alert("Gagal: " + r.error.message); else { isi(); muat(); }
-        } }, "Edit"),
-        h("button", { class: "pbtn sm alt", type: "button", onclick: async () => {
-          const r = await SB.from("profiles").update({ aktif: !x.aktif }).eq("id", x.id);
-          if (r.error) alert("Gagal: " + r.error.message); else isi();
-        } }, x.aktif ? "Nonaktifkan" : "Aktifkan")))));
-  }
-  isi();
-}
+/* ---------- Inisialisasi ---------- */
+headerAkun();
+kategori();
+grid();
 </script>
 </body>
 </html>
+```[cite: 1]
+
+```
