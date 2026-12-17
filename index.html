@@ -70,14 +70,14 @@ h3.t{font-size:1.15rem;margin:22px 0 12px;font-weight:800}
 .p h4,.sp-info h4{margin:0;font-size:.88rem;font-weight:800;text-transform:uppercase;line-height:1.35}
 .tag,.sp-meta{font-size:.7rem;color:var(--mut);font-weight:600}
 .hrg,.sp-hrg{font-weight:800;color:var(--pri2);font-size:.87rem}
-.pl,.sp-pl{display:flex;align-items:center;gap:9px}
+.pl,.sp-pl{display:grid;grid-template-columns:32px minmax(0,1fr) 24px;align-items:center;gap:9px}
 .pl button,.sp-pl button{width:32px;height:32px;border:0;border-radius:50%;background:rgba(80,197,218,.18);color:var(--pri2);cursor:pointer;display:grid;place-items:center;flex:none;transition:transform .2s,background .3s}
 .pl button:active,.sp-pl button:active{transform:scale(.9)}
 .pl svg,.sp-pl svg{width:17px;height:17px;fill:currentColor}
-.bar{height:8px;border-radius:99px;background:rgba(72,173,196,.19);flex:1;position:relative;overflow:hidden;cursor:pointer;touch-action:pan-y}
+.track{min-width:0;display:grid;gap:5px}.bar{height:8px;border-radius:99px;background:rgba(72,173,196,.19);flex:1;position:relative;overflow:hidden;cursor:pointer;touch-action:pan-y}
 .bar i{position:absolute;inset:0;background:linear-gradient(90deg,#42c8dc,#78aee8);transform:scaleX(0);transform-origin:left;pointer-events:none}
 .bar:after{content:"";position:absolute;top:-4px;bottom:-4px;left:var(--seek,0%);width:3px;border-radius:5px;background:rgba(255,255,255,.9);opacity:.9}
-.seek-times{display:flex;justify-content:space-between;color:var(--mut);font-size:.62rem;margin-top:-7px;padding:0 2px}
+.seek-times{display:flex;justify-content:space-between;align-items:center;color:var(--mut);font-size:.62rem;line-height:1;padding:0 2px;margin:0}
 .acts{display:grid;gap:7px;margin-top:auto}
 .beli,.chat{display:block;text-align:center;text-decoration:none;font-size:.77rem;font-weight:800;padding:10px;border-radius:13px;transition:transform .2s,filter .3s}
 .beli{background:linear-gradient(120deg,#4ac9dd,#4a9fcb);color:#062e39}
@@ -87,8 +87,8 @@ h3.t{font-size:1.15rem;margin:22px 0 12px;font-weight:800}
 .sp-th{width:50px;height:50px;border-radius:12px;overflow:hidden;flex:none;background:rgba(80,197,218,.2);display:grid;place-items:center}
 .sp-info{min-width:0;grid-column:2;grid-row:1}
 .sp-info h4{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;color:var(--txt);line-height:1.4}
-.sp-player{grid-column:2 / 4;grid-row:2;min-width:0;width:100%;max-width:430px}.sp-player .pl{width:100%;min-width:0}.sp-player .seek-times{width:100%}
-.sp-acts{display:flex;gap:6px;grid-column:3;grid-row:1;align-self:center}
+.sp-player{grid-column:1 / -1;grid-row:2;min-width:0;width:100%;max-width:none}.sp-player .pl{width:100%;min-width:0}.sp-player .track{width:100%}
+.sp-bottom{grid-column:1 / -1;grid-row:3;display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}.sp-hrg{white-space:nowrap;flex:none}.sp-acts{display:flex;gap:6px;align-self:center}
 .sp-acts a{font-size:.7rem;padding:8px 11px;border-radius:99px;text-decoration:none;font-weight:800;white-space:nowrap}
 .sp-acts .beli{background:linear-gradient(120deg,#4ac9dd,#4a9fcb);color:#062e39}
 .sp-acts .chat{border:1px solid var(--line);color:var(--pri2)}
@@ -100,8 +100,9 @@ h3.t{font-size:1.15rem;margin:22px 0 12px;font-weight:800}
  .sp-info h4{font-size:.84rem;white-space:normal;overflow-wrap:anywhere;line-height:1.25}
  .sp-meta{display:block;margin-top:3px}
  .sp-player{grid-column:1 / 3;grid-row:2;width:100%;max-width:none}
- .sp-hrg{grid-column:1;grid-row:3;margin:0;align-self:center;font-size:.8rem}
- .sp-acts{grid-column:2;grid-row:3;width:100%;justify-content:flex-end}
+ .sp-bottom{grid-column:1 / 3;grid-row:3;width:100%}
+ .sp-hrg{margin:0;align-self:center;font-size:.82rem}
+ .sp-acts{width:auto;justify-content:flex-end}
  .sp-acts a{font-size:.67rem;padding:7px 9px}
 }
 .more{text-align:center;margin:18px 0}
@@ -132,6 +133,9 @@ dialog::backdrop{background:rgba(4,25,32,.35);backdrop-filter:blur(5px)}
 @keyframes fadeUp{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
+
+.manual-feed{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:22px}.manual-post{padding:14px;border:1px solid var(--line);border-radius:18px;background:var(--glass);backdrop-filter:blur(18px);box-shadow:0 6px 22px var(--shadow);min-width:0}.manual-post p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;margin:0 0 8px;color:var(--txt)}.manual-post p:last-child{margin-bottom:0}.manual-post img,.manual-post video{display:block;width:100%;max-height:420px;object-fit:contain;border-radius:12px;background:rgba(0,0,0,.08)}
+
 /* Community */
 .community-btn{border:1px solid var(--line);background:var(--glass-strong);color:var(--txt);border-radius:99px;padding:9px 13px;cursor:pointer;font-weight:700;backdrop-filter:blur(16px)}
 #communityDialog{width:min(760px,94vw);max-height:90vh;overflow:auto}
@@ -158,9 +162,20 @@ dialog::backdrop{background:rgba(4,25,32,.35);backdrop-filter:blur(5px)}
 <main class="wrap">
  <div class="hero-wrap"><section class="hero glass" aria-label="Promo"><div id="slides"></div><div class="dots" id="dots"></div></section></div>
  <div class="kat-row"><div class="kat" id="kat"></div></div>
- <div class="search-box"><input type="search" id="cari" placeholder="Cari produk atau kategori..." aria-label="Cari produk"></div>
+ <div class="search-box" id="searchWrap"><input type="search" id="cari" placeholder="Cari produk atau kategori..." aria-label="Cari produk"></div>
  <h3 class="t" id="produk">Semua produk</h3>
  <div class="grid" id="grid"></div><div class="more" id="more"></div>
+ <section id="manualSection" hidden><div id="jasaPanel" hidden><h3 class="t">Jasa</h3><div class="manual-feed">
+  <!-- EDIT BAGIAN JASA DI CODING: duplikat article.manual-post untuk menambah konten. -->
+  <article class="manual-post"><p>Contoh keterangan jasa. Ganti teks ini langsung di HTML.</p></article>
+  <!-- Contoh foto: <article class="manual-post"><p>Deskripsi jasa.</p><img src="jasa-foto.jpg" alt="Foto jasa"></article> -->
+  <!-- Contoh video: <article class="manual-post"><p>Deskripsi jasa.</p><video src="jasa-video.mp4" controls playsinline></video></article> -->
+ </div></div><div id="samplePanel" hidden><h3 class="t">Sample</h3><div class="manual-feed">
+  <!-- EDIT BAGIAN SAMPLE DI CODING: duplikat article.manual-post untuk menambah konten. -->
+  <article class="manual-post"><p>Contoh sample. Ganti teks ini langsung di HTML.</p></article>
+  <!-- Contoh foto: <article class="manual-post"><p>Deskripsi sample.</p><img src="sample-foto.jpg" alt="Foto sample"></article> -->
+  <!-- Contoh video: <article class="manual-post"><p>Deskripsi sample.</p><video src="sample-video.mp4" controls playsinline></video></article> -->
+ </div></div></section>
 
  <section class="info-sections" aria-label="Informasi toko">
   <article class="info-card glass">
@@ -212,7 +227,7 @@ const SLIDES=[
 ];
 const $=s=>document.querySelector(s), wa=t=>"https://wa.me/"+NOMOR_WA+"?text="+encodeURIComponent(PESAN_WA+(t||""));
 let filter="Semua",query="",shown=PER_HALAMAN,activeAudio=null,slideIndex=0,slideTimer;
-const categories=["Semua","Anonym","Jastip","Jasa RMX"];
+const categories=["Semua","Anonym & Jastip","Jasa RMX","Jasa","Sample"];
 function themeInit(){let t="light";try{t=localStorage.getItem("flm-tema")||"light"}catch(e){}document.documentElement.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content=t==="dark"?"#071b22":"#eafaff";$("#themeBtn").textContent=t==="dark"?"☀":"☾"}
 $("#themeBtn").onclick=()=>{let t=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content=t==="dark"?"#071b22":"#eafaff";$("#themeBtn").textContent=t==="dark"?"☀":"☾";try{localStorage.setItem("flm-tema",t)}catch(e){}};
 function renderSlides(){
@@ -223,13 +238,13 @@ function showSlide(n){slideIndex=n;document.querySelectorAll(".slide").forEach((
 function startSlides(){clearInterval(slideTimer);if(!matchMedia("(prefers-reduced-motion:reduce)").matches)slideTimer=setInterval(()=>showSlide((slideIndex+1)%SLIDES.length),5200)}
 function renderCategories(){
  $("#kat").innerHTML="";
- categories.forEach(k=>{let count=k==="Semua"?PRODUK.length:PRODUK.filter(p=>p.kategori===k).length;let b=document.createElement("button");b.setAttribute("aria-pressed",String(k===filter));b.textContent=k;let sp=document.createElement("span");sp.textContent=count;b.append(sp);b.onclick=()=>{filter=k;shown=PER_HALAMAN;renderCategories();renderGrid()};$("#kat").append(b)});
+ categories.forEach(k=>{let count=k==="Semua"?PRODUK.length:k==="Anonym & Jastip"?PRODUK.filter(p=>["Anonym","Jastip"].includes(p.kategori)).length:k==="Jasa RMX"?PRODUK.filter(p=>p.kategori===k).length:"";let b=document.createElement("button");b.setAttribute("aria-pressed",String(k===filter));b.textContent=k;if(count!==""){let sp=document.createElement("span");sp.textContent=count;b.append(sp)}b.onclick=()=>{filter=k;shown=PER_HALAMAN;renderCategories();renderGrid()};$("#kat").append(b)});
 }
 function fmtTime(s){if(!Number.isFinite(s))return"0:00";let m=Math.floor(s/60),sec=Math.floor(s%60);return m+":"+String(sec).padStart(2,"0")}
 function setupAudio(p,box){
  if(!p.audio){box.hidden=true;return}
  const audio=new Audio(p.audio);audio.preload="metadata";
- const play=box.querySelector(".play"),svg=play.querySelector("svg"),bar=box.querySelector(".bar"),fill=bar.querySelector("i"),times=box.parentElement.querySelector(".seek-times"),eq=box.querySelector(".equalizer");
+ const play=box.querySelector(".play"),svg=play.querySelector("svg"),bar=box.querySelector(".bar"),fill=bar.querySelector("i"),times=box.querySelector(".seek-times"),eq=box.querySelector(".equalizer");
  play.setAttribute("aria-label","Putar "+p.judul);
  // Set randomized visualizer timing and peak for every track.
  eq.querySelectorAll("i").forEach((el,i)=>{el.style.setProperty("--dur",(0.22+Math.random()*.55).toFixed(2)+"s");el.style.setProperty("--delay",(-Math.random()*.7).toFixed(2)+"s");el.style.setProperty("--height",(8+Math.random()*14).toFixed(0)+"px")});
@@ -243,7 +258,7 @@ function setupAudio(p,box){
  bar.addEventListener("keydown",e=>{if(e.key==="ArrowRight")audio.currentTime=Math.min(audio.duration||0,audio.currentTime+5);if(e.key==="ArrowLeft")audio.currentTime=Math.max(0,audio.currentTime-5)});
  bar.tabIndex=0;bar.setAttribute("role","slider");bar.setAttribute("aria-label","Geser posisi lagu");
 }
-function audioMarkup(){return '<div class="pl"><button class="play" type="button"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></button><div class="bar"><i></i></div><div class="equalizer">'+Array.from({length:5},()=>'<i></i>').join("")+'</div></div><div class="seek-times"><span>0:00</span><span>0:00</span></div>'}
+function audioMarkup(){return '<div class="pl"><button class="play" type="button"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></button><div class="track"><div class="bar"><i></i></div><div class="seek-times"><span>0:00</span><span>0:00</span></div></div><div class="equalizer">'+Array.from({length:5},()=>'<i></i>').join("")+'</div></div>'}
 function productCard(p){
  let c=document.createElement("article");c.className="p";c.innerHTML='<div class="th"></div><h4></h4><span class="tag"></span>'+audioMarkup()+'<div class="hrg"></div><div class="acts"><a class="beli" target="_blank" rel="noopener">Beli Sekarang</a><a class="chat" target="_blank" rel="noopener">Tanya Admin</a></div>';
  let th=c.querySelector(".th");if(p.gambar){let im=document.createElement("img");im.src=p.gambar;im.alt=p.judul;im.loading="lazy";th.append(im)}else th.textContent="♪";
@@ -251,14 +266,18 @@ function productCard(p){
  setupAudio(p,c.querySelector(".pl"));return c;
 }
 function productRow(p,i){
- let r=document.createElement("article");r.className="sp-row";r.innerHTML='<div class="sp-th"></div><div class="sp-info"><h4></h4><div class="sp-meta"></div></div><div class="sp-player">'+audioMarkup()+'</div><div class="sp-hrg"></div><div class="sp-acts"><a class="beli" target="_blank" rel="noopener">Beli</a><a class="chat" target="_blank" rel="noopener">Tanya</a></div>';
+ let r=document.createElement("article");r.className="sp-row";r.innerHTML='<div class="sp-th"></div><div class="sp-info"><h4></h4><div class="sp-meta"></div></div><div class="sp-player">'+audioMarkup()+'</div><div class="sp-bottom"><div class="sp-hrg"></div><div class="sp-acts"><a class="beli" target="_blank" rel="noopener">Beli</a><a class="chat" target="_blank" rel="noopener">Tanya</a></div></div>';
  let th=r.querySelector(".sp-th");if(p.gambar){let im=document.createElement("img");im.src=p.gambar;im.alt=p.judul;im.loading="lazy";th.append(im)}else th.textContent="♪";
  r.querySelector("h4").textContent=p.judul;r.querySelector(".sp-meta").textContent=p.kategori;r.querySelector(".sp-hrg").textContent=p.harga;r.querySelector(".beli").href=wa(p.judul);r.querySelector(".chat").href="https://wa.me/"+NOMOR_WA+"?text="+encodeURIComponent("Halo, saya mau tanya produk "+p.judul);
  setupAudio(p,r.querySelector(".pl"));return r;
 }
 function renderGrid(){
  if(activeAudio){activeAudio.pause();activeAudio=null}
- let list=PRODUK.filter(p=>(filter==="Semua"||p.kategori===filter)&&(!query||(p.judul+" "+p.kategori+" "+p.harga).toLowerCase().includes(query)));
+ const isManual=filter==="Jasa"||filter==="Sample";
+ $("#manualSection").hidden=!isManual;$("#searchWrap").hidden=isManual;$("#produk").hidden=isManual;$("#grid").hidden=isManual;$("#more").hidden=isManual;
+ $("#jasaPanel").hidden=filter!=="Jasa";$("#samplePanel").hidden=filter!=="Sample";
+ if(isManual){$("#more").innerHTML="";return}
+ let list=PRODUK.filter(p=>(filter==="Semua"||(filter==="Anonym & Jastip"?["Anonym","Jastip"].includes(p.kategori):p.kategori===filter))&&(!query||(p.judul+" "+p.kategori+" "+p.harga).toLowerCase().includes(query)));
  let grid=$("#grid");grid.innerHTML="";grid.className=filter==="Semua"?"grid":"grid spotify";$("#produk").textContent=query?'Hasil pencarian "'+query+'"':filter==="Semua"?"Semua produk":"Etalase "+filter;
  if(!list.length){let e=document.createElement("div");e.className="kosong";e.textContent="Tidak ada produk yang cocok.";grid.append(e);$("#more").innerHTML="";return}
  list.slice(0,shown).forEach((p,i)=>grid.append(filter==="Semua"?productCard(p):productRow(p,i)));
