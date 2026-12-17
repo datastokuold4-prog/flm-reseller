@@ -675,8 +675,20 @@ function grid() {
   }
 }
 
-$("#dlight").onclick = () => $("#dlight").close();
-document.querySelectorAll("dialog [data-close]").forEach((b) => b.onclick = () => b.closest("dialog").close());
+$("#dlight").onclick = () => {
+  if (typeof $("#dlight").close === "function" && $("#dlight").open) $("#dlight").close();
+  else $("#dlight").removeAttribute("open");
+};
+document.addEventListener("click", (e) => {
+  const cb = e.target.closest("dialog [data-close]");
+  if (cb) {
+    const dlg = cb.closest("dialog");
+    if (dlg) {
+      if (typeof dlg.close === "function" && dlg.open) dlg.close();
+      dlg.removeAttribute("open");
+    }
+  }
+});
 
 /* ---------- Utilitas Upload File ---------- */
 const ada = (f) => f && f.size > 0;
@@ -726,10 +738,25 @@ async function unggahSB(file, ext) {
 }
 
 /* ---------- Pengajuan Etalase oleh Semua Orang ---------- */
-$("#btnAjukan").onclick = () => {
-  $("#formAjukan").reset();
-  $("#dajukan").showModal();
-};
+function bukaAjukan() {
+  const dlg = $("#dajukan");
+  const frm = $("#formAjukan");
+  if (frm) frm.reset();
+  if (!dlg) return;
+  try {
+    if (typeof dlg.showModal === "function") dlg.showModal();
+    else dlg.setAttribute("open", "");
+  } catch (err) {
+    dlg.setAttribute("open", "");
+  }
+}
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest("#btnAjukan");
+  if (btn) {
+    e.preventDefault();
+    bukaAjukan();
+  }
+});
 $("#formAjukan").onsubmit = async (e) => {
   e.preventDefault();
   const f = e.target, btn = f.querySelector("button[type=submit]"), lama = btn.textContent;
@@ -775,7 +802,7 @@ $("#formAjukan").onsubmit = async (e) => {
     }
 
     f.reset();
-    $("#dajukan").close();
+    if (typeof $("#dajukan").close === "function" && $("#dajukan").open) $("#dajukan").close(); $("#dajukan").removeAttribute("open");
     alert("Pengajuan terkirim! Produk akan tampil setelah disetujui admin.");
     await muatSemua();
     headerAkun();
