@@ -91,7 +91,7 @@ footer a{color:var(--lime)}
 
   <div class="bdg" id="info">
     <div><b>Preview dulu</b><span>Putar audio di tiap produk sebelum membeli.</span></div>
-    <div><b>Order lewat WhatsApp & Ketentuan</b><span>Tekan tombol beli, pesan otomatis terisi. Produk tidak sesuai bisa banding dan mendapat pengembalian dana yang sesuai ( Sistem Admin ).</span></div>
+    <div><b>Order lewat WhatsApp & Ketentuan</b><span>Tekan tombol beli, pesan otomatis terisi. Produk dikirim langsung dari penjual, bisa dikirim dari admin jika penjual berkenan. Produk tidak sesuai bisa banding dan mendapat pengembalian dana yang sesuai ( Sistem Admin ).</span></div>
     <div><b>Anonym & Jastip</b><span>Kami menghargai privasi anda sebagai penjual untuk tidak dikenali & Mengapresiasi bagi yang menitipkan produknya, Jastip bisa dibeli langsung dari penjual tanpa melalui admin & bisa memalui admin jika anda memiliki keraguan produk tersebut.</span></div>
   </div>
 </main>
@@ -121,15 +121,15 @@ const SLIDES = [
 ];
 
 /* Satu blok { } = satu produk. Salin-tempel blok untuk menambah.
-   kategori: "Anonym" atau "Jastip"
+   kategori: "Anonym" atau "Jastip" atau "Jasa RMX"
    gambar / audio: nama file di folder yang sama ("" = kotak PNG) */
 const PRODUK = [
   { judul:"FLM Melodi Onty",   harga:"IDR. 80k", kategori:"Anonym", gambar:"etalase1.jpg", audio:"etalase1.mp3", link:"" },
   { judul:"Segera Hadir", harga:"IDR. 0k", kategori:"Jastip",       gambar:"", audio:"etalase1.mp3", link:"" },
   { judul:"Segera Hadir", harga:"IDR. 0k", kategori:"Anonym", gambar:"", audio:"etalase1.mp3", link:"" },
-  { judul:"Segera Hadir", harga:"IDR. 0k", kategori:"Anonym",       gambar:"", audio:"etalase1.mp3", link:"" },
+  { judul:"Segera Hadir", harga:"IDR. 0k", kategori:"Jasa RMX",       gambar:"", audio:"etalase1.mp3", link:"" },
 ];
-const KATEGORI = ["Semua","Anonym","Jastip"];
+const KATEGORI = ["Semua","Anonym","Jastip","Jasa RMX"];
 /* ========================================= */
 
 const $ = (s) => document.querySelector(s);
