@@ -83,11 +83,11 @@ h3.t{font-size:1.15rem;margin:22px 0 12px;font-weight:800}
 .beli{background:linear-gradient(120deg,#4ac9dd,#4a9fcb);color:#062e39}
 .chat{background:var(--glass-strong);border:1px solid var(--line);color:var(--pri2)}
 .beli:active,.chat:active{transform:scale(.97)}
-.sp-row{width:100%;min-width:0;box-sizing:border-box;border-radius:17px;padding:11px 13px;display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:8px 11px}
+.sp-row{position:relative;width:100%;min-width:0;box-sizing:border-box;border-radius:17px;padding:11px 13px;display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:8px 11px}
 .sp-th{width:50px;height:50px;border-radius:12px;overflow:hidden;flex:none;background:rgba(80,197,218,.2);display:grid;place-items:center}
-.sp-info{min-width:0;grid-column:2;grid-row:1}
+.sp-info{min-width:0;grid-column:2;grid-row:1;padding-right:58px}
 .sp-info h4{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;color:var(--txt);line-height:1.4}
-.sp-player{grid-column:1 / -1;grid-row:2;min-width:0;width:100%;max-width:none}.sp-player .pl{width:100%;min-width:0}.sp-player .track{width:100%}
+.sp-player{grid-column:1 / -1;grid-row:2;min-width:0;width:100%;max-width:none}.sp-player .pl{width:100%;min-width:0;grid-template-columns:32px minmax(0,1fr);gap:9px}.sp-player .track{width:100%;min-width:0}.sp-player .equalizer{position:absolute;right:14px;top:14px;margin:0;height:25px;z-index:2;pointer-events:none}
 .sp-bottom{grid-column:1 / -1;grid-row:3;display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}.sp-hrg{white-space:nowrap;flex:none}.sp-acts{display:flex;gap:6px;align-self:center}
 .sp-acts a{font-size:.7rem;padding:8px 11px;border-radius:99px;text-decoration:none;font-weight:800;white-space:nowrap}
 .sp-acts .beli{background:linear-gradient(120deg,#4ac9dd,#4a9fcb);color:#062e39}
@@ -98,8 +98,10 @@ h3.t{font-size:1.15rem;margin:22px 0 12px;font-weight:800}
  .sp-th{grid-column:1;grid-row:1;width:42px;height:42px}
  .sp-info{grid-column:2;grid-row:1;min-width:0}
  .sp-info h4{font-size:.84rem;white-space:normal;overflow-wrap:anywhere;line-height:1.25}
+ .sp-info{padding-right:58px}
  .sp-meta{display:block;margin-top:3px}
  .sp-player{grid-column:1 / 3;grid-row:2;width:100%;max-width:none}
+ .sp-player .equalizer{top:14px;right:14px}
  .sp-bottom{grid-column:1 / 3;grid-row:3;width:100%}
  .sp-hrg{margin:0;align-self:center;font-size:.82rem}
  .sp-acts{width:auto;justify-content:flex-end}
@@ -227,7 +229,7 @@ const SLIDES=[
 ];
 const $=s=>document.querySelector(s), wa=t=>"https://wa.me/"+NOMOR_WA+"?text="+encodeURIComponent(PESAN_WA+(t||""));
 let filter="Semua",query="",shown=PER_HALAMAN,activeAudio=null,slideIndex=0,slideTimer;
-const categories=["Semua","Anonym & Jastip","Jasa RMX","Jasa","Sample"];
+const categories=["Semua","FLM Anonym & Jastip","Jasa RMX","Jasa","Sample"];
 function themeInit(){let t="light";try{t=localStorage.getItem("flm-tema")||"light"}catch(e){}document.documentElement.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content=t==="dark"?"#071b22":"#eafaff";$("#themeBtn").textContent=t==="dark"?"☀":"☾"}
 $("#themeBtn").onclick=()=>{let t=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content=t==="dark"?"#071b22":"#eafaff";$("#themeBtn").textContent=t==="dark"?"☀":"☾";try{localStorage.setItem("flm-tema",t)}catch(e){}};
 function renderSlides(){
@@ -238,7 +240,7 @@ function showSlide(n){slideIndex=n;document.querySelectorAll(".slide").forEach((
 function startSlides(){clearInterval(slideTimer);if(!matchMedia("(prefers-reduced-motion:reduce)").matches)slideTimer=setInterval(()=>showSlide((slideIndex+1)%SLIDES.length),5200)}
 function renderCategories(){
  $("#kat").innerHTML="";
- categories.forEach(k=>{let count=k==="Semua"?PRODUK.length:k==="Anonym & Jastip"?PRODUK.filter(p=>["Anonym","Jastip"].includes(p.kategori)).length:k==="Jasa RMX"?PRODUK.filter(p=>p.kategori===k).length:"";let b=document.createElement("button");b.setAttribute("aria-pressed",String(k===filter));b.textContent=k;if(count!==""){let sp=document.createElement("span");sp.textContent=count;b.append(sp)}b.onclick=()=>{filter=k;shown=PER_HALAMAN;renderCategories();renderGrid()};$("#kat").append(b)});
+ categories.forEach(k=>{let count=k==="Semua"?PRODUK.length:k==="FLM Anonym & Jastip"?PRODUK.filter(p=>["Anonym","Jastip"].includes(p.kategori)).length:k==="Jasa RMX"?PRODUK.filter(p=>p.kategori===k).length:"";let b=document.createElement("button");b.setAttribute("aria-pressed",String(k===filter));b.textContent=k;if(count!==""){let sp=document.createElement("span");sp.textContent=count;b.append(sp)}b.onclick=()=>{filter=k;shown=PER_HALAMAN;renderCategories();renderGrid()};$("#kat").append(b)});
 }
 function fmtTime(s){if(!Number.isFinite(s))return"0:00";let m=Math.floor(s/60),sec=Math.floor(s%60);return m+":"+String(sec).padStart(2,"0")}
 function setupAudio(p,box){
@@ -260,16 +262,16 @@ function setupAudio(p,box){
 }
 function audioMarkup(){return '<div class="pl"><button class="play" type="button"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></button><div class="track"><div class="bar"><i></i></div><div class="seek-times"><span>0:00</span><span>0:00</span></div></div><div class="equalizer">'+Array.from({length:5},()=>'<i></i>').join("")+'</div></div>'}
 function productCard(p){
- let c=document.createElement("article");c.className="p";c.innerHTML='<div class="th"></div><h4></h4><span class="tag"></span>'+audioMarkup()+'<div class="hrg"></div><div class="acts"><a class="beli" target="_blank" rel="noopener">Beli Sekarang</a><a class="chat" target="_blank" rel="noopener">Tanya Admin</a></div>';
+ let c=document.createElement("article");c.className="p";c.innerHTML='<div class="th"></div><h4></h4><span class="tag"></span>'+audioMarkup()+'<div class="hrg"></div><div class="acts"><a class="beli" target="_blank" rel="noopener">Beli Sekarang</a></div>';
  let th=c.querySelector(".th");if(p.gambar){let im=document.createElement("img");im.src=p.gambar;im.alt=p.judul;im.loading="lazy";th.append(im)}else th.textContent="♪";
- c.querySelector("h4").textContent=p.judul;c.querySelector(".tag").textContent=p.kategori;c.querySelector(".hrg").textContent=p.harga;c.querySelector(".beli").href=wa(p.judul);c.querySelector(".chat").href="https://wa.me/"+NOMOR_WA+"?text="+encodeURIComponent("Halo, saya mau tanya produk "+p.judul);
+ c.querySelector("h4").textContent=p.judul;c.querySelector(".tag").textContent=p.kategori;c.querySelector(".hrg").textContent=p.harga;c.querySelector(".beli").href=wa(p.judul);
  setupAudio(p,c.querySelector(".pl"));return c;
 }
 function productRow(p,i){
- let r=document.createElement("article");r.className="sp-row";r.innerHTML='<div class="sp-th"></div><div class="sp-info"><h4></h4><div class="sp-meta"></div></div><div class="sp-player">'+audioMarkup()+'</div><div class="sp-bottom"><div class="sp-hrg"></div><div class="sp-acts"><a class="beli" target="_blank" rel="noopener">Beli</a><a class="chat" target="_blank" rel="noopener">Tanya</a></div></div>';
+ let r=document.createElement("article");r.className="sp-row";r.innerHTML='<div class="sp-th"></div><div class="sp-info"><h4></h4><div class="sp-meta"></div></div><div class="sp-player"><div class="pl"><button class="play" type="button"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></button><div class="track"><div class="bar"><i></i></div><div class="seek-times"><span>0:00</span><span>0:00</span></div></div><div class="equalizer">'+Array.from({length:5},()=>'<i></i>').join('')+'</div></div></div><div class="sp-bottom"><div class="sp-hrg"></div><div class="sp-acts"><a class="beli" target="_blank" rel="noopener">Beli Sekarang</a></div></div>';
  let th=r.querySelector(".sp-th");if(p.gambar){let im=document.createElement("img");im.src=p.gambar;im.alt=p.judul;im.loading="lazy";th.append(im)}else th.textContent="♪";
- r.querySelector("h4").textContent=p.judul;r.querySelector(".sp-meta").textContent=p.kategori;r.querySelector(".sp-hrg").textContent=p.harga;r.querySelector(".beli").href=wa(p.judul);r.querySelector(".chat").href="https://wa.me/"+NOMOR_WA+"?text="+encodeURIComponent("Halo, saya mau tanya produk "+p.judul);
- setupAudio(p,r.querySelector(".pl"));return r;
+ r.querySelector("h4").textContent=p.judul;r.querySelector(".sp-meta").textContent=p.kategori;r.querySelector(".sp-hrg").textContent=p.harga;r.querySelector(".beli").href=wa(p.judul);
+ setupAudio(p,r);return r;
 }
 function renderGrid(){
  if(activeAudio){activeAudio.pause();activeAudio=null}
@@ -277,8 +279,8 @@ function renderGrid(){
  $("#manualSection").hidden=!isManual;$("#searchWrap").hidden=isManual;$("#produk").hidden=isManual;$("#grid").hidden=isManual;$("#more").hidden=isManual;
  $("#jasaPanel").hidden=filter!=="Jasa";$("#samplePanel").hidden=filter!=="Sample";
  if(isManual){$("#more").innerHTML="";return}
- let list=PRODUK.filter(p=>(filter==="Semua"||(filter==="Anonym & Jastip"?["Anonym","Jastip"].includes(p.kategori):p.kategori===filter))&&(!query||(p.judul+" "+p.kategori+" "+p.harga).toLowerCase().includes(query)));
- let grid=$("#grid");grid.innerHTML="";grid.className=filter==="Semua"?"grid":"grid spotify";$("#produk").textContent=query?'Hasil pencarian "'+query+'"':filter==="Semua"?"Semua produk":"Etalase "+filter;
+ let list=PRODUK.filter(p=>(filter==="Semua"||(filter==="FLM Anonym & Jastip"?["Anonym","Jastip"].includes(p.kategori):p.kategori===filter))&&(!query||(p.judul+" "+p.kategori+" "+p.harga).toLowerCase().includes(query)));
+ let grid=$("#grid");grid.innerHTML="";grid.className=filter==="Semua"?"grid":"grid spotify";$("#produk").textContent=query?'Hasil pencarian "'+query+'"':filter==="Semua"?"Semua produk":filter==="FLM Anonym & Jastip"?"Etalase FLM Anonym & Jastip":"Etalase "+filter;
  if(!list.length){let e=document.createElement("div");e.className="kosong";e.textContent="Tidak ada produk yang cocok.";grid.append(e);$("#more").innerHTML="";return}
  list.slice(0,shown).forEach((p,i)=>grid.append(filter==="Semua"?productCard(p):productRow(p,i)));
  $("#more").innerHTML="";if(list.length>shown){let b=document.createElement("button");b.textContent="Lihat lainnya ("+(list.length-shown)+")";b.onclick=()=>{shown+=PER_HALAMAN;renderGrid()};$("#more").append(b)}
