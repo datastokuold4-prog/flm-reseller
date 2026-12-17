@@ -61,7 +61,7 @@ header .wrap{min-height:66px;display:flex;align-items:center;gap:12px}
 .search-box input::placeholder{color:var(--mut)}
 h3.t{font-size:1.15rem;margin:22px 0 12px;font-weight:800}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:14px}
-.grid.spotify{display:flex;flex-direction:column;gap:9px}
+.grid.spotify{display:flex;flex-direction:column;gap:9px;width:100%;max-width:680px;margin-inline:auto}
 .p,.sp-row{border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);box-shadow:0 6px 22px var(--shadow);transition:transform .28s,background .4s,border-color .4s,box-shadow .3s}
 .p{border-radius:22px;padding:12px;display:flex;flex-direction:column;gap:10px}
 .p:hover,.sp-row:hover{transform:translateY(-3px);box-shadow:0 12px 28px var(--shadow)}
@@ -83,24 +83,26 @@ h3.t{font-size:1.15rem;margin:22px 0 12px;font-weight:800}
 .beli{background:linear-gradient(120deg,#4ac9dd,#4a9fcb);color:#062e39}
 .chat{background:var(--glass-strong);border:1px solid var(--line);color:var(--pri2)}
 .beli:active,.chat:active{transform:scale(.97)}
-.sp-row{border-radius:17px;padding:13px;display:grid;grid-template-columns:50px minmax(0,1fr) auto;align-items:center;gap:10px 13px}
+.sp-row{width:100%;min-width:0;box-sizing:border-box;border-radius:17px;padding:11px 13px;display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:8px 11px}
 .sp-th{width:50px;height:50px;border-radius:12px;overflow:hidden;flex:none;background:rgba(80,197,218,.2);display:grid;place-items:center}
-.sp-info{flex:1;min-width:0}
+.sp-info{min-width:0;grid-column:2;grid-row:1}
 .sp-info h4{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;color:var(--txt);line-height:1.4}
-.sp-pl{width:min(100%,260px);grid-column:2 / 4;grid-row:2}
-.sp-acts{display:flex;gap:6px;grid-column:3;grid-row:1}
+.sp-player{grid-column:2 / 4;grid-row:2;min-width:0;width:100%;max-width:430px}.sp-player .pl{width:100%;min-width:0}.sp-player .seek-times{width:100%}
+.sp-acts{display:flex;gap:6px;grid-column:3;grid-row:1;align-self:center}
 .sp-acts a{font-size:.7rem;padding:8px 11px;border-radius:99px;text-decoration:none;font-weight:800;white-space:nowrap}
 .sp-acts .beli{background:linear-gradient(120deg,#4ac9dd,#4a9fcb);color:#062e39}
 .sp-acts .chat{border:1px solid var(--line);color:var(--pri2)}
 @media(max-width:700px){
- .sp-row{grid-template-columns:44px minmax(0,1fr);gap:9px 11px}
- .sp-th{grid-column:1;grid-row:1}
+ .grid.spotify{max-width:100%;gap:8px}
+ .sp-row{grid-template-columns:42px minmax(0,1fr);gap:8px 10px;padding:10px}
+ .sp-th{grid-column:1;grid-row:1;width:42px;height:42px}
  .sp-info{grid-column:2;grid-row:1;min-width:0}
- .sp-info h4{font-size:.9rem;white-space:normal;overflow-wrap:anywhere}
+ .sp-info h4{font-size:.84rem;white-space:normal;overflow-wrap:anywhere;line-height:1.25}
  .sp-meta{display:block;margin-top:3px}
- .sp-pl{grid-column:1 / 3;grid-row:2;width:100%}
- .sp-hrg{grid-column:1;grid-row:3;margin:0;align-self:center}
+ .sp-player{grid-column:1 / 3;grid-row:2;width:100%;max-width:none}
+ .sp-hrg{grid-column:1;grid-row:3;margin:0;align-self:center;font-size:.8rem}
  .sp-acts{grid-column:2;grid-row:3;width:100%;justify-content:flex-end}
+ .sp-acts a{font-size:.67rem;padding:7px 9px}
 }
 .more{text-align:center;margin:18px 0}
 .more button{border:1px solid var(--line);background:var(--glass-strong);color:var(--pri2);font-weight:800;padding:11px 22px;border-radius:99px;cursor:pointer;backdrop-filter:blur(16px)}
@@ -180,15 +182,24 @@ dialog::backdrop{background:rgba(4,25,32,.35);backdrop-filter:blur(5px)}
 <dialog id="communityDialog">
  <div class="dh"><span>Komunitas</span><button id="closeCommunity" type="button" aria-label="Tutup">×</button></div>
  <div class="db">
-  <form class="community-form" id="communityForm">
-   <label for="communityText"><strong>Bagikan sesuatu ke komunitas</strong></label>
-   <textarea id="communityText" maxlength="3000" placeholder="Tulis sesuatu..."></textarea>
-   <label for="communityMedia">Tambahkan foto atau video (opsional)</label>
-   <input id="communityMedia" type="file" accept="image/*,video/*">
-   <button type="submit">Posting</button>
-   <p class="note-hint">Postingan disimpan di browser/perangkat ini. Untuk dilihat pengguna lain dari perangkat berbeda, komunitas memerlukan server dan database bersama.</p>
-  </form>
-  <div class="community-feed" id="communityFeed"><div class="community-empty">Belum ada postingan.</div></div>
+  <!-- EDIT KOMUNITAS DI DALAM CODING: duplikat .community-post untuk menambah postingan. -->
+  <div class="community-feed" id="communityFeed">
+   <article class="community-post"><div class="community-date">Pengumuman</div><p>Selamat datang di komunitas RESALE FLM / JASTIP!</p></article>
+   <!-- CONTOH POSTING FOTO:
+   <article class="community-post">
+    <div class="community-date">18 Desember 2026</div>
+    <p>Tulis keterangan foto di sini.</p>
+    <img src="nama-foto.jpg" alt="Foto komunitas">
+   </article>
+   -->
+   <!-- CONTOH POSTING VIDEO:
+   <article class="community-post">
+    <div class="community-date">18 Desember 2026</div>
+    <p>Tulis keterangan video di sini.</p>
+    <video src="nama-video.mp4" controls playsinline></video>
+   </article>
+   -->
+  </div>
  </div>
 </dialog>
 <script>
@@ -240,7 +251,7 @@ function productCard(p){
  setupAudio(p,c.querySelector(".pl"));return c;
 }
 function productRow(p,i){
- let r=document.createElement("article");r.className="sp-row";r.innerHTML='<div class="sp-th"></div><div class="sp-info"><h4></h4><div class="sp-meta"></div></div>'+audioMarkup()+'<div class="sp-hrg"></div><div class="sp-acts"><a class="beli" target="_blank" rel="noopener">Beli</a><a class="chat" target="_blank" rel="noopener">Tanya</a></div>';
+ let r=document.createElement("article");r.className="sp-row";r.innerHTML='<div class="sp-th"></div><div class="sp-info"><h4></h4><div class="sp-meta"></div></div><div class="sp-player">'+audioMarkup()+'</div><div class="sp-hrg"></div><div class="sp-acts"><a class="beli" target="_blank" rel="noopener">Beli</a><a class="chat" target="_blank" rel="noopener">Tanya</a></div>';
  let th=r.querySelector(".sp-th");if(p.gambar){let im=document.createElement("img");im.src=p.gambar;im.alt=p.judul;im.loading="lazy";th.append(im)}else th.textContent="♪";
  r.querySelector("h4").textContent=p.judul;r.querySelector(".sp-meta").textContent=p.kategori;r.querySelector(".sp-hrg").textContent=p.harga;r.querySelector(".beli").href=wa(p.judul);r.querySelector(".chat").href="https://wa.me/"+NOMOR_WA+"?text="+encodeURIComponent("Halo, saya mau tanya produk "+p.judul);
  setupAudio(p,r.querySelector(".pl"));return r;
@@ -255,54 +266,8 @@ function renderGrid(){
 }
 $("#cari").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();shown=PER_HALAMAN;renderGrid()});
 
-const communityDB="flm-community-db",communityStore="posts";
-function openCommunityDB(){
- return new Promise((resolve,reject)=>{
-  const req=indexedDB.open(communityDB,1);
-  req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(communityStore))db.createObjectStore(communityStore,{keyPath:"id",autoIncrement:true})};
-  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
- });
-}
-async function getPosts(){
- const db=await openCommunityDB();
- return new Promise((resolve,reject)=>{const tx=db.transaction(communityStore,"readonly"),req=tx.objectStore(communityStore).getAll();req.onsuccess=()=>resolve(req.result.reverse());req.onerror=()=>reject(req.error)});
-}
-async function savePost(post){
- const db=await openCommunityDB();
- return new Promise((resolve,reject)=>{const tx=db.transaction(communityStore,"readwrite");tx.objectStore(communityStore).add(post);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error)});
-}
-async function renderCommunity(){
- const feed=$("#communityFeed");feed.innerHTML="";
- try{
-  const posts=await getPosts();
-  if(!posts.length){feed.innerHTML='<div class="community-empty">Belum ada postingan. Jadilah yang pertama!</div>';return}
-  posts.forEach(post=>{
-   const card=document.createElement("article");card.className="community-post";
-   const date=document.createElement("div");date.className="community-date";date.textContent=new Date(post.createdAt).toLocaleString("id-ID");
-   card.append(date);
-   if(post.text){const p=document.createElement("p");p.textContent=post.text;card.append(p)}
-   if(post.media){const media=document.createElement(post.mediaType==="video"?"video":"img");media.src=post.media;if(post.mediaType==="video"){media.controls=true;media.preload="metadata"}else media.alt="Foto postingan komunitas";card.append(media)}
-   feed.append(card);
-  });
- }catch(e){feed.innerHTML='<div class="community-empty">Penyimpanan komunitas tidak tersedia di browser ini.</div>'}
-}
-$("#openCommunity").onclick=()=>{$("#communityDialog").showModal();renderCommunity()};
+$("#openCommunity").onclick=()=>$("#communityDialog").showModal();
 $("#closeCommunity").onclick=()=>$("#communityDialog").close();
-$("#communityForm").addEventListener("submit",async e=>{
- e.preventDefault();
- const text=$("#communityText").value.trim(),file=$("#communityMedia").files[0];
- if(!text&&!file){alert("Tulis pesan atau pilih foto/video terlebih dahulu.");return}
- let media=null,mediaType=null;
- if(file){
-  if(file.size>35*1024*1024){alert("Ukuran file maksimal 35 MB.");return}
-  media=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error);reader.readAsDataURL(file)});
-  mediaType=file.type.startsWith("video/")?"video":"image";
- }
- try{
-  await savePost({text,media,mediaType,createdAt:new Date().toISOString()});
-  $("#communityText").value="";$("#communityMedia").value="";await renderCommunity();
- }catch(err){alert("Posting gagal disimpan. Coba gunakan file yang lebih kecil atau kosongkan ruang penyimpanan browser.")}
-});
 $("#fWa").href="https://wa.me/"+NOMOR_WA;
 themeInit();renderSlides();startSlides();renderCategories();renderGrid();
 </script>
