@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>FLM Resale Ori/KW</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap">
+<title>RESALE FLM / JASTIP</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{
-  --bg:#ffffff;--card:#ffffff;--soft:#e6f9fc;--line:#b8eef7;
+  --bg:#f8fdff;--card:#ffffff;--soft:#e6f9fc;--line:#b8eef7;
   --pri:#00b4d8;--pri2:#0096c7;--onpri:#ffffff;--sage:#90e0ef;
   --txt:#0d2b36;--mut:#527a88;--track:rgba(0,180,216,.22);
-  --hbg:#00b4d8;--htx:#ffffff;--info:#0096c7;--infotx:#ffffff;--shadow:rgba(0,120,150,.10);
+  --hbg:#00b4d8;--htx:#ffffff;--info:#0096c7;--infotx:#ffffff;--shadow:rgba(0,120,150,.08);
   color-scheme:light;
 }
 :root[data-theme=dark]{
@@ -26,72 +27,114 @@ body{margin:0;background:var(--bg);color:var(--txt);font-family:Montserrat,"Helv
 a{color:inherit}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--pri);outline-offset:3px;border-radius:8px}
 [hidden]{display:none!important}
-.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
-.info{background:var(--info);color:var(--infotx);text-align:center;font-size:.8rem;font-weight:700;padding:9px 12px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+
 header{position:sticky;top:0;z-index:20;background:var(--hbg);color:var(--htx);padding-top:env(safe-area-inset-top,0px);box-shadow:0 2px 10px var(--shadow);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:58px}
-.logo{font-weight:800;font-size:1.05rem;text-decoration:none;letter-spacing:.02em}
-nav{display:flex;gap:16px;font-weight:700;font-size:.8rem;margin-left:auto}
-nav a{text-decoration:none}nav a:hover{text-decoration:underline}
-@media(max-width:760px){nav{display:none}.logo{font-size:.88rem;margin-right:auto}}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding-top:8px;padding-bottom:8px}
+.brand{display:flex;flex-direction:column;gap:2px;text-decoration:none}
+.logo{font-weight:800;font-size:1.05rem;letter-spacing:.02em;line-height:1.15}
+.sublogo{font-size:.72rem;font-weight:600;opacity:.92;letter-spacing:.01em}
+nav{display:flex;gap:14px;font-weight:700;font-size:.8rem;margin-left:auto;align-items:center}
+nav a{text-decoration:none;white-space:nowrap}nav a:hover{text-decoration:underline}
+@media(max-width:760px){nav{display:none}.brand{margin-right:auto}.logo{font-size:.92rem}.sublogo{font-size:.66rem}}
 #akun{display:flex;gap:8px;align-items:center}
-.hb{all:unset;cursor:pointer;background:var(--htx);color:var(--hbg);font-weight:700;font-size:.78rem;padding:8px 14px;border-radius:99px}
-.hb.g{background:transparent;color:var(--htx);border:1.5px solid var(--htx);padding:6.5px 12.5px}
-.hb.ic{padding:7px 11px;font-size:1rem;line-height:1}
+.hb{all:unset;cursor:pointer;background:var(--htx);color:var(--hbg);font-weight:700;font-size:.76rem;padding:7.5px 13px;border-radius:99px;white-space:nowrap}
+.hb.g{background:transparent;color:var(--htx);border:1.5px solid var(--htx);padding:6px 12px}
+.hb.ic{padding:7px 10px;font-size:.95rem;line-height:1}
 .hb:focus-visible{outline:2px solid var(--htx);outline-offset:2px}
 
-.hero{position:relative;margin:18px 0;border-radius:24px;overflow:hidden;min-height:260px}
-.slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:28px;opacity:0;visibility:hidden;transition:opacity .5s}
-.slide.on{opacity:1;visibility:visible;position:relative;min-height:260px}
+/* Slide ringkas & tidak terlalu lebar */
+.hero-wrap{max-width:860px;margin:16px auto 14px}
+.hero{position:relative;border-radius:20px;overflow:hidden;min-height:155px;box-shadow:0 4px 16px var(--shadow)}
+.slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;opacity:0;visibility:hidden;transition:opacity .45s}
+.slide.on{opacity:1;visibility:visible;position:relative;min-height:155px}
 .s1{background:linear-gradient(120deg,#48cae4,#0096c7);color:#ffffff}
-.s2{background:var(--card);color:var(--txt);border:2px solid var(--pri);border-radius:24px}
+.s2{background:var(--card);color:var(--txt);border:2px solid var(--pri);border-radius:20px}
 .s3{background:linear-gradient(120deg,#00b4d8,#00779e);color:#ffffff}
 :root[data-theme=dark] .s3{background:linear-gradient(120deg,#124a5e,#092c38)}
-.slide h2{margin:0 0 10px;font-size:clamp(1.4rem,6vw,2.2rem);line-height:1.1;font-weight:800}
-.slide p{margin:0 0 18px;max-width:34ch;font-weight:500;line-height:1.5}
-.btn{display:inline-block;background:#ffffff;color:#00779e;text-decoration:none;font-weight:700;font-size:.9rem;padding:12px 20px;border-radius:99px}
+.slide h2{margin:0 0 6px;font-size:clamp(1.15rem,4vw,1.6rem);line-height:1.15;font-weight:800}
+.slide p{margin:0 0 12px;max-width:40ch;font-weight:500;font-size:.86rem;line-height:1.4}
+.btn{display:inline-block;background:#ffffff;color:#00779e;text-decoration:none;font-weight:700;font-size:.82rem;padding:9px 16px;border-radius:99px}
 .s2 .btn{background:var(--pri);color:var(--onpri)}
 .s3 .btn{background:#ffffff;color:#00779e}
-.slide img{width:clamp(110px,34%,220px);aspect-ratio:1/1;object-fit:cover;border-radius:20px}
-.dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:8px;z-index:2}
-.dots button{all:unset;cursor:pointer;width:10px;height:10px;border-radius:50%;background:rgba(128,128,128,.45)}
-.dots button[aria-current=true]{background:var(--pri);width:24px;border-radius:99px}
+.slide img{width:clamp(80px,22%,125px);aspect-ratio:1/1;object-fit:cover;border-radius:16px;flex:none}
+.dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:6px;z-index:2}
+.dots button{all:unset;cursor:pointer;width:8px;height:8px;border-radius:50%;background:rgba(128,128,128,.45)}
+.dots button[aria-current=true]{background:var(--pri);width:20px;border-radius:99px}
 
-h3.t{font-size:1.25rem;font-weight:800;margin:26px 0 14px;color:var(--pri2)}
-.kat{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+/* Kategori + Pencarian */
+.kat-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.kat{display:flex;flex-wrap:wrap;gap:8px}
 .kat button{all:unset;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-weight:700;font-size:.8rem;color:var(--txt)}
 .kat button span{color:var(--mut);font-weight:500;margin-left:6px;font-size:.72rem}
 .kat button[aria-pressed=true]{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
-.kat button[aria-pressed=true] span{color:var(--onpri);opacity:.85}
-.kat button:focus-visible{outline:2px solid var(--pri);outline-offset:3px}
+.kat button[aria-pressed=true] span{color:var(--onpri);opacity:.88}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.search-box{margin:14px 0 6px;display:flex;gap:8px;align-items:center}
+.search-box input{flex:1;padding:11px 16px;border:1.5px solid var(--line);border-radius:99px;background:var(--card);color:var(--txt);font-size:.9rem;box-shadow:0 2px 8px var(--shadow)}
+.search-box input::placeholder{color:var(--mut)}
+.search-box button{all:unset;cursor:pointer;padding:10px 14px;border-radius:99px;background:var(--soft);color:var(--pri2);font-weight:700;font-size:.78rem;border:1px solid var(--line)}
+
+h3.t{font-size:1.2rem;font-weight:800;margin:20px 0 12px;color:var(--pri2);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* Grid default (Semua) */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:14px}
 .grid.feed{grid-template-columns:minmax(0,680px);justify-content:center}
+
+/* List style seperti Spotify (untuk kategori selain "Semua" & "Komunitas") */
+.grid.spotify{display:flex;flex-direction:column;gap:8px}
+.sp-row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:0 2px 6px var(--shadow);transition:border-color .15s,background .15s}
+.sp-row:hover{background:var(--soft);border-color:var(--pri)}
+.sp-no{width:22px;text-align:center;font-size:.82rem;font-weight:700;color:var(--mut);flex:none}
+.sp-th{width:50px;height:50px;border-radius:10px;background:var(--sage);overflow:hidden;flex:none;display:grid;place-items:center;font-weight:800;color:#fff}
+.sp-th img{width:100%;height:100%;object-fit:cover;display:block}
+.sp-info{flex:1;min-width:0}
+.sp-info h4{margin:0;font-size:.9rem;font-weight:700;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-meta{font-size:.74rem;color:var(--mut);margin-top:2px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sp-pl{display:flex;align-items:center;gap:8px;width:150px;flex:none}
+.sp-pl button{all:unset;cursor:pointer;width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex:none}
+.sp-pl svg{width:16px;height:16px;fill:var(--pri)}
+.sp-hrg{font-weight:800;color:var(--pri2);font-size:.86rem;min-width:95px;text-align:right;flex:none}
+.sp-acts{display:flex;gap:6px;flex:none;align-items:center}
+.sp-acts a{padding:7px 12px;border-radius:99px;font-size:.74rem;font-weight:700;text-decoration:none;white-space:nowrap}
+.sp-acts .beli{background:var(--pri);color:var(--onpri)}
+.sp-acts .chat{background:transparent;color:var(--pri2);border:1.5px solid var(--pri)}
+@media(max-width:700px){
+  .sp-row{flex-wrap:wrap;gap:10px;padding:10px}
+  .sp-no{display:none}
+  .sp-pl{width:100%;order:3}
+  .sp-hrg{min-width:0;text-align:left}
+  .sp-acts{order:4;width:100%;justify-content:flex-end}
+}
+
+/* Kartu Grid (Semua) */
 .p{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:10px;box-shadow:0 2px 8px var(--shadow)}
 .th{aspect-ratio:1/1;border-radius:14px;background:var(--sage);color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.5rem;overflow:hidden}
 .th img{width:100%;height:100%;object-fit:cover;display:block}
 .p h4{margin:0;font-size:.9rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;line-height:1.3}
-.tag{font-size:.7rem;color:var(--mut);font-weight:500}
+.tag{font-size:.7rem;color:var(--mut);font-weight:600}
 .pl{display:flex;align-items:center;gap:8px}
 .pl button{all:unset;cursor:pointer;width:26px;height:26px;display:grid;place-items:center;flex:none}
 .pl svg{width:22px;height:22px;fill:var(--pri)}
-.bar{flex:1;height:10px;border-radius:99px;background:var(--track);cursor:pointer;position:relative;overflow:hidden}
+.bar{flex:1;height:8px;border-radius:99px;background:var(--track);cursor:pointer;position:relative;overflow:hidden}
 .bar i{position:absolute;inset:0;background:var(--pri);transform-origin:left;transform:scaleX(0)}
 .hrg{font-weight:800;color:var(--pri2)}
-.acts{display:grid;gap:8px;margin-top:auto}
-.beli,.chat{display:block;text-align:center;font-weight:700;font-size:.82rem;text-decoration:none;padding:10px;border-radius:12px}
+.acts{display:grid;gap:7px;margin-top:auto}
+.beli,.chat{display:block;text-align:center;font-weight:700;font-size:.8rem;text-decoration:none;padding:9px;border-radius:12px}
 .beli{background:var(--pri);color:var(--onpri)}.beli:hover{background:var(--pri2)}
 .chat{background:transparent;color:var(--pri2);border:1.5px solid var(--pri)}.chat:hover{background:var(--soft)}
 .adm{display:flex;gap:6px;padding-top:8px;border-top:1px dashed var(--line)}
+.sp-adm{display:flex;gap:6px;width:100%;order:5;padding-top:6px;border-top:1px dashed var(--line);justify-content:flex-end}
+
 .more{text-align:center;margin-top:18px}
-.more button,.pbtn{all:unset;cursor:pointer;background:var(--pri);color:var(--onpri);font-weight:700;font-size:.9rem;padding:12px 26px;border-radius:99px;display:inline-block;text-align:center}
+.more button,.pbtn{all:unset;cursor:pointer;background:var(--pri);color:var(--onpri);font-weight:700;font-size:.88rem;padding:11px 22px;border-radius:99px;display:inline-block;text-align:center}
 .more button:hover,.pbtn:hover{background:var(--pri2)}
 .pbtn[disabled]{opacity:.6;cursor:wait}
-.pbtn.sm{font-size:.76rem;padding:8px 14px}
-.pbtn.alt{background:transparent;color:var(--pri2);border:1.5px solid var(--pri);padding:6.5px 12.5px}
+.pbtn.sm{font-size:.75rem;padding:7px 13px}
+.pbtn.alt{background:transparent;color:var(--pri2);border:1.5px solid var(--pri);padding:6px 12px}
 .pbtn.alt:hover{background:var(--soft)}
-.pbtn.sm.alt{padding:6.5px 12.5px}
-.kosong{color:var(--mut);text-align:center;padding:24px;border:1px dashed var(--line);border-radius:16px;grid-column:1/-1}
+.pbtn.sm.alt{padding:5.5px 11.5px}
+.kosong{color:var(--mut);text-align:center;padding:24px;border:1px dashed var(--line);border-radius:16px;grid-column:1/-1;width:100%}
 
 /* komunitas */
 .post{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:10px;box-shadow:0 2px 8px var(--shadow)}
@@ -124,21 +167,29 @@ textarea{min-height:100px;resize:vertical}
 h4{margin:0 0 10px}
 .note{font-size:.78rem;color:var(--mut);line-height:1.5;margin:8px 0}
 .warn{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:.82rem;line-height:1.5;margin-bottom:12px}
-.warn.sb{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.warn.sb{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.warn .grp{display:flex;gap:8px;flex-wrap:wrap}
 .sep{height:1px;background:var(--line);margin:18px 0}
 .rows{display:grid;gap:10px;margin-top:12px}
 .row{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--card)}
 .row img.mini{width:56px;height:56px;border-radius:10px;object-fit:cover;flex:none;background:var(--soft)}
-.row .inf{flex:1;min-width:0;font-size:.85rem;line-height:1.5}
+.row .inf{flex:1;min-width:0;font-size:.84rem;line-height:1.45}
 .row .inf b{display:block;overflow-wrap:anywhere}
+.row .inf audio{width:100%;height:30px;margin-top:6px}
 .row .bt{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.chip{display:inline-block;font-size:.66rem;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--soft);color:var(--pri2)}
+.chip.pending{background:rgba(217,155,0,.18);color:#8a6200}
+.chip.approved{background:rgba(0,180,216,.18);color:var(--pri2)}
+.chip.rejected{background:rgba(200,70,70,.16);color:#a33333}
+:root[data-theme=dark] .chip.pending{color:#f5c542}
+:root[data-theme=dark] .chip.rejected{color:#f08a8a}
 
 .bdg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:40px}
 .bdg div{border:1px solid var(--line);border-radius:18px;padding:16px;background:var(--card)}
 .bdg b{display:block;margin-bottom:4px;color:var(--pri2)}
 .bdg span{color:var(--mut);font-size:.85rem;line-height:1.5}
 
-footer{margin-top:48px;background:var(--info);color:var(--infotx);padding:30px 0 calc(90px + env(safe-area-inset-bottom,0px))}
+footer{margin-top:48px;background:var(--info);color:var(--infotx);padding:28px 0 calc(90px + env(safe-area-inset-bottom,0px))}
 footer p{opacity:.9;font-size:.85rem;line-height:1.6;margin:6px 0}
 footer a{font-weight:700}
 .fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.35);z-index:30}
@@ -152,9 +203,11 @@ document.documentElement.dataset.theme=t})();
 </script>
 </head>
 <body>
-<div class="info">Tempat jual / beli FLM</div>
 <header><div class="wrap">
-  <a class="logo" href="#" id="logo"></a>
+  <a class="brand" href="#">
+    <span class="logo" id="logo"></span>
+    <span class="sublogo">Tempat jual / beli FLM</span>
+  </a>
   <nav>
     <a href="#produk" data-kat="Semua">Produk</a>
     <a href="#produk" data-kat="Komunitas">Komunitas</a>
@@ -165,9 +218,19 @@ document.documentElement.dataset.theme=t})();
 </div></header>
 
 <main class="wrap">
-  <section class="hero" aria-label="Promo"><div id="slides"></div><div class="dots" id="dots"></div></section>
+  <div class="hero-wrap">
+    <section class="hero" aria-label="Promo"><div id="slides"></div><div class="dots" id="dots"></div></section>
+  </div>
 
-  <div class="kat" id="kat" role="group" aria-label="Kategori"></div>
+  <div class="kat-row">
+    <div class="kat" id="kat" role="group" aria-label="Kategori"></div>
+    <button type="button" class="pbtn sm alt" id="btnAjukan">+ Ajukan Etalase</button>
+  </div>
+
+  <div class="search-box">
+    <input type="search" id="cari" placeholder="Cari produk, judul, atau kategori..." aria-label="Cari produk">
+    <button type="button" id="btnResetCari" hidden>Reset</button>
+  </div>
 
   <h3 class="t" id="produk"><span id="judulEtalase">Semua produk</span></h3>
   <div id="sbar" hidden></div>
@@ -177,21 +240,23 @@ document.documentElement.dataset.theme=t})();
   <div class="bdg" id="info">
     <div><b>Preview dulu</b><span>Putar audio di tiap produk sebelum membeli.</span></div>
     <div><b>Anonym &amp; Jastip</b><span>Kami menghargai privasi anda sebagai penjual untuk tidak dikenali &amp; mengapresiasi bagi yang menitipkan produknya. Jastip bisa dibeli langsung dari penjual tanpa melalui admin &amp; bisa melalui admin jika anda memiliki keraguan produk tersebut.</span></div>
+    <div><b>Ajukan Etalase</b><span>Siapa saja bisa mengisi form ajukan etalase. Data yang masuk akan diperiksa terlebih dahulu dan hanya tampil di web setelah disetujui admin.</span></div>
     <div><b>Order lewat WhatsApp &amp; Ketentuan</b><span>Tekan tombol beli, pesan otomatis terisi. Produk dikirim langsung dari penjual, bisa dikirim dari admin jika penjual berkenan. Produk tidak sesuai bisa banding dan mendapat pengembalian dana yang sesuai (Sistem Admin).</span></div>
   </div>
 </main>
 
 <footer id="kontak"><div class="wrap">
   <strong id="fLogo"></strong>
-  <p>Hubungi kami lewat WhatsApp untuk order dan pertanyaan.</p>
+  <p>Tempat jual / beli FLM. Hubungi kami lewat WhatsApp untuk order dan pertanyaan.</p>
   <p><a id="fWa" href="#" target="_blank" rel="noopener">Chat WhatsApp</a></p>
   <p>© 2027 <span id="fNama"></span></p>
 </div></footer>
 
 <a class="fab" id="fab" href="#" target="_blank" rel="noopener" aria-label="Chat WhatsApp">
-  <svg viewBox="0 0 48 48"><path d="M24 5C13.500 5 5 13 5 23c0 3.600 1.100 6.900 3 9.700L5.500 43l10.800-2.900c2.200 1.200 4.700 1.900 7.700 1.900 10.500 0 19-8 19-18S34.500 5 24 5z"/><path d="M17.500 15c.8-.8 1.700-.7 2.100.2l1.300 3c.2.600 0 1.100-.5 1.600l-.9.900c1.100 2.300 3 4.300 5.500 5.600l1-.9c.5-.5 1.100-.5 1.700-.3l2.900 1.500c.8.400.9 1.300.2 2.200-1.600 1.800-3.800 2.300-6.500 1.300-4.600-1.700-8.400-5.500-9.600-10-.5-1.800.1-3.200 1.300-4.100z"/></svg>
+  <svg viewBox="0 0 48 48"><path d="M24 5C13.5 5 5 13 5 23c0 3.6 1.1 6.9 3 9.7L5.5 43l10.8-2.9c2.2 1.2 4.7 1.9 7.7 1.9 10.5 0 19-8 19-18S34.5 5 24 5z"/><path d="M17.5 15c.8-.8 1.7-.7 2.1.2l1.3 3c.2.6 0 1.1-.5 1.6l-.9.9c1.1 2.3 3 4.3 5.5 5.6l1-.9c.5-.5 1.1-.5 1.7-.3l2.9 1.5c.8.4.9 1.3.2 2.2-1.6 1.8-3.8 2.3-6.5 1.3-4.6-1.7-8.4-5.5-9.6-10-.5-1.8.1-3.2 1.3-4.1z"/></svg>
 </a>
 
+<!-- Dialog Login Admin -->
 <dialog id="dlogin">
   <div class="dh"><b>Login Admin</b><button type="button" aria-label="Tutup" data-close>×</button></div>
   <div class="db">
@@ -199,22 +264,57 @@ document.documentElement.dataset.theme=t})();
       <label class="full">Key Admin<input name="key" type="password" required placeholder="Masukkan key admin" autocomplete="off"></label>
       <div class="full"><button class="pbtn" type="submit">Masuk sebagai admin</button></div>
     </form>
-    <p class="note">Masukkan key admin untuk menambah, mengedit, atau menghapus setiap etalase produk dan postingan komunitas.</p>
+    <p class="note">Masukkan key admin untuk menambah, mengedit, menghapus setiap etalase produk, mengelola komunitas, dan menyetujui pengajuan etalase baru.</p>
   </div>
 </dialog>
+
+<!-- Dialog Ajukan Etalase (Publik / Semua Orang) -->
+<dialog id="dajukan">
+  <div class="dh"><b>Ajukan Etalase Produk</b><button type="button" aria-label="Tutup" data-close>×</button></div>
+  <div class="db">
+    <div class="warn" id="ajukanInfo">Siapa saja bisa mengisi data produk di sini. Produk <b>tidak langsung tampil</b> dan akan menunggu <b>persetujuan admin</b> sebelum dipublikasikan.</div>
+    <form class="f" id="formAjukan">
+      <label>Nama produk<input name="judul" required maxlength="60" placeholder="Contoh: FLM Melodi Terbaru"></label>
+      <label>Harga<input name="harga" required maxlength="30" placeholder="IDR. 100k"></label>
+      <label>Kategori
+        <select name="kategori">
+          <option value="Anonym">Anonym</option>
+          <option value="Jastip">Jastip</option>
+          <option value="Jasa RMX">Jasa RMX</option>
+        </select>
+      </label>
+      <label>Link beli kustom (opsional)<input name="link" type="url" placeholder="https://..."></label>
+      <label>Upload foto produk (opsional)<input name="foto" type="file" accept="image/*"></label>
+      <label>Atau URL foto (opsional)<input name="fotoUrl" placeholder="https://..."></label>
+      <label>Upload audio preview (opsional, maks 10MB)<input name="audio" type="file" accept="audio/*"></label>
+      <label>Atau URL audio (opsional)<input name="audioUrl" placeholder="https://..."></label>
+      <label class="full">Catatan untuk admin (opsional, misal kontak WA pengirim)<input name="catatan" maxlength="120" placeholder="Contoh: WA 08xxxx / menitip atas nama anonym"></label>
+      <div class="full bts"><button class="pbtn" type="submit">Kirim Pengajuan</button></div>
+    </form>
+  </div>
+</dialog>
+
+<!-- Dialog Panel Admin -->
 <dialog id="dpanel">
   <div class="dh"><b id="ptitle">Panel Admin</b><button type="button" aria-label="Tutup" data-close>×</button></div>
   <div class="db" id="pbody"></div>
 </dialog>
+
 <dialog id="dlight"><img alt="" id="limg"></dialog>
 
 <script>
-/* ============ UBAH BAGIAN INI ============ */
+/* ============ KONFIGURASI UTAMA ============ */
 const NAMA_TOKO = "RESALE FLM / JASTIP";
 const NOMOR_WA  = "6285113287680";
 const PESAN_WA  = "Halo, saya mau beli ";
-const PER_HALAMAN = 4;
+const PER_HALAMAN = 8;
 const ADMIN_KEY = "097867";
+
+/* Agar etalase yang ditambah admin & pengajuan publik TAMPIL DI SEMUA DEVICE,
+   isi SUPABASE_URL dan SUPABASE_KEY (anon public key) dari dashboard Supabase kamu.
+   Jika masih kosong, web otomatis berjalan dalam mode lokal browser (localStorage). */
+const SUPABASE_URL = "";
+const SUPABASE_KEY = "";
 
 const SLIDES = [
   { kelas:"s1", judul:"Resale FLM", teks:"Dengarkan preview, pilih yang cocok, order lewat WhatsApp.", tombol:"Lihat produk", href:"#produk", gambar:"" },
@@ -224,27 +324,30 @@ const SLIDES = [
 ];
 
 const PRODUK_AWAL = [
-  { id:"p1", judul:"Melodi Onty", harga:"IDR. 280k", kategori:"Anonym", gambar:"etalase1.jpg", audio:"etalase1.mp3", link:"" },
-  { id:"p2", judul:"Epam Old", harga:"IDR. 80k", kategori:"Jastip", gambar:"etalase1.jpg", audio:"etalase2.mp3", link:"" },
-  { id:"p3", judul:"Alive tante V2", harga:"IDR. 110k", kategori:"Anonym", gambar:"etalase1.jpg", audio:"etalase3.mp3", link:"" },
-  { id:"p4", judul:"Thailand edit", harga:"IDR. Start 85k", kategori:"Jasa RMX", gambar:"etalase1.jpg", audio:"etalase4.mp3", link:"" },
-  { id:"p5", judul:"Acc old pack", harga:"IDR. 100k", kategori:"Jastip", gambar:"etalase1.jpg", audio:"etalase5.mp3", link:"" },
-  { id:"p6", judul:"style jdm", harga:"IDR. 50k", kategori:"Jastip", gambar:"etalase1.jpg", audio:"etalase6.mp3", link:"" },
-  { id:"p7", judul:"remake arxie", harga:"IDR. 50k", kategori:"Jastip", gambar:"etalase1.jpg", audio:"etalase7.mp3", link:"" },
-  { id:"p8", judul:"bootleg niru farijj", harga:"IDR. 50k", kategori:"Jastip", gambar:"etalase1.jpg", audio:"etalase8.mp3", link:"" },
-  { id:"p9", judul:"bosil kompeng", harga:"IDR. 80k", kategori:"Jastip", gambar:"etalase1.jpg", audio:"etalase9.mp3", link:"" },
+  { id:"p1", judul:"Melodi Onty", harga:"IDR. 280k", kategori:"Anonym", gambar:"etalase1.jpg", audio:"etalase1.mp3", link:"", status:"approved" },
+  { id:"p2", judul:"Epam Old", harga:"IDR. 80k", kategori:"Jastip", gambar:"etalase1.jpg", audio:"etalase2.mp3", link:"", status:"approved" },
+  { id:"p3", judul:"Alive tante V2", harga:"IDR. 110k", kategori:"Anonym", gambar:"etalase1.jpg", audio:"etalase3.mp3", link:"", status:"approved" },
+  { id:"p4", judul:"Thailand edit", harga:"IDR. Start 85k", kategori:"Jasa RMX", gambar:"etalase1.jpg", audio:"etalase4.mp3", link:"", status:"approved" },
+  { id:"p5", judul:"Acc old pack", harga:"IDR. 100k", kategori:"Jastip", gambar:"etalase1.jpg", audio:"etalase5.mp3", link:"", status:"approved" },
+  { id:"p6", judul:"style jdm", harga:"IDR. 50k", kategori:"Jastip", gambar:"etalase1.jpg", audio:"etalase6.mp3", link:"", status:"approved" },
+  { id:"p7", judul:"remake arxie", harga:"IDR. 50k", kategori:"Jastip", gambar:"etalase1.jpg", audio:"etalase7.mp3", link:"", status:"approved" },
+  { id:"p8", judul:"bootleg niru farijj", harga:"IDR. 50k", kategori:"Jastip", gambar:"etalase1.jpg", audio:"etalase8.mp3", link:"", status:"approved" },
+  { id:"p9", judul:"bosil kompeng", harga:"IDR. 80k", kategori:"Jastip", gambar:"etalase1.jpg", audio:"etalase9.mp3", link:"", status:"approved" },
 ];
+
 const KATEGORI = ["Semua","Anonym","Jastip","Jasa RMX","Komunitas"];
 const KATEGORI_PRODUK = ["Anonym","Jastip","Jasa RMX"];
-/* ========================================= */
+/* =========================================== */
 
 const $ = (s) => document.querySelector(s);
 const waTo = (nomor, teks) => "https://wa.me/" + nomor + (teks ? "?text=" + encodeURIComponent(teks) : "");
 const wa = (t) => waTo(NOMOR_WA, t ? PESAN_WA + t : "");
 const aman = (u) => (/^https?:\/\//i.test(u || "") ? u : "");
 const tgl = (s) => { try { return new Date(s).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" }); } catch (e) { return ""; } };
-const PLAY = '<path d="M7 4.500v15l13-7.500z"/>', PAUSE = '<path d="M6 4h4.500v16H6zM13.500 4H18v16h-4.500z"/>';
+const PLAY = '<path d="M7 4.5v15l13-7.5z"/>', PAUSE = '<path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/>';
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const MAX_AUDIO = 10 * 1048576;
+
 document.title = NAMA_TOKO;
 ["#logo","#fLogo","#fNama"].forEach((s) => $(s).textContent = NAMA_TOKO);
 $("#fWa").href = $("#fab").href = wa("");
@@ -262,39 +365,102 @@ function h(tag, attrs = {}, ...kids) {
 const fld = (label, input, full) => h("label", { class: full ? "full" : "" }, label, input);
 const pilihan = (name, opsi, nilai) => h("select", { name }, opsi.map((o) => h("option", { value: o, selected: o === nilai }, o)));
 
-/* ---------- Penyimpanan Lokal ---------- */
-const LS_PRODUK = "flm_produk_v2";
-const LS_POSTS  = "flm_posts_v2";
+/* ---------- Backend Supabase & Fallback Lokal ---------- */
+const ADA_SB = !!(SUPABASE_URL && SUPABASE_KEY && window.supabase);
+const SB = ADA_SB ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+
+const LS_PRODUK = "flm_produk_v3";
+const LS_POSTS  = "flm_posts_v3";
 const LS_ADMIN  = "flm_admin_login";
 
-function loadProduk() {
+function loadProdukLocal() {
   try {
     const raw = localStorage.getItem(LS_PRODUK);
     if (raw) return JSON.parse(raw);
   } catch (e) {}
   return PRODUK_AWAL.map((p) => Object.assign({}, p));
 }
-function saveProduk(list) {
+function saveProdukLocal(list) {
   try { localStorage.setItem(LS_PRODUK, JSON.stringify(list)); }
-  catch (e) { alert("Penyimpanan browser penuh. Gunakan URL gambar/audio atau file yang lebih kecil."); }
+  catch (e) { alert("Penyimpanan browser penuh. Gunakan URL atau file lebih kecil."); }
 }
-function loadPosts() {
+function loadPostsLocal() {
   try {
     const raw = localStorage.getItem(LS_POSTS);
     if (raw) return JSON.parse(raw);
   } catch (e) {}
   return [];
 }
-function savePosts(list) {
+function savePostsLocal(list) {
   try { localStorage.setItem(LS_POSTS, JSON.stringify(list)); }
-  catch (e) { alert("Penyimpanan browser penuh. Gunakan gambar yang lebih kecil atau URL."); }
+  catch (e) { alert("Penyimpanan browser penuh. Gunakan gambar lebih kecil atau URL."); }
 }
 
 let isAdminState = false;
 try { isAdminState = localStorage.getItem(LS_ADMIN) === "1"; } catch (e) {}
 const isAdmin = () => isAdminState;
 
-/* ---------- Tema ---------- */
+let DAFTAR = [], PENDING = [], POSTS = [];
+let filter = "Semua", kataCari = "", aktif = null, tampil = PER_HALAMAN;
+
+async function muatSemua() {
+  if (SB) {
+    try {
+      const [pRes, postRes] = await Promise.all([
+        SB.from("products").select("*").order("created_at", { ascending: false }),
+        SB.from("posts").select("*").order("created_at", { ascending: false })
+      ]);
+      if (!pRes.error && pRes.data) {
+        const all = pRes.data.map((x) => ({
+          id: x.id,
+          judul: x.judul,
+          harga: x.harga,
+          kategori: x.kategori,
+          gambar: x.gambar_url || "",
+          audio: x.audio_url || "",
+          link: x.link || "",
+          catatan: x.catatan || "",
+          status: x.status || "approved"
+        }));
+        DAFTAR = all.filter((x) => x.status === "approved");
+        PENDING = all.filter((x) => x.status === "pending");
+      } else {
+        const all = loadProdukLocal();
+        DAFTAR = all.filter((x) => (x.status || "approved") === "approved");
+        PENDING = all.filter((x) => x.status === "pending");
+      }
+      if (!postRes.error && postRes.data) {
+        POSTS = postRes.data.map((x) => ({
+          id: x.id,
+          teks: x.teks,
+          gambar: x.gambar_url || "",
+          video: x.video_url || "",
+          tanggal: x.created_at
+        }));
+      } else {
+        POSTS = loadPostsLocal();
+      }
+    } catch (e) {
+      const all = loadProdukLocal();
+      DAFTAR = all.filter((x) => (x.status || "approved") === "approved");
+      PENDING = all.filter((x) => x.status === "pending");
+      POSTS = loadPostsLocal();
+    }
+  } else {
+    const all = loadProdukLocal();
+    DAFTAR = all.filter((x) => (x.status || "approved") === "approved");
+    PENDING = all.filter((x) => x.status === "pending");
+    POSTS = loadPostsLocal();
+  }
+  kategori();
+  grid();
+}
+
+function simpanLocalSemua() {
+  saveProdukLocal([...PENDING, ...DAFTAR]);
+}
+
+/* ---------- Tema & Header ---------- */
 const gelap = () => document.documentElement.dataset.theme === "dark";
 function ganti() {
   const t = gelap() ? "light" : "dark";
@@ -307,7 +473,7 @@ function headerAkun() {
   k.append(h("button", { class: "hb ic", type: "button", "aria-label": gelap() ? "Ganti ke mode terang" : "Ganti ke mode gelap", onclick: ganti }, gelap() ? "☀" : "☾"));
   if (isAdmin()) {
     k.append(
-      h("button", { class: "hb", type: "button", onclick: () => bukaPanel() }, "Panel Admin"),
+      h("button", { class: "hb", type: "button", onclick: () => bukaPanel() }, "Panel Admin" + (PENDING.length ? " (" + PENDING.length + ")" : "")),
       h("button", { class: "hb g", type: "button", onclick: keluar }, "Keluar")
     );
   }
@@ -343,9 +509,7 @@ function mulai() {
 }
 go(0); mulai();
 
-/* ---------- Etalase publik ---------- */
-let filter = "Semua", aktif = null, tampil = PER_HALAMAN, DAFTAR = loadProduk(), POSTS = loadPosts();
-
+/* ---------- Kategori & Pencarian ---------- */
 function kategori() {
   $("#kat").innerHTML = "";
   KATEGORI.forEach((k) => {
@@ -363,22 +527,39 @@ function pilih(k, scroll) {
 }
 document.querySelectorAll("nav a[data-kat]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); pilih(a.dataset.kat, true); }));
 
-function tombolAdmin(ubah, hapus) {
-  return h("div", { class: "adm" },
+$("#cari").addEventListener("input", (e) => {
+  kataCari = e.target.value.trim().toLowerCase();
+  $("#btnResetCari").hidden = !kataCari;
+  tampil = PER_HALAMAN;
+  grid();
+});
+$("#btnResetCari").onclick = () => {
+  $("#cari").value = "";
+  kataCari = "";
+  $("#btnResetCari").hidden = true;
+  grid();
+};
+
+function tombolAdmin(ubah, hapus, kelas = "adm") {
+  return h("div", { class: kelas },
     h("button", { class: "pbtn sm alt", type: "button", onclick: ubah }, "Edit"),
     h("button", { class: "pbtn sm alt", type: "button", onclick: hapus }, "Hapus"));
 }
+
 function sbar() {
   const b = $("#sbar"); b.innerHTML = "";
   let isi = null;
   if (isAdmin()) {
     isi = [
-      h("span", {}, "Mode admin aktif: tambah, edit, dan hapus setiap etalase produk maupun postingan komunitas."),
-      h("button", { class: "pbtn sm", type: "button", onclick: () => bukaPanel(filter === "Komunitas" ? "posting" : "produk") }, filter === "Komunitas" ? "+ Buat postingan" : "+ Tambah produk")
+      h("span", {}, "Mode admin aktif" + (ADA_SB ? " (tersinkronisasi cloud)" : " (mode lokal — isi Supabase agar tampil di semua device)") + (PENDING.length ? " · " + PENDING.length + " pengajuan menunggu!" : "")),
+      h("div", { class: "grp" },
+        PENDING.length ? h("button", { class: "pbtn sm alt", type: "button", onclick: () => bukaPanel("persetujuan") }, "Persetujuan (" + PENDING.length + ")") : null,
+        h("button", { class: "pbtn sm", type: "button", onclick: () => bukaPanel(filter === "Komunitas" ? "posting" : "produk") }, filter === "Komunitas" ? "+ Buat postingan" : "+ Tambah produk")
+      )
     ];
   } else if (filter === "Komunitas") {
     isi = [
-      h("span", {}, "Admin? Masuk dengan key untuk mengelola etalase & komunitas."),
+      h("span", {}, "Admin? Masuk dengan key untuk mengelola etalase & menyetujui pengajuan."),
       h("button", { class: "pbtn sm", type: "button", onclick: tampilLogin }, "Login Admin")
     ];
   }
@@ -386,6 +567,20 @@ function sbar() {
   if (isi) b.append(h("div", { class: "warn sb" }, isi));
 }
 
+function pasangAudio(p, container) {
+  if (!p.audio) { container.hidden = true; return; }
+  const au = new Audio(p.audio); au.preload = "none";
+  const btn = container.querySelector("button"), ik = btn.querySelector("svg"), bar = container.querySelector(".bar"), isi = bar.querySelector("i");
+  btn.setAttribute("aria-label", "Putar " + p.judul);
+  btn.onclick = () => { if (au.paused) { if (aktif && aktif !== au) aktif.pause(); aktif = au; au.play(); } else au.pause(); };
+  au.onplay = () => ik.innerHTML = PAUSE;
+  au.onpause = () => ik.innerHTML = PLAY;
+  au.onended = () => { au.currentTime = 0; };
+  au.ontimeupdate = () => { isi.style.transform = "scaleX(" + (au.duration ? au.currentTime / au.duration : 0) + ")"; };
+  bar.onclick = (e) => { if (au.duration) { const r = bar.getBoundingClientRect(); au.currentTime = ((e.clientX - r.left) / r.width) * au.duration; } };
+}
+
+/* Kartu Grid untuk tab "Semua" */
 function kartuProduk(p) {
   const c = document.createElement("article");
   c.className = "p";
@@ -393,33 +588,41 @@ function kartuProduk(p) {
     '<div class="pl"><button type="button"><svg viewBox="0 0 24 24">' + PLAY + '</svg></button><div class="bar"><i></i></div></div>' +
     '<div class="hrg"></div><div class="acts"><a class="beli" target="_blank" rel="noopener">Beli Sekarang</a><a class="chat" target="_blank" rel="noopener">Tanya Admin</a></div>';
   const th = c.querySelector(".th");
-  if (p.gambar) { const im = document.createElement("img"); im.src = p.gambar; im.alt = p.judul; im.loading = "lazy"; th.appendChild(im); } else th.textContent = " ";
+  if (p.gambar) { const im = document.createElement("img"); im.src = p.gambar; im.alt = p.judul; im.loading = "lazy"; th.appendChild(im); } else th.textContent = "♪";
   c.querySelector("h4").textContent = p.judul;
   c.querySelector(".tag").textContent = p.kategori;
   c.querySelector(".hrg").textContent = p.harga;
   c.querySelector(".beli").href = aman(p.link) || wa(p.judul);
   c.querySelector(".chat").href = waTo(NOMOR_WA, "Halo admin, saya mau tanya produk " + p.judul);
-
-  if (!p.audio) c.querySelector(".pl").hidden = true;
-  else {
-    const au = new Audio(p.audio); au.preload = "none";
-    const btn = c.querySelector("button"), ik = btn.querySelector("svg"), bar = c.querySelector(".bar"), isi = bar.querySelector("i");
-    btn.setAttribute("aria-label", "Putar " + p.judul);
-    btn.onclick = () => { if (au.paused) { if (aktif && aktif !== au) aktif.pause(); aktif = au; au.play(); } else au.pause(); };
-    au.onplay = () => ik.innerHTML = PAUSE;
-    au.onpause = () => ik.innerHTML = PLAY;
-    au.onended = () => { au.currentTime = 0; };
-    au.ontimeupdate = () => { isi.style.transform = "scaleX(" + (au.duration ? au.currentTime / au.duration : 0) + ")"; };
-    bar.onclick = (e) => { if (au.duration) { const r = bar.getBoundingClientRect(); au.currentTime = ((e.clientX - r.left) / r.width) * au.duration; } };
-  }
-  if (isAdmin()) {
-    c.append(tombolAdmin(
-      () => bukaPanel("produk", { edit: p }),
-      () => hapusProduk(p)
-    ));
-  }
+  pasangAudio(p, c.querySelector(".pl"));
+  if (isAdmin()) c.append(tombolAdmin(() => bukaPanel("produk", { edit: p }), () => hapusProduk(p)));
   return c;
 }
+
+/* Baris ke bawah ala Spotify untuk kategori selain "Semua" & "Komunitas" */
+function barisSpotify(p, idx) {
+  const r = document.createElement("article");
+  r.className = "sp-row";
+  r.innerHTML =
+    '<div class="sp-no"></div>' +
+    '<div class="sp-th"></div>' +
+    '<div class="sp-info"><h4></h4><div class="sp-meta"><span class="chip"></span></div></div>' +
+    '<div class="sp-pl"><button type="button"><svg viewBox="0 0 24 24">' + PLAY + '</svg></button><div class="bar"><i></i></div></div>' +
+    '<div class="sp-hrg"></div>' +
+    '<div class="sp-acts"><a class="beli" target="_blank" rel="noopener">Beli</a><a class="chat" target="_blank" rel="noopener">Tanya</a></div>';
+  r.querySelector(".sp-no").textContent = String(idx + 1);
+  const th = r.querySelector(".sp-th");
+  if (p.gambar) { const im = document.createElement("img"); im.src = p.gambar; im.alt = p.judul; im.loading = "lazy"; th.appendChild(im); } else th.textContent = "♪";
+  r.querySelector("h4").textContent = p.judul;
+  r.querySelector(".chip").textContent = p.kategori;
+  r.querySelector(".sp-hrg").textContent = p.harga;
+  r.querySelector(".beli").href = aman(p.link) || wa(p.judul);
+  r.querySelector(".chat").href = waTo(NOMOR_WA, "Halo admin, saya mau tanya produk " + p.judul);
+  pasangAudio(p, r.querySelector(".sp-pl"));
+  if (isAdmin()) r.append(tombolAdmin(() => bukaPanel("produk", { edit: p }), () => hapusProduk(p), "sp-adm"));
+  return r;
+}
+
 function kartuPost(p) {
   const c = h("article", { class: "post" }, h("div", { class: "pmeta" }, h("b", {}, "Admin"), " · " + tgl(p.tanggal)), h("p", { class: "ptx" }, p.teks));
   if (p.gambar) {
@@ -428,32 +631,160 @@ function kartuPost(p) {
     c.append(im);
   }
   if (p.video) c.append(h("video", { src: p.video, controls: true, preload: "metadata", playsinline: true }));
-  if (isAdmin()) {
-    c.append(tombolAdmin(
-      () => bukaPanel("posting", { edit: p }),
-      () => hapusPost(p)
-    ));
-  }
+  if (isAdmin()) c.append(tombolAdmin(() => bukaPanel("posting", { edit: p }), () => hapusPost(p)));
   return c;
 }
+
 function grid() {
   if (aktif) { aktif.pause(); aktif = null; }
   const kom = filter === "Komunitas";
-  $("#grid").className = kom ? "grid feed" : "grid";
+  const spotifyMode = !kom && filter !== "Semua";
+  $("#grid").className = kom ? "grid feed" : spotifyMode ? "grid spotify" : "grid";
   $("#grid").innerHTML = ""; $("#more").innerHTML = "";
-  $("#judulEtalase").textContent = filter === "Semua" ? "Semua produk" : kom ? "Komunitas admin" : "Etalase " + filter;
+  $("#judulEtalase").textContent = kataCari
+    ? 'Hasil pencarian "' + kataCari + '"'
+    : filter === "Semua" ? "Semua produk" : kom ? "Komunitas admin" : "Etalase " + filter;
   sbar();
-  const list = kom ? POSTS : DAFTAR.filter((p) => filter === "Semua" || p.kategori === filter);
-  if (!list.length) { $("#grid").append(h("div", { class: "kosong" }, kom ? "Belum ada postingan." : "Belum ada produk di kategori ini.")); return; }
-  list.slice(0, tampil).forEach((p) => $("#grid").appendChild(kom ? kartuPost(p) : kartuProduk(p)));
+
+  let list = kom ? POSTS : DAFTAR.filter((p) => filter === "Semua" || p.kategori === filter);
+  if (kataCari) {
+    if (kom) {
+      list = list.filter((p) => (p.teks || "").toLowerCase().includes(kataCari));
+    } else {
+      list = list.filter((p) =>
+        (p.judul || "").toLowerCase().includes(kataCari) ||
+        (p.kategori || "").toLowerCase().includes(kataCari) ||
+        (p.harga || "").toLowerCase().includes(kataCari)
+      );
+    }
+  }
+
+  if (!list.length) {
+    $("#grid").append(h("div", { class: "kosong" }, kataCari ? "Tidak ada hasil yang cocok." : kom ? "Belum ada postingan." : "Belum ada produk di kategori ini."));
+    return;
+  }
+
+  list.slice(0, tampil).forEach((p, idx) => {
+    $("#grid").appendChild(kom ? kartuPost(p) : spotifyMode ? barisSpotify(p, idx) : kartuProduk(p));
+  });
+
   if (list.length > tampil) {
     $("#more").append(h("button", { type: "button", onclick: () => { tampil += PER_HALAMAN; grid(); } }, "Lihat lainnya (" + (list.length - tampil) + ")"));
   } else if (list.length > PER_HALAMAN) {
     $("#more").append(h("button", { type: "button", onclick: () => { tampil = PER_HALAMAN; grid(); $("#produk").scrollIntoView(); } }, "Tampilkan lebih sedikit"));
   }
 }
+
 $("#dlight").onclick = () => $("#dlight").close();
 document.querySelectorAll("dialog [data-close]").forEach((b) => b.onclick = () => b.closest("dialog").close());
+
+/* ---------- Utilitas Upload File ---------- */
+const ada = (f) => f && f.size > 0;
+const ekstensi = (n, awal) => ((String(n).split(".").pop() || awal).toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 5)) || awal;
+function fileKeDataUrl(file) {
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(r.result);
+    r.onerror = () => rej(new Error("Gagal membaca file"));
+    r.readAsDataURL(file);
+  });
+}
+function kecilBlob(file, maks = 900) {
+  return new Promise((res) => {
+    const im = new Image(), u = URL.createObjectURL(file);
+    im.onload = () => {
+      const k = Math.min(1, maks / Math.max(im.width, im.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+      c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+      c.toBlob((b) => { URL.revokeObjectURL(u); res(b || file); }, "image/jpeg", 0.82);
+    };
+    im.onerror = () => { URL.revokeObjectURL(u); res(file); };
+    im.src = u;
+  });
+}
+function kecilDataUrl(file, maks = 800) {
+  return new Promise((res) => {
+    const im = new Image(), u = URL.createObjectURL(file);
+    im.onload = () => {
+      const k = Math.min(1, maks / Math.max(im.width, im.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+      c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(u);
+      res(c.toDataURL("image/jpeg", 0.78));
+    };
+    im.onerror = () => { URL.revokeObjectURL(u); fileKeDataUrl(file).then(res); };
+    im.src = u;
+  });
+}
+async function unggahSB(file, ext) {
+  const path = "public/" + uid() + "." + ext;
+  const { error } = await SB.storage.from("media").upload(path, file, { contentType: file.type || undefined, cacheControl: "3600" });
+  if (error) throw error;
+  return SB.storage.from("media").getPublicUrl(path).data.publicUrl;
+}
+
+/* ---------- Pengajuan Etalase oleh Semua Orang ---------- */
+$("#btnAjukan").onclick = () => {
+  $("#formAjukan").reset();
+  $("#dajukan").showModal();
+};
+$("#formAjukan").onsubmit = async (e) => {
+  e.preventDefault();
+  const f = e.target, btn = f.querySelector("button[type=submit]"), lama = btn.textContent;
+  btn.disabled = true; btn.textContent = "Mengirim...";
+  try {
+    const d = new FormData(f);
+    const foto = d.get("foto"), au = d.get("audio");
+    if (ada(au) && au.size > MAX_AUDIO) throw new Error("Audio maksimal 10MB.");
+
+    let gambar = String(d.get("fotoUrl") || "").trim();
+    if (ada(foto)) gambar = SB ? await unggahSB(await kecilBlob(foto), "jpg") : await kecilDataUrl(foto);
+
+    let audio = String(d.get("audioUrl") || "").trim();
+    if (ada(au)) audio = SB ? await unggahSB(au, ekstensi(au.name, "mp3")) : await fileKeDataUrl(au);
+
+    const rec = {
+      judul: String(d.get("judul")).trim(),
+      harga: String(d.get("harga")).trim(),
+      kategori: String(d.get("kategori")),
+      link: String(d.get("link") || "").trim(),
+      gambar_url: gambar || null,
+      audio_url: audio || null,
+      catatan: String(d.get("catatan") || "").trim(),
+      status: "pending"
+    };
+
+    if (SB) {
+      const { error } = await SB.from("products").insert(rec);
+      if (error) throw error;
+    } else {
+      PENDING.unshift({
+        id: uid(),
+        judul: rec.judul,
+        harga: rec.harga,
+        kategori: rec.kategori,
+        link: rec.link,
+        gambar: gambar,
+        audio: audio,
+        catatan: rec.catatan,
+        status: "pending"
+      });
+      simpanLocalSemua();
+    }
+
+    f.reset();
+    $("#dajukan").close();
+    alert("Pengajuan terkirim! Produk akan tampil setelah disetujui admin.");
+    await muatSemua();
+    headerAkun();
+  } catch (err) {
+    alert("Gagal mengirim pengajuan: " + (err.message || err));
+  } finally {
+    btn.disabled = false; btn.textContent = lama;
+  }
+};
 
 /* ---------- Login Admin (Key: 097867) ---------- */
 function tampilLogin() {
@@ -463,16 +794,13 @@ function tampilLogin() {
 $("#aform").onsubmit = (e) => {
   e.preventDefault();
   const key = String(new FormData(e.target).get("key") || "").trim();
-  if (key !== ADMIN_KEY) {
-    alert("Key admin salah!");
-    return;
-  }
+  if (key !== ADMIN_KEY) { alert("Key admin salah!"); return; }
   isAdminState = true;
   try { localStorage.setItem(LS_ADMIN, "1"); } catch (err) {}
   $("#dlogin").close();
   headerAkun();
   grid();
-  bukaPanel(filter === "Komunitas" ? "posting" : "produk");
+  bukaPanel(PENDING.length ? "persetujuan" : (filter === "Komunitas" ? "posting" : "produk"));
 };
 function keluar() {
   isAdminState = false;
@@ -482,45 +810,31 @@ function keluar() {
   grid();
 }
 
-/* ---------- Utilitas Baca File ---------- */
-const ada = (f) => f && f.size > 0;
-function fileKeDataUrl(file) {
-  return new Promise((res, rej) => {
-    const r = new FileReader();
-    r.onload = () => res(r.result);
-    r.onerror = () => rej(new Error("Gagal membaca file"));
-    r.readAsDataURL(file);
-  });
-}
-function kecil(file, maks = 800) {
-  return new Promise((res) => {
-    const im = new Image(), u = URL.createObjectURL(file);
-    im.onload = () => {
-      const k = Math.min(1, maks / Math.max(im.width, im.height));
-      const c = document.createElement("canvas");
-      c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
-      c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
-      URL.revokeObjectURL(u);
-      res(c.toDataURL("image/jpeg", 0.8));
-    };
-    im.onerror = () => { URL.revokeObjectURL(u); fileKeDataUrl(file).then(res); };
-    im.src = u;
-  });
-}
-
 /* ---------- Hapus Produk & Post ---------- */
-function hapusProduk(x, ulang) {
+async function hapusProduk(x, ulang) {
   if (!confirm('Hapus produk "' + x.judul + '"?')) return;
-  DAFTAR = DAFTAR.filter((item) => item.id !== x.id);
-  saveProduk(DAFTAR);
-  kategori(); grid();
+  if (SB) {
+    const { error } = await SB.from("products").delete().eq("id", x.id);
+    if (error) { alert("Gagal: " + error.message); return; }
+  } else {
+    DAFTAR = DAFTAR.filter((item) => item.id !== x.id);
+    PENDING = PENDING.filter((item) => item.id !== x.id);
+    simpanLocalSemua();
+  }
+  await muatSemua();
+  headerAkun();
   if (ulang) ulang();
 }
-function hapusPost(x, ulang) {
+async function hapusPost(x, ulang) {
   if (!confirm("Hapus postingan ini?")) return;
-  POSTS = POSTS.filter((item) => item.id !== x.id);
-  savePosts(POSTS);
-  kategori(); grid();
+  if (SB) {
+    const { error } = await SB.from("posts").delete().eq("id", x.id);
+    if (error) { alert("Gagal: " + error.message); return; }
+  } else {
+    POSTS = POSTS.filter((item) => item.id !== x.id);
+    savePostsLocal(POSTS);
+  }
+  await muatSemua();
   if (ulang) ulang();
 }
 
@@ -530,8 +844,12 @@ function bukaPanel(tab, opts) {
   const el = $("#pbody"); el.innerHTML = "";
   $("#ptitle").textContent = "Panel Admin";
   const isiTab = h("div"), tabs = h("div", { class: "tabs" });
-  const fn = { produk: tabProduk, posting: tabPosting };
-  const nama = [["produk", "Etalase Produk"], ["posting", "Komunitas"]];
+  const fn = { persetujuan: tabPersetujuan, produk: tabProduk, posting: tabPosting };
+  const nama = [
+    ["persetujuan", "Persetujuan (" + PENDING.length + ")"],
+    ["produk", "Etalase Produk"],
+    ["posting", "Komunitas"]
+  ];
   function buka(k, o) {
     tabs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.k === k));
     isiTab.innerHTML = ""; fn[k](isiTab, o || {});
@@ -540,6 +858,45 @@ function bukaPanel(tab, opts) {
   el.append(tabs, isiTab);
   buka(tab || "produk", opts || {});
   if (!$("#dpanel").open) $("#dpanel").showModal();
+}
+
+function tabPersetujuan(el) {
+  const daftar = h("div", { class: "rows" });
+  el.append(
+    h("p", { class: "note" }, "Daftar pengajuan etalase dari pengunjung. Klik Setujui agar langsung tampil di web."),
+    daftar
+  );
+  function render() {
+    daftar.innerHTML = "";
+    if (!PENDING.length) { daftar.append(h("div", { class: "kosong" }, "Tidak ada pengajuan yang menunggu.")); return; }
+    PENDING.forEach((x) => daftar.append(h("div", { class: "row" },
+      h("img", { class: "mini", src: x.gambar || "", alt: "" }),
+      h("div", { class: "inf" },
+        h("b", {}, x.judul),
+        x.harga + " · " + x.kategori,
+        x.catatan ? h("div", { class: "note", style: "margin:2px 0" }, "Catatan: " + x.catatan) : null,
+        x.audio ? h("audio", { controls: true, preload: "none", src: x.audio }) : null
+      ),
+      h("div", { class: "bt" },
+        h("button", { class: "pbtn sm", type: "button", onclick: () => setStatus(x, "approved") }, "Setujui"),
+        h("button", { class: "pbtn sm alt", type: "button", onclick: () => hapusProduk(x, render) }, "Tolak & Hapus")
+      )
+    )));
+  }
+  async function setStatus(x, status) {
+    if (SB) {
+      const { error } = await SB.from("products").update({ status }).eq("id", x.id);
+      if (error) { alert("Gagal: " + error.message); return; }
+    } else {
+      PENDING = PENDING.filter((item) => item.id !== x.id);
+      DAFTAR.unshift(Object.assign({}, x, { status: "approved" }));
+      simpanLocalSemua();
+    }
+    await muatSemua();
+    headerAkun();
+    render();
+  }
+  render();
 }
 
 function tabProduk(el, opts) {
@@ -567,35 +924,42 @@ function tabProduk(el, opts) {
       try {
         const d = new FormData(f);
         const foto = d.get("foto"), au = d.get("audio");
+        if (ada(au) && au.size > MAX_AUDIO) throw new Error("Audio maksimal 10MB.");
         const fotoUrl = String(d.get("fotoUrl") || "").trim();
         const audioUrl = String(d.get("audioUrl") || "").trim();
 
         let gambar = x ? x.gambar : "";
-        if (ada(foto)) gambar = await kecil(foto);
+        if (ada(foto)) gambar = SB ? await unggahSB(await kecilBlob(foto), "jpg") : await kecilDataUrl(foto);
         else if (fotoUrl) gambar = fotoUrl;
 
         let audio = x ? x.audio : "";
-        if (ada(au)) audio = await fileKeDataUrl(au);
+        if (ada(au)) audio = SB ? await unggahSB(au, ekstensi(au.name, "mp3")) : await fileKeDataUrl(au);
         else if (audioUrl) audio = audioUrl;
         else if (x && d.get("hapusAudio")) audio = "";
 
         const rec = {
-          id: x ? x.id : uid(),
           judul: String(d.get("judul")).trim(),
           harga: String(d.get("harga")).trim(),
           kategori: String(d.get("kategori")),
           link: String(d.get("link") || "").trim(),
-          gambar,
-          audio
+          gambar_url: gambar || null,
+          audio_url: audio || null,
+          status: "approved"
         };
 
-        if (x) {
-          DAFTAR = DAFTAR.map((item) => item.id === x.id ? rec : item);
+        if (SB) {
+          const r = x
+            ? await SB.from("products").update(rec).eq("id", x.id)
+            : await SB.from("products").insert(rec);
+          if (r.error) throw r.error;
         } else {
-          DAFTAR.unshift(rec);
+          const localRec = { id: x ? x.id : uid(), judul: rec.judul, harga: rec.harga, kategori: rec.kategori, link: rec.link, gambar, audio, status: "approved" };
+          if (x) DAFTAR = DAFTAR.map((item) => item.id === x.id ? localRec : item);
+          else DAFTAR.unshift(localRec);
+          simpanLocalSemua();
         }
-        saveProduk(DAFTAR);
-        form(null); isi(); kategori(); grid();
+        await muatSemua();
+        form(null); isi();
       } catch (err) {
         alert("Gagal: " + (err.message || err));
       } finally {
@@ -605,20 +969,11 @@ function tabProduk(el, opts) {
     area.append(h("h4", {}, x ? "Edit produk" : "Tambah produk baru"), f);
   }
 
-  function resetAwal() {
-    if (!confirm("Kembalikan daftar produk ke bawaan awal?")) return;
-    DAFTAR = PRODUK_AWAL.map((p) => Object.assign({}, p));
-    saveProduk(DAFTAR);
-    form(null); isi(); kategori(); grid();
-  }
-
   el.append(
     area,
     h("div", { class: "sep" }),
-    h("h4", {}, "Daftar semua produk (" + DAFTAR.length + ")"),
-    daftar,
-    h("div", { class: "sep" }),
-    h("button", { class: "pbtn sm alt", type: "button", onclick: resetAwal }, "Reset ke produk bawaan")
+    h("h4", {}, "Daftar produk tayang (" + DAFTAR.length + ")"),
+    daftar
   );
 
   function isi() {
@@ -641,7 +996,7 @@ function tabPosting(el, opts) {
     const f = h("form", { class: "f" },
       fld("Isi postingan", h("textarea", { name: "teks", required: true, maxlength: 2000 }, x ? x.teks : ""), true),
       fld(x ? "Ganti gambar (opsional)" : "Gambar (opsional)", h("input", { name: "gambar", type: "file", accept: "image/*" })),
-      fld(x ? "URL Video (opsional)" : "URL Video (opsional)", h("input", { name: "videoUrl", placeholder: "https://...", value: x && x.video && !x.video.startsWith("data:") ? x.video : "" })),
+      fld("URL Video (opsional)", h("input", { name: "videoUrl", placeholder: "https://...", value: x && x.video && !x.video.startsWith("data:") ? x.video : "" })),
       x && x.gambar ? h("label", { class: "full cek" }, h("input", { type: "checkbox", name: "hapusGambar" }), "Hapus gambar yang ada") : null,
       h("div", { class: "full bts" },
         h("button", { class: "pbtn", type: "submit" }, x ? "Simpan perubahan" : "+ Posting"),
@@ -654,24 +1009,23 @@ function tabPosting(el, opts) {
       try {
         const d = new FormData(f), gb = d.get("gambar");
         let gambar = x ? x.gambar : "";
-        if (ada(gb)) gambar = await kecil(gb, 1000);
+        if (ada(gb)) gambar = SB ? await unggahSB(await kecilBlob(gb, 1200), "jpg") : await kecilDataUrl(gb, 1000);
         else if (x && d.get("hapusGambar")) gambar = "";
+        const video = String(d.get("videoUrl") || "").trim();
+        const teks = String(d.get("teks")).trim();
 
-        const rec = {
-          id: x ? x.id : uid(),
-          teks: String(d.get("teks")).trim(),
-          gambar,
-          video: String(d.get("videoUrl") || "").trim(),
-          tanggal: x ? x.tanggal : new Date().toISOString()
-        };
-
-        if (x) {
-          POSTS = POSTS.map((item) => item.id === x.id ? rec : item);
+        if (SB) {
+          const rec = { teks, gambar_url: gambar || null, video_url: video || null };
+          const r = x ? await SB.from("posts").update(rec).eq("id", x.id) : await SB.from("posts").insert(rec);
+          if (r.error) throw r.error;
         } else {
-          POSTS.unshift(rec);
+          const localRec = { id: x ? x.id : uid(), teks, gambar, video, tanggal: x ? x.tanggal : new Date().toISOString() };
+          if (x) POSTS = POSTS.map((item) => item.id === x.id ? localRec : item);
+          else POSTS.unshift(localRec);
+          savePostsLocal(POSTS);
         }
-        savePosts(POSTS);
-        form(null); isi(); kategori(); grid();
+        await muatSemua();
+        form(null); isi();
       } catch (err) {
         alert("Gagal: " + (err.message || err));
       } finally {
@@ -698,11 +1052,7 @@ function tabPosting(el, opts) {
 
 /* ---------- Inisialisasi ---------- */
 headerAkun();
-kategori();
-grid();
+muatSemua();
 </script>
 </body>
 </html>
-```[cite: 1]
-
-```
