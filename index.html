@@ -57,6 +57,7 @@ h3.t{font-size:1.4rem;font-weight:800;margin:36px 0 16px}
 .bar{flex:1;height:10px;border-radius:99px;background:rgba(255,69,69,.28);cursor:pointer;position:relative;overflow:hidden}
 .bar i{position:absolute;inset:0;background:var(--red);transform-origin:left;transform:scaleX(0)}
 .hrg{font-weight:800}
+.ter{font-size:.7rem;color:var(--mut);font-weight:500}
 .beli{display:block;text-align:center;background:var(--mint);color:#111;font-weight:700;font-size:.85rem;text-decoration:none;padding:10px;border-radius:12px;margin-top:auto}
 .beli:hover{background:var(--lime)}
 
@@ -124,7 +125,7 @@ const SLIDES = [
    kategori: "Anonym" atau "Jastip" atau "Jasa RMX"
    gambar / audio: nama file di folder yang sama ("" = kotak PNG) */
 const PRODUK = [
-  { judul:"FLM Melodi Onty",   harga:"IDR. 80k", kategori:"Anonym", terjual:"1", gambar:"etalase1.jpg", audio:"etalase1.mp3", link:"" },
+  { judul:"FLM Melodi Onty",   harga:"IDR. 80k", kategori:"Anonym", terjual:"Terjual:1", gambar:"etalase1.jpg", audio:"etalase1.mp3", link:"" },
   { judul:"Segera Hadir", harga:"IDR. 0k", kategori:"Jastip",       gambar:"", audio:"etalase.mp3", link:"" },
   { judul:"Segera Hadir", harga:"IDR. 0k", kategori:"Anonym", gambar:"", audio:"etalase.mp3", link:"" },
   { judul:"Segera Hadir", harga:"IDR. 0k", kategori:"Jasa RMX",       gambar:"", audio:"etalase.mp3", link:"" },
@@ -198,7 +199,7 @@ function grid() {
     c.querySelector("h4").textContent = p.judul;
     c.querySelector(".tag").textContent = p.kategori;
     c.querySelector(".hrg").textContent = p.harga;
-    c.querySelector(".tag").textContent = p.terjual;
+    c.querySelector(".ter").textContent = p.terjual;
     c.querySelector(".beli").href = p.link || wa(p.judul);
 
     const au = new Audio(p.audio); au.preload = "none";
