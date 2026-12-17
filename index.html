@@ -74,7 +74,7 @@ footer a{color:var(--lime)}
 </style>
 </head>
 <body>
-<div class="info">Dengarkan preview dulu, baru order lewat WhatsApp</div>
+<div class="info"> Wadah untuk kalian jual / beli FLM </div>
 <header><div class="wrap">
   <a class="logo" href="#" id="logo"></a>
   <nav><a href="#produk">Produk</a><a href="#kategori">Kategori</a><a href="#info">Cara order</a><a href="#kontak">Kontak</a></nav>
@@ -91,8 +91,8 @@ footer a{color:var(--lime)}
 
   <div class="bdg" id="info">
     <div><b>Preview dulu</b><span>Putar audio di tiap produk sebelum membeli.</span></div>
-    <div><b>Order lewat WhatsApp</b><span>Tekan tombol beli, pesan otomatis terisi.</span></div>
-    <div><b>Original dan KW</b><span>Pilih sesuai kebutuhan dan budget.</span></div>
+    <div><b>Order lewat WhatsApp & Ketentuan</b><span>Tekan tombol beli, pesan otomatis terisi, Produk tidak sesuai bisa banding dan mendapat pengembalian dana yang sesuai ( Sistem Admin ).</span></div>
+    <div><b>Anonym & Jastip</b><span>Kami menghargai privasi anda sebagai penjual untuk tidak dikenali & Mengapresiasi bagi yang menitipkan produknya, Jastip bisa dibeli langsung dari penjual tanpa melalui admin & bisa memalui admin jika anda memiliki keraguan produk tersebut.</span></div>
   </div>
 </main>
 
@@ -185,7 +185,7 @@ function kategori() {
 }
 function grid() {
   if (aktif) aktif.pause();
-  $("#grid").innerHTML = "";
+  $("#grid").innerHTML = "vp";
   PRODUK.filter((p) => filter === "Semua" || p.kategori === filter).forEach((p) => {
     const c = document.createElement("article");
     c.className = "p";
