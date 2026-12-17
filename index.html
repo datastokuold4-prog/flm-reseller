@@ -193,7 +193,7 @@ function grid() {
       '<div class="pl"><button type="button"><svg viewBox="0 0 24 24">' + PLAY + '</svg></button><div class="bar"><i></i></div></div>' +
       '<div class="hrg"></div><a class="beli" target="_blank" rel="noopener">Beli via WhatsApp</a>';
     const th = c.querySelector(".th");
-    if (p.gambar) { const im = document.createElement("img"); im.src = p.gambar; im.alt = p.judul; th.appendChild(im); } else th.textContent = "PNG";
+    if (p.gambar) { const im = document.createElement("img"); im.src = p.gambar; im.alt = p.judul; th.appendChild(im); } else th.textContent = " ";
     c.querySelector("h4").textContent = p.judul;
     c.querySelector(".tag").textContent = p.kategori;
     c.querySelector(".hrg").textContent = p.harga;
