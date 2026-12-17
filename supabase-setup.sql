@@ -151,11 +151,11 @@ create policy "media_delete" on storage.objects for delete to authenticated
 -- =====================================================
 -- LANGKAH TERAKHIR: jadikan akunmu admin
 -- 1. Supabase > Authentication > Users > Add user
---      Email    : admin31
---      Password : gajelasbanget21
+--      Email    : admin@flm-resale.example.com
+--      Password : 3211
 --      Centang "Auto Confirm User"
 -- 2. Jalankan perintah di bawah ini (hapus tanda -- di depannya):
 -- =====================================================
--- update public.profiles
---    set role = 'admin', aktif = true, nama = 'Admin'
---  where id = (select id from auth.users where email = 'admin@flm-resale.example.com');
+ update public.profiles
+    set role = 'admin', aktif = true, nama = 'Admin'
+  where id = (select id from auth.users where email = 'admin@flm-resale.example.com');
