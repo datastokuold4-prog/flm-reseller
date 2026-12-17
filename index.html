@@ -126,14 +126,14 @@ const SLIDES = [
    gambar / audio: nama file di folder yang sama ("" = kotak PNG) */
 const PRODUK = [
   { judul:"Melodi Onty",   harga:"IDR. 280k", kategori:"Anonym", gambar:"etalase1.jpg", audio:"etalase1.mp3", link:"" },
-  { judul:"Epam Old", harga:"IDR. 80k", kategori:"Jastip",       gambar:"etalase2.jpg", audio:"etalase2.mp3", link:"" },
-  { judul:"Alive tante V2", harga:"IDR. 110k", kategori:"Anonym", gambar:"etalase3.jpg", audio:"etalase3.mp3", link:"" },
-  { judul:"Thailand edit", harga:"IDR. Start 85k", kategori:"Jasa RMX",       gambar:"etalase4.jpg", audio:"etalase4.mp3", link:"" },
-  { judul:"Acc old pack", harga:"IDR. 100k", kategori:"Jastip", gambar:"etalase3.jpg", audio:"etalase5.mp3", link:"" },
-  { judul:"style jdm", harga:"IDR. 50k", kategori:"Jastip",       gambar:"etalase2.jpg", audio:"etalase6.mp3", link:"" },
-  { judul:"remake arxie", harga:"IDR. 50k", kategori:"Anonym", gambar:"etalase3.jpg", audio:"etalase7.mp3", link:"" },
-  { judul:"bootleg niru farijj", harga:"IDR. 50k", kategori:"Jastip",       gambar:"etalase4.jpg", audio:"etalase8.mp3", link:"" },
-  { judul:"bosil kompeng", harga:"IDR. 80k", kategori:"Jastip", gambar:"etalase3.jpg", audio:"etalase9.mp3", link:"" },
+  { judul:"Epam Old", harga:"IDR. 80k", kategori:"Jastip",       gambar:"etalase1.jpg", audio:"etalase2.mp3", link:"" },
+  { judul:"Alive tante V2", harga:"IDR. 110k", kategori:"Anonym", gambar:"etalase1.jpg", audio:"etalase3.mp3", link:"" },
+  { judul:"Thailand edit", harga:"IDR. Start 85k", kategori:"Jasa RMX",       gambar:"etalase1.jpg", audio:"etalase4.mp3", link:"" },
+  { judul:"Acc old pack", harga:"IDR. 100k", kategori:"Jastip", gambar:"etalase1.jpg", audio:"etalase5.mp3", link:"" },
+  { judul:"style jdm", harga:"IDR. 50k", kategori:"Jastip",       gambar:"etalase1.jpg", audio:"etalase6.mp3", link:"" },
+  { judul:"remake arxie", harga:"IDR. 50k", kategori:"Anonym", gambar:"etalase1.jpg", audio:"etalase7.mp3", link:"" },
+  { judul:"bootleg niru farijj", harga:"IDR. 50k", kategori:"Jastip",       gambar:"etalase1.jpg", audio:"etalase8.mp3", link:"" },
+  { judul:"bosil kompeng", harga:"IDR. 80k", kategori:"Jastip", gambar:"etalase1.jpg", audio:"etalase9.mp3", link:"" },
 
 ];
 const KATEGORI = ["Semua","Anonym","Jastip","Jasa RMX"];
@@ -198,7 +198,7 @@ function grid() {
     c.className = "p";
     c.innerHTML = '<div class="th"></div><h4></h4><span class="tag"></span>' +
       '<div class="pl"><button type="button"><svg viewBox="0 0 24 24">' + PLAY + '</svg></button><div class="bar"><i></i></div></div>' +
-      '<div class="hrg"></div><a class="beli" target="_blank" rel="noopener">Beli via WhatsApp</a>';
+      '<div class="hrg"></div><a class="beli" target="_blank" rel="noopener">Beli Seakarang</a>';
     const th = c.querySelector(".th");
     if (p.gambar) { const im = document.createElement("img"); im.src = p.gambar; im.alt = p.judul; th.appendChild(im); } else th.textContent = " ";
     c.querySelector("h4").textContent = p.judul;
