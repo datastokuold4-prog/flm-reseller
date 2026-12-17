@@ -158,7 +158,7 @@ dialog::backdrop{background:rgba(4,25,32,.35);backdrop-filter:blur(5px)}
 </head>
 <body>
 <header><div class="wrap">
- <a class="brand" href="#"><span class="logo">RESALE FLM / JASTIP</span><span class="sublogo">Tempat jual / beli FLM ( Publik )</span></a>
+ <a class="brand" href="#"><span class="logo">RESALE FLM / JASTIP</span><span class="sublogo">Tempat jual / beli FLM</span></a>
  <div class="head-actions"><button class="community-btn" id="openCommunity" type="button">☷ Komunitas</button><button class="icon-btn" id="themeBtn" type="button" aria-label="Ganti tema">☾</button></div>
 </div></header>
 <main class="wrap">
@@ -169,12 +169,12 @@ dialog::backdrop{background:rgba(4,25,32,.35);backdrop-filter:blur(5px)}
  <div class="grid" id="grid"></div><div class="more" id="more"></div>
  <section id="manualSection" hidden><div id="jasaPanel" hidden><h3 class="t">Jasa</h3><div class="manual-feed">
   <!-- EDIT BAGIAN JASA DI CODING: duplikat article.manual-post untuk menambah konten. -->
-  <article class="manual-post"><p>Segera hadir.</p></article>
+  <article class="manual-post"><p>Contoh keterangan jasa. Ganti teks ini langsung di HTML.</p></article>
   <!-- Contoh foto: <article class="manual-post"><p>Deskripsi jasa.</p><img src="jasa-foto.jpg" alt="Foto jasa"></article> -->
   <!-- Contoh video: <article class="manual-post"><p>Deskripsi jasa.</p><video src="jasa-video.mp4" controls playsinline></video></article> -->
- </div></div><div id="samplePanel" hidden><h3 class="t">Sample pack / One shot</h3><div class="manual-feed">
+ </div></div><div id="samplePanel" hidden><h3 class="t">Sample</h3><div class="manual-feed">
   <!-- EDIT BAGIAN SAMPLE DI CODING: duplikat article.manual-post untuk menambah konten. -->
-  <article class="manual-post"><p>Segera Hadir.</p></article>
+  <article class="manual-post"><p>Contoh sample. Ganti teks ini langsung di HTML.</p></article>
   <!-- Contoh foto: <article class="manual-post"><p>Deskripsi sample.</p><img src="sample-foto.jpg" alt="Foto sample"></article> -->
   <!-- Contoh video: <article class="manual-post"><p>Deskripsi sample.</p><video src="sample-video.mp4" controls playsinline></video></article> -->
  </div></div></section>
@@ -186,12 +186,10 @@ dialog::backdrop{background:rgba(4,25,32,.35);backdrop-filter:blur(5px)}
   </article>
   <article class="info-card glass">
    <h3>Anonym &amp; Jastip</h3>
-   <p>Jastip bisa dibeli langsung dari penjual tanpa melalui admin &amp; bisa melalui admin jika anda memiliki keraguan produk tersebut.</p>
+   <p>Kami menghargai privasi anda sebagai penjual untuk tidak dikenali &amp; mengapresiasi bagi yang menitipkan produknya. Jastip bisa dibeli langsung dari penjual tanpa melalui admin &amp; bisa melalui admin jika anda memiliki keraguan produk tersebut.</p>
   </article>
   <article class="info-card glass">
-   <h3>Order lewat WhatsApp &amp; 
-
-</h3>
+   <h3>Order lewat WhatsApp &amp; Ketentuan</h3>
    <p>Tekan tombol beli, pesan otomatis terisi. Produk dikirim langsung dari penjual, bisa dikirim dari admin jika penjual berkenan. Produk tidak sesuai bisa banding dan mendapat pengembalian dana yang sesuai (Sistem Admin).</p>
   </article>
  </section>
@@ -226,12 +224,12 @@ const NAMA_TOKO="RESALE FLM / JASTIP", NOMOR_WA="6285113287680", PESAN_WA="Halo,
 const PRODUK=[{"id": "p1", "judul": "Melodi Onty", "harga": "IDR. 280k", "kategori": "Anonym", "gambar": "etalase1.jpg", "audio": "etalase1.mp3"}, {"id": "p2", "judul": "Epam Old", "harga": "IDR. 80k", "kategori": "Jastip", "gambar": "etalase1.jpg", "audio": "etalase2.mp3"}, {"id": "p3", "judul": "Alive tante V2", "harga": "IDR. 110k", "kategori": "Anonym", "gambar": "etalase1.jpg", "audio": "etalase3.mp3"}, {"id": "p4", "judul": "Thailand edit", "harga": "IDR. Start 85k", "kategori": "Jasa RMX", "gambar": "etalase1.jpg", "audio": "etalase4.mp3"}, {"id": "p5", "judul": "Acc old pack", "harga": "IDR. 100k", "kategori": "Jastip", "gambar": "etalase1.jpg", "audio": "etalase5.mp3"}, {"id": "p6", "judul": "style jdm", "harga": "IDR. 50k", "kategori": "Jastip", "gambar": "etalase1.jpg", "audio": "etalase6.mp3"}, {"id": "p7", "judul": "remake arxie", "harga": "IDR. 50k", "kategori": "Jastip", "gambar": "etalase1.jpg", "audio": "etalase7.mp3"}, {"id": "p8", "judul": "bootleg niru farijj", "harga": "IDR. 50k", "kategori": "Jastip", "gambar": "etalase1.jpg", "audio": "etalase8.mp3"}, {"id": "p9", "judul": "bosil kompeng", "harga": "IDR. 80k", "kategori": "Jastip", "gambar": "etalase1.jpg", "audio": "etalase9.mp3"}];
 const SLIDES=[
  {kelas:"s1",judul:"Resale FLM",teks:"Dengarkan preview, pilih yang cocok, order lewat WhatsApp.",tombol:"Lihat produk",href:"#produk"},
- {kelas:"s2",judul:"Melodi Onty",teks:"Dengarkan preview-nya sebelum membeli.",tombol:"Lihat etalase",href:"#produk"},
+ {kelas:"s2",judul:"FLM Melodi Onty",teks:"Dengarkan preview-nya sebelum membeli.",tombol:"Lihat etalase",href:"#produk"},
  {kelas:"s3",judul:"Pilih yang cocok",teks:"Putar audio, geser bagian lagu, lalu hubungi penjual melalui WhatsApp.",tombol:"Mulai dengarkan",href:"#produk"}
 ];
 const $=s=>document.querySelector(s), wa=t=>"https://wa.me/"+NOMOR_WA+"?text="+encodeURIComponent(PESAN_WA+(t||""));
 let filter="Semua",query="",shown=PER_HALAMAN,activeAudio=null,slideIndex=0,slideTimer;
-const categories=["Semua","FLM ","Bug","Jasa","Sample"];
+const categories=["Semua","FLM Anonym & Jastip","Jasa RMX","Jasa","Sample"];
 function themeInit(){let t="light";try{t=localStorage.getItem("flm-tema")||"light"}catch(e){}document.documentElement.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content=t==="dark"?"#071b22":"#eafaff";$("#themeBtn").textContent=t==="dark"?"☀":"☾"}
 $("#themeBtn").onclick=()=>{let t=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content=t==="dark"?"#071b22":"#eafaff";$("#themeBtn").textContent=t==="dark"?"☀":"☾";try{localStorage.setItem("flm-tema",t)}catch(e){}};
 function renderSlides(){
@@ -242,7 +240,7 @@ function showSlide(n){slideIndex=n;document.querySelectorAll(".slide").forEach((
 function startSlides(){clearInterval(slideTimer);if(!matchMedia("(prefers-reduced-motion:reduce)").matches)slideTimer=setInterval(()=>showSlide((slideIndex+1)%SLIDES.length),5200)}
 function renderCategories(){
  $("#kat").innerHTML="";
- categories.forEach(k=>{let count=k==="Semua"?PRODUK.length:k==="FLM""?PRODUK.filter(p=>["Anonym","Jastip"].includes(p.kategori)).length:k==="'RMX"?PRODUK.filter(p=>p.kategori===k).length:"";let b=document.createElement("button");b.setAttribute("aria-pressed",String(k===filter));b.textContent=k;if(count!==""){let sp=document.createElement("span");sp.textContent=count;b.append(sp)}b.onclick=()=>{filter=k;shown=PER_HALAMAN;renderCategories();renderGrid()};$("#kat").append(b)});
+ categories.forEach(k=>{let count=k==="Semua"?PRODUK.length:k==="FLM Anonym & Jastip"?PRODUK.filter(p=>["Anonym","Jastip"].includes(p.kategori)).length:k==="Jasa RMX"?PRODUK.filter(p=>p.kategori===k).length:"";let b=document.createElement("button");b.setAttribute("aria-pressed",String(k===filter));b.textContent=k;if(count!==""){let sp=document.createElement("span");sp.textContent=count;b.append(sp)}b.onclick=()=>{filter=k;shown=PER_HALAMAN;renderCategories();renderGrid()};$("#kat").append(b)});
 }
 function fmtTime(s){if(!Number.isFinite(s))return"0:00";let m=Math.floor(s/60),sec=Math.floor(s%60);return m+":"+String(sec).padStart(2,"0")}
 function setupAudio(p,box){
@@ -281,8 +279,8 @@ function renderGrid(){
  $("#manualSection").hidden=!isManual;$("#searchWrap").hidden=isManual;$("#produk").hidden=isManual;$("#grid").hidden=isManual;$("#more").hidden=isManual;
  $("#jasaPanel").hidden=filter!=="Jasa";$("#samplePanel").hidden=filter!=="Sample";
  if(isManual){$("#more").innerHTML="";return}
- let list=PRODUK.filter(p=>(filter==="Semua"||(filter==="FLM"?["Anonym","Jastip"].includes(p.kategori):p.kategori===filter))&&(!query||(p.judul+" "+p.kategori+" "+p.harga).toLowerCase().includes(query)));
- let grid=$("#grid");grid.innerHTML="";grid.className=filter==="Semua"?"grid":"grid spotify";$("#produk").textContent=query?'Hasil pencarian "'+query+'"':filter==="Semua"?"Semua produk":filter==="FLM"?"FLM ":"Etalase "+filter;
+ let list=PRODUK.filter(p=>(filter==="Semua"||(filter==="FLM Anonym & Jastip"?["Anonym","Jastip"].includes(p.kategori):p.kategori===filter))&&(!query||(p.judul+" "+p.kategori+" "+p.harga).toLowerCase().includes(query)));
+ let grid=$("#grid");grid.innerHTML="";grid.className=filter==="Semua"?"grid":"grid spotify";$("#produk").textContent=query?'Hasil pencarian "'+query+'"':filter==="Semua"?"Semua produk":filter==="FLM Anonym & Jastip"?"Etalase FLM Anonym & Jastip":"Etalase "+filter;
  if(!list.length){let e=document.createElement("div");e.className="kosong";e.textContent="Tidak ada produk yang cocok.";grid.append(e);$("#more").innerHTML="";return}
  list.slice(0,shown).forEach((p,i)=>grid.append(filter==="Semua"?productCard(p):productRow(p,i)));
  $("#more").innerHTML="";if(list.length>shown){let b=document.createElement("button");b.textContent="Lihat lainnya ("+(list.length-shown)+")";b.onclick=()=>{shown+=PER_HALAMAN;renderGrid()};$("#more").append(b)}
