@@ -167,17 +167,44 @@ dialog::backdrop{background:rgba(4,25,32,.35);backdrop-filter:blur(5px)}
  <div class="search-box" id="searchWrap"><input type="search" id="cari" placeholder="Cari produk atau kategori..." aria-label="Cari produk"></div>
  <h3 class="t" id="produk">Semua produk</h3>
  <div class="grid" id="grid"></div><div class="more" id="more"></div>
- <section id="manualSection" hidden><div id="jasaPanel" hidden><h3 class="t">Jasa</h3><div class="manual-feed">
-  <!-- EDIT BAGIAN JASA DI CODING: duplikat article.manual-post untuk menambah konten. -->
-  <article class="manual-post"><p>Masih Kosong</p></article>
-  <!-- Contoh foto: <article class="manual-post"><p>Deskripsi jasa.</p><img src="jasa-foto.jpg" alt="Foto jasa"></article> -->
-  <!-- Contoh video: <article class="manual-post"><p>Deskripsi jasa.</p><video src="jasa-video.mp4" controls playsinline></video></article> -->
- </div></div><div id="samplePanel" hidden><h3 class="t">Sample</h3><div class="manual-feed">
-  <!-- EDIT BAGIAN SAMPLE DI CODING: duplikat article.manual-post untuk menambah konten. -->
-  <article class="manual-post"><p>Masih Kosong</p></article>
-  <!-- Contoh foto: <article class="manual-post"><p>Deskripsi sample.</p><img src="sample-foto.jpg" alt="Foto sample"></article> -->
-  <!-- Contoh video: <article class="manual-post"><p>Deskripsi sample.</p><video src="sample-video.mp4" controls playsinline></video></article> -->
- </div></div></section>
+ <section id="manualSection" hidden>
+   <div id="jasaPanel" hidden>
+    <h3 class="t">Jasa</h3>
+    <div class="manual-feed">
+     <!-- EDIT BAGIAN JASA DI CODING: ubah teks dan src foto. Duplikat article.manual-post untuk menambah posting. -->
+     <article class="manual-post">
+      <p><strong>JASA MIXING &amp; MASTERING</strong>
+Layanan mixing dan mastering audio agar hasil akhir terdengar lebih rapi, seimbang, dan siap dipublikasikan.
+
+Harga dan detail pengerjaan: hubungi admin.</p>
+      <img src="https://placehold.co/900x600/eafaff/168ba9?text=Contoh+Foto+Jasa" alt="Contoh foto layanan jasa">
+     </article>
+     <article class="manual-post">
+      <p><strong>JASA REMAKE / EDIT AUDIO</strong>
+Contoh posting jasa lainnya. Ganti deskripsi ini dengan layanan, ketentuan, dan informasi pemesanan milik Anda.</p>
+      <img src="https://placehold.co/900x600/e8f4ff/286b91?text=Contoh+Remake+Audio" alt="Contoh foto jasa remake audio">
+     </article>
+    </div>
+   </div>
+   <div id="samplePanel" hidden>
+    <h3 class="t">Sample Pack</h3>
+    <div class="manual-feed">
+     <!-- EDIT BAGIAN SAMPLE PACK DI CODING: ubah teks dan src foto. Duplikat article.manual-post untuk menambah posting. -->
+     <article class="manual-post">
+      <p><strong>DRUM KIT SAMPLE PACK VOL. 01</strong>
+Kumpulan sample drum untuk kebutuhan produksi musik. Isi pack, format file, dan harga bisa Anda ubah sesuai produk sebenarnya.
+
+Untuk preview dan pemesanan, silakan hubungi admin.</p>
+      <img src="https://placehold.co/900x600/eafaff/168ba9?text=Contoh+Sample+Pack" alt="Contoh gambar sample pack">
+     </article>
+     <article class="manual-post">
+      <p><strong>VOCAL &amp; FX SAMPLE PACK</strong>
+Contoh posting sample pack kedua. Ganti judul, deskripsi, foto, dan informasi produk langsung pada bagian coding ini.</p>
+      <img src="https://placehold.co/900x600/f0f7ff/286b91?text=Contoh+Vocal+FX+Pack" alt="Contoh gambar vocal dan FX pack">
+     </article>
+    </div>
+   </div>
+  </section>
 
  <section class="info-sections" aria-label="Informasi toko">
   <article class="info-card glass">
@@ -221,7 +248,7 @@ dialog::backdrop{background:rgba(4,25,32,.35);backdrop-filter:blur(5px)}
 </dialog>
 <script>
 const NAMA_TOKO="RESALE FLM / JASTIP", NOMOR_WA="6285113287680", PESAN_WA="Halo, saya mau beli ", PER_HALAMAN=8;
-const PRODUK=[{"id": "p1", "judul": "Melodi Onty", "harga": "IDR. 280k", "kategori": "Anonym", "gambar": "1.png", "audio": "etalase1.mp3"}, {"id": "p2", "judul": "Epam Old", "harga": "IDR. 80k", "kategori": "Jastip", "gambar": "1.png", "audio": "etalase2.mp3"}, {"id": "p3", "judul": "Alive tante V2", "harga": "IDR. 110k", "kategori": "Anonym", "gambar": "1.png", "audio": "etalase3.mp3"}, {"id": "p4", "judul": "Thailand edit", "harga": "IDR. Start 85k", "kategori": "Jasa RMX", "gambar": "1.png", "audio": "etalase4.mp3"}, {"id": "p5", "judul": "Acc old pack", "harga": "IDR. 100k", "kategori": "Jastip", "gambar": "1.png", "audio": "etalase5.mp3"}, {"id": "p6", "judul": "style jdm", "harga": "IDR. 50k", "kategori": "Jastip", "gambar": "1.png", "audio": "etalase6.mp3"}, {"id": "p7", "judul": "remake arxie", "harga": "IDR. 50k", "kategori": "Jastip", "gambar": "1.png", "audio": "etalase7.mp3"}, {"id": "p8", "judul": "bootleg niru farijj", "harga": "IDR. 50k", "kategori": "Jastip", "gambar": "1.png", "audio": "etalase8.mp3"}, {"id": "p9", "judul": "bosil kompeng", "harga": "IDR. 80k", "kategori": "Jastip", "gambar": "1.png", "audio": "etalase9.mp3"}];
+const PRODUK=[{"id": "p1", "judul": "Melodi Onty", "harga": "IDR. 280k", "kategori": "Nitip Jual FLM", "gambar": "1.png", "audio": "etalase1.mp3"}, {"id": "p2", "judul": "Epam Old", "harga": "IDR. 80k", "kategori": "Nitip Jual FLM", "gambar": "1.png", "audio": "etalase2.mp3"}, {"id": "p3", "judul": "Alive tante V2", "harga": "IDR. 110k", "kategori": "Nitip Jual FLM", "gambar": "1.png", "audio": "etalase3.mp3"}, {"id": "p4", "judul": "Thailand edit", "harga": "IDR. Start 85k", "kategori": "Nitip Jual FLM", "gambar": "1.png", "audio": "etalase4.mp3"}, {"id": "p5", "judul": "Acc old pack", "harga": "IDR. 100k", "kategori": "Nitip Jual FLM", "gambar": "1.png", "audio": "etalase5.mp3"}, {"id": "p6", "judul": "style jdm", "harga": "IDR. 50k", "kategori": "Nitip Jual FLM", "gambar": "1.png", "audio": "etalase6.mp3"}, {"id": "p7", "judul": "remake arxie", "harga": "IDR. 50k", "kategori": "Nitip Jual FLM", "gambar": "1.png", "audio": "etalase7.mp3"}, {"id": "p8", "judul": "bootleg niru farijj", "harga": "IDR. 50k", "kategori": "Nitip Jual FLM", "gambar": "1.png", "audio": "etalase8.mp3"}, {"id": "p9", "judul": "bosil kompeng", "harga": "IDR. 80k", "kategori": "Nitip Jual FLM", "gambar": "1.png", "audio": "etalase9.mp3"}];
 const SLIDES=[
  {kelas:"s1",judul:"Resale FLM",teks:"Dengarkan preview, pilih yang cocok, order lewat WhatsApp.",tombol:"Lihat produk",href:"#produk"},
  {kelas:"s2",judul:"Melodi Onty",teks:"Dengarkan preview-nya sebelum membeli.",tombol:"Lihat etalase",href:"#produk"},
@@ -229,7 +256,7 @@ const SLIDES=[
 ];
 const $=s=>document.querySelector(s), wa=t=>"https://wa.me/"+NOMOR_WA+"?text="+encodeURIComponent(PESAN_WA+(t||""));
 let filter="Semua",query="",shown=PER_HALAMAN,activeAudio=null,slideIndex=0,slideTimer;
-const categories=["Semua","FLM","Jasa RMX","Jasa","Sample/Pack"];
+const categories=["Semua","FLM","Jasa","Sample Pack"];
 function themeInit(){let t="light";try{t=localStorage.getItem("flm-tema")||"light"}catch(e){}document.documentElement.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content=t==="dark"?"#071b22":"#eafaff";$("#themeBtn").textContent=t==="dark"?"☀":"☾"}
 $("#themeBtn").onclick=()=>{let t=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content=t==="dark"?"#071b22":"#eafaff";$("#themeBtn").textContent=t==="dark"?"☀":"☾";try{localStorage.setItem("flm-tema",t)}catch(e){}};
 function renderSlides(){
@@ -240,7 +267,7 @@ function showSlide(n){slideIndex=n;document.querySelectorAll(".slide").forEach((
 function startSlides(){clearInterval(slideTimer);if(!matchMedia("(prefers-reduced-motion:reduce)").matches)slideTimer=setInterval(()=>showSlide((slideIndex+1)%SLIDES.length),5200)}
 function renderCategories(){
  $("#kat").innerHTML="";
- categories.forEach(k=>{let count=k==="Semua"?PRODUK.length:k==="FLM Anonym & Jastip"?PRODUK.filter(p=>["FLM","Nitip FLM"].includes(p.kategori)).length:k==="Jasa RMX"?PRODUK.filter(p=>p.kategori===k).length:"";let b=document.createElement("button");b.setAttribute("aria-pressed",String(k===filter));b.textContent=k;if(count!==""){let sp=document.createElement("span");sp.textContent=count;b.append(sp)}b.onclick=()=>{filter=k;shown=PER_HALAMAN;renderCategories();renderGrid()};$("#kat").append(b)});
+ categories.forEach(k=>{let count=k==="Semua"?PRODUK.length:k==="FLM"?PRODUK.filter(p=>p.kategori==="Nitip Jual FLM").length:"";let b=document.createElement("button");b.setAttribute("aria-pressed",String(k===filter));b.textContent=k;if(count!==""){let sp=document.createElement("span");sp.textContent=count;b.append(sp)}b.onclick=()=>{filter=k;shown=PER_HALAMAN;renderCategories();renderGrid()};$("#kat").append(b)});
 }
 function fmtTime(s){if(!Number.isFinite(s))return"0:00";let m=Math.floor(s/60),sec=Math.floor(s%60);return m+":"+String(sec).padStart(2,"0")}
 function setupAudio(p,box){
@@ -275,12 +302,12 @@ function productRow(p,i){
 }
 function renderGrid(){
  if(activeAudio){activeAudio.pause();activeAudio=null}
- const isManual=filter==="Jasa"||filter==="Sample";
+ const isManual=filter==="Jasa"||filter==="Sample Pack";
  $("#manualSection").hidden=!isManual;$("#searchWrap").hidden=isManual;$("#produk").hidden=isManual;$("#grid").hidden=isManual;$("#more").hidden=isManual;
- $("#jasaPanel").hidden=filter!=="Jasa";$("#samplePanel").hidden=filter!=="Sample";
+ $("#jasaPanel").hidden=filter!=="Jasa";$("#samplePanel").hidden=filter!=="Sample Pack";
  if(isManual){$("#more").innerHTML="";return}
- let list=PRODUK.filter(p=>(filter==="Semua"||(filter==="FLM"?["Jual FLM","Nitip Jual"].includes(p.kategori):p.kategori===filter))&&(!query||(p.judul+" "+p.kategori+" "+p.harga).toLowerCase().includes(query)));
- let grid=$("#grid");grid.innerHTML="";grid.className=filter==="Semua"?"grid":"grid spotify";$("#produk").textContent=query?'Hasil pencarian "'+query+'"':filter==="Semua"?"Semua produk":filter==="FLM"?"Etalase FLM":"Etalase "+filter;
+ let list=PRODUK.filter(p=>(filter==="Semua"||(filter==="FLM"?p.kategori==="Nitip Jual FLM":p.kategori===filter))&&(!query||(p.judul+" "+p.kategori+" "+p.harga).toLowerCase().includes(query)));
+ let grid=$("#grid");grid.innerHTML="";grid.className=filter==="Semua"?"grid":"grid spotify";$("#produk").textContent=query?'Hasil pencarian "'+query+'"':filter==="Semua"?"Semua produk":filter==="FLM"?"Etalase Nitip Jual FLM":"Etalase "+filter;
  if(!list.length){let e=document.createElement("div");e.className="kosong";e.textContent="Tidak ada produk yang cocok.";grid.append(e);$("#more").innerHTML="";return}
  list.slice(0,shown).forEach((p,i)=>grid.append(filter==="Semua"?productCard(p):productRow(p,i)));
  $("#more").innerHTML="";if(list.length>shown){let b=document.createElement("button");b.textContent="Lihat lainnya ("+(list.length-shown)+")";b.onclick=()=>{shown+=PER_HALAMAN;renderGrid()};$("#more").append(b)}
