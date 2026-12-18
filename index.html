@@ -298,7 +298,7 @@ Kumpulan acapella Old - Febrii s.</p>
 </dialog>
 <script>
 const NOMOR_WA="6285113287680", PESAN_WA="Halo, saya mau beli ", PER_HALAMAN=8;
-const PRODUK=[{"id": "p1", "judul": "Gamelan", "harga": "IDR. 200k", "kategori": "FLM & FLP", "gambar": "1.jpg", "audio": "etalase10.mp3"}, {"id": "p10", "judul": "Melodi Onty", "harga": "IDR. 280k", "kategori": "FLM & FLP", "gambar": "1.jpg", "audio": "etalase1.mp3"}, {"id": "p2", "judul": "Epam Old", "harga": "IDR. 80k", "kategori": "FLM & FLP", "gambar": "1.jpg", "audio": "etalase2.mp3"}, {"id": "p11", "judul": "Enaf dika apri", "harga": "IDR. 170k", "kategori": "FLM & FLP", "gambar": "1.jpg", "audio": "etalase11.mp3"}, {"id": "p3", "judul": "Alive tante V2", "harga": "IDR. 110k", "kategori": "FLM & FLP", "gambar": "1.jpg", "audio": "etalase3.mp3"}, {"id": "p6", "judul": "style jdm", "harga": "IDR. 50k", "kategori": "FLM & FLP", "gambar": "1.jpg", "audio": "etalase6.mp3"}, {"id": "p7", "judul": "remake arxie", "harga": "IDR. 50k", "kategori": "FLM & FLP", "gambar": "1.jpg", "audio": "etalase7.mp3"}, {"id": "p8", "judul": "bootleg niru farijj", "harga": "IDR. 50k", "kategori": "FLM & FLP", "gambar": "1.jpg", "audio": "etalase8.mp3"}, {"id": "p9", "judul": "bosil kompeng", "harga": "IDR. 80k", "kategori": "FLM & FLP", "gambar": "1.jpg", "audio": "etalase9.mp3"}];
+const PRODUK=[{"id": "p1", "judul": "Gamelan", "harga": "IDR. 200k", "kategori": "FLM & FLP", "kelompok": "FLM & FLP", "gambar": "1.jpg", "audio": "etalase10.mp3"}, {"id": "p10", "judul": "Melodi Onty", "harga": "IDR. 280k", "kategori": "FLM & FLP", "kelompok": "FLM & FLP", "gambar": "1.jpg", "audio": "etalase1.mp3"}, {"id": "p2", "judul": "Epam Old", "harga": "IDR. 80k", "kategori": "FLM & FLP", "kelompok": "FLM & FLP", "gambar": "1.jpg", "audio": "etalase2.mp3"}, {"id": "p11", "judul": "Enaf dika apri", "harga": "IDR. 170k", "kategori": "FLM & FLP", "kelompok": "FLM & FLP", "gambar": "1.jpg", "audio": "etalase11.mp3"}, {"id": "p3", "judul": "Alive tante V2", "harga": "IDR. 110k", "kategori": "FLM & FLP", "kelompok": "FLM & FLP", "gambar": "1.jpg", "audio": "etalase3.mp3"}, {"id": "p6", "judul": "style jdm", "harga": "IDR. 50k", "kategori": "FLM & FLP", "kelompok": "FLM & FLP", "gambar": "1.jpg", "audio": "etalase6.mp3"}, {"id": "p7", "judul": "remake arxie", "harga": "IDR. 50k", "kategori": "FLM & FLP", "kelompok": "FLM & FLP", "gambar": "1.jpg", "audio": "etalase7.mp3"}, {"id": "p8", "judul": "bootleg niru farijj", "harga": "IDR. 50k", "kategori": "FLM & FLP", "kelompok": "FLM & FLP", "gambar": "1.jpg", "audio": "etalase8.mp3"}, {"id": "p9", "judul": "bosil kompeng", "harga": "IDR. 80k", "kategori": "FLM & FLP", "kelompok": "FLM & FLP", "gambar": "1.jpg", "audio": "etalase9.mp3"}];
 const SLIDES=[
  {kelas:"s1",judul:"Resale FLM",teks:"Dengarkan preview, pilih yang cocok, order lewat WhatsApp."},
  {kelas:"s2",judul:"Melodi Onty",teks:"Dengarkan preview-nya sebelum membeli."},
@@ -306,13 +306,14 @@ const SLIDES=[
 ];
 const $=s=>document.querySelector(s), wa=t=>"https://wa.me/"+NOMOR_WA+"?text="+encodeURIComponent(PESAN_WA+(t||""));
 let filter="Semua",query="",shown=PER_HALAMAN,activeAudio=null,slideIndex=0,slideTimer;
-const categories=["Semua","FLM & FLP","Jasa","Sample Pack"];
+const categories=["Semua","FLM & FLP","Jasa","Pack"];
 let flmView="list";
+function isFlmProduct(p){return p.kelompok==="FLM & FLP";}
 function categoryCount(k){
  if(k==="Semua") return PRODUK.length+$("#jasaPanel").querySelectorAll(".manual-post").length+$("#samplePanel").querySelectorAll(".manual-post").length;
- if(k==="FLM & FLP") return PRODUK.filter(p=>p.kategori==="FLM & FLP").length;
+ if(k==="FLM & FLP") return PRODUK.filter(isFlmProduct).length;
  if(k==="Jasa") return $("#jasaPanel").querySelectorAll(".manual-post").length;
- if(k==="Sample Pack") return $("#samplePanel").querySelectorAll(".manual-post").length;
+ if(k==="Pack") return $("#samplePanel").querySelectorAll(".manual-post").length;
  return 0;
 }
 function themeInit(){let t="light";try{t=localStorage.getItem("flm-tema")||"light"}catch(e){}document.documentElement.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content=t==="dark"?"#061e27":"#eaf6ff";$("#themeBtn").textContent=t==="dark"?"☀":"☾"}
@@ -392,7 +393,7 @@ const groupShown={flm:4,jasa:2,sample:1};
 function addManualOrderButtons(root=document){
  root.querySelectorAll(".manual-post").forEach(post=>{
   if(post.querySelector(".manual-order"))return;
-  const title=post.querySelector("strong")?.textContent?.trim()||"Jasa / Sample Pack";
+  const title=post.querySelector("strong")?.textContent?.trim()||"Jasa / Pack";
   const a=document.createElement("a");a.className="manual-order";a.textContent="Order Sekarang";a.href=wa(title);a.target="_blank";a.rel="noopener";post.append(a);
  });
 }
@@ -406,9 +407,9 @@ function manualClones(panel){
 function renderAllGroups(){
  const root=$("#allManualGroups");root.innerHTML="";root.hidden=false;
  const groups=[
-  {key:"flm",title:"FLM & FLP",items:PRODUK.filter(p=>p.kategori==="FLM & FLP"),limit:groupShown.flm,type:"products"},
+  {key:"flm",title:"FLM & FLP",items:PRODUK.filter(isFlmProduct),limit:groupShown.flm,type:"products"},
   {key:"jasa",title:"Jasa",items:manualClones($("#jasaPanel")),limit:groupShown.jasa,type:"manual"},
-  {key:"sample",title:"Sample Pack",items:manualClones($("#samplePanel")),limit:groupShown.sample,type:"manual"}
+  {key:"sample",title:"Pack",items:manualClones($("#samplePanel")),limit:groupShown.sample,type:"manual"}
  ];
  groups.forEach(group=>{
   const filtered=group.items.filter(item=>{
@@ -436,15 +437,15 @@ function renderAllGroups(){
 }
 function renderGrid(){
  if(activeAudio){activeAudio.pause();activeAudio=null}
- const isManual=filter==="Jasa"||filter==="Sample Pack",isAll=filter==="Semua",isFlm=filter==="FLM & FLP";
+ const isManual=filter==="Jasa"||filter==="Pack",isAll=filter==="Semua",isFlm=filter==="FLM & FLP";
  $("#manualSection").hidden=!(isManual||isAll);
  $("#allManualGroups").hidden=!isAll;
  $("#searchWrap").hidden=false;$("#produk").hidden=isManual;$("#grid").hidden=isManual||isAll;$("#more").hidden=isManual||isAll;
  $("#viewControls").hidden=!isFlm;
- $("#jasaPanel").hidden=filter!=="Jasa";$("#samplePanel").hidden=filter!=="Sample Pack";
+ $("#jasaPanel").hidden=filter!=="Jasa";$("#samplePanel").hidden=filter!=="Pack";
  if(isAll){$("#produk").textContent=query?'Hasil pencarian "'+query+'"':'Semua produk';renderAllGroups();return}
  if(isManual){$("#more").innerHTML="";addManualOrderButtons(filter==="Jasa"?$("#jasaPanel"):$("#samplePanel"));initManualMedia();return}
- let list=PRODUK.filter(p=>(isFlm?p.kategori==="FLM & FLP":p.kategori===filter)&&(!query||(p.judul+" "+p.kategori+" "+p.harga).toLowerCase().includes(query)));
+ let list=PRODUK.filter(p=>(isFlm?isFlmProduct(p):p.kategori===filter)&&(!query||(p.judul+" "+p.kategori+" "+p.harga).toLowerCase().includes(query)));
  let grid=$("#grid");grid.innerHTML="";grid.className=flmView==="list"?"grid spotify":"grid";
  $("#produk").textContent=query?'Hasil pencarian "'+query+'"':"Etalase Jual FLM & FLP";
  $("#viewControls").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===flmView)));
