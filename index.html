@@ -226,8 +226,8 @@ header{background:rgba(225,243,255,.78)}
  <div class="search-box" id="searchWrap"><input type="search" id="cari" placeholder="Cari produk atau kategori..." aria-label="Cari produk"></div>
  <h3 class="t" id="produk">Semua produk</h3>
  <div class="view-controls" id="viewControls" hidden>
-  <button type="button" data-view="list" aria-pressed="true">☷ Tampilan 1</button>
-  <button type="button" data-view="grid" aria-pressed="false">▦ Tampilan 2</button>
+  <button type="button" data-view="list" aria-pressed="true">☷ Tampilan Cepat</button>
+  <button type="button" data-view="grid" aria-pressed="false">▦ Tampilan Default</button>
  </div>
  <div class="grid" id="grid"></div><div class="more" id="more"></div>
  <section id="manualSection" hidden>
@@ -237,42 +237,20 @@ header{background:rgba(225,243,255,.78)}
     <div class="manual-feed">
      <!-- EDIT JASA: ubah teks dan data-src. Format: WAV, MP3, MP4, PNG, JPG/JPEG. Audio memakai player bergaya Spotify; foto/video mengikuti rasio asli file. Duplikat article.manual-post untuk menambah posting. -->
      <article class="manual-post">
-      <p><strong>JASA MIXING &amp; MASTERING</strong>
-Layanan mixing dan mastering audio agar hasil akhir terdengar lebih rapi, seimbang, dan siap dipublikasikan.
-
-Harga dan detail pengerjaan: hubungi admin.</p>
-      <div class="manual-media" data-src="1.jpg" data-alt="Contoh foto layanan jasa"></div>
-     </article>
-     <article class="manual-post">
       <p><strong>THAILAND EDIT — JASA REMIX</strong>
-Jasa remix Thailand edit. Harga mulai IDR 85k. Dengarkan preview audio di bawah, lalu hubungi admin untuk pemesanan.</p>
+Jasa remix Thailand edit. Harga mulai IDR 85k.</p>
       <div class="manual-media" data-src="etalase4.mp3" data-cover="1.jpg"></div>
-     </article>
-     <article class="manual-post">
-      <p><strong>JASA REMAKE / EDIT AUDIO</strong>
-Contoh posting jasa lainnya. Ganti deskripsi dan file media sesuai layanan yang ditawarkan.</p>
-      <div class="manual-media" data-src="etalase10.mp3" data-cover="1.jpg"></div>
      </article>
     </div>
    </div>
    <div id="samplePanel" hidden>
-    <h3 class="t">Sample Pack</h3>
+    <h3 class="t">Pack</h3>
     <div class="manual-feed">
      <!-- EDIT SAMPLE PACK: ubah teks dan data-src. Format: WAV, MP3, MP4, PNG, JPG/JPEG. Audio memakai player bergaya Spotify; foto/video mengikuti rasio asli file. Duplikat article.manual-post untuk menambah posting. -->
      <article class="manual-post">
       <p><strong>ACAPELLA PACK</strong>
-Kumpulan acapella untuk kebutuhan produksi musik. Dengarkan preview audio, lalu hubungi admin untuk detail isi pack dan pemesanan.</p>
+Kumpulan acapella Old - Febrii s.</p>
       <div class="manual-media" data-src="etalase5.mp3" data-cover="1.jpg"></div>
-     </article>
-     <article class="manual-post">
-      <p><strong>DRUM KIT SAMPLE PACK VOL. 01</strong>
-Kumpulan sample drum untuk kebutuhan produksi musik. Ubah judul, deskripsi, dan file media langsung di coding.</p>
-      <div class="manual-media" data-src="etalase1.mp3" data-cover="https://placehold.co/600x600/f0f7ff/286b91?text=Drum+Kit"></div>
-     </article>
-     <article class="manual-post">
-      <p><strong>VOCAL &amp; FX SAMPLE PACK</strong>
-Contoh posting sample pack kedua. Ganti judul, deskripsi, dan file media sesuai produk Anda.</p>
-      <div class="manual-media" data-src="https://placehold.co/900x600/f0f7ff/286b91?text=Vocal+FX+Pack" data-alt="Contoh gambar vocal dan FX pack"></div>
      </article>
     </div>
    </div>
@@ -289,7 +267,7 @@ Contoh posting sample pack kedua. Ganti judul, deskripsi, dan file media sesuai 
   </article>
   <article class="info-card glass">
    <h3>Order lewat WhatsApp &amp; Ketentuan</h3>
-   <p>Tekan tombol beli, pesan otomatis terisi. Produk dikirim langsung dari penjual, bisa dikirim dari admin jika penjual berkenan. Produk tidak sesuai bisa banding dan mendapat pengembalian dana yang sesuai (Sistem Admin).</p>
+   <p>Tekan tombol beli, pesan otomatis terisi. Produk dikirim langsung dari penjual. Produk tidak sesuai bisa banding dan mendapat pengembalian dana yang sesuai (Sistem Admin).</p>
   </article>
  </section>
 </main>
@@ -300,7 +278,7 @@ Contoh posting sample pack kedua. Ganti judul, deskripsi, dan file media sesuai 
  <div class="db">
   <!-- EDIT KOMUNITAS DI DALAM CODING: duplikat .community-post untuk menambah postingan. -->
   <div class="community-feed" id="communityFeed">
-   <article class="community-post"><div class="community-date">Pengumuman</div><p>Selamat datang di komunitas RESALE FLM / JASTIP!</p></article><p>Buat yang mau nitip jual / jasa bisa langsung ke Wa.</p></article>
+   <article class="community-post"><div class="community-date">Info</div><p>Buat yang mau nitip jual bisa langsung ke WA aja.</p></article>
    <!-- CONTOH POSTING FOTO:
    <article class="community-post">
     <div class="community-date">18 Desember 2026</div>
@@ -320,7 +298,7 @@ Contoh posting sample pack kedua. Ganti judul, deskripsi, dan file media sesuai 
 </dialog>
 <script>
 const NAMA_TOKO="RESALE FLM", NOMOR_WA="6285113287680", PESAN_WA="Halo, saya mau beli ", PER_HALAMAN=8;
-const PRODUK=[{"id": "p1", "judul": "Gamelan", "harga": "IDR. 200k", "kategori": "Nitip Jual FLM & FLP", "gambar": "1.jpg", "audio": "etalase10.mp3"}, {"id": "p10", "judul": "Melodi Onty", "harga": "IDR. 280k", "kategori": "Nitip Jual FLM & FLP", "gambar": "1.jpg", "audio": "etalase1.mp3"}, {"id": "p2", "judul": "Epam Old", "harga": "IDR. 80k", "kategori": "Nitip Jual FLM & FLP", "gambar": "1.jpg", "audio": "etalase2.mp3"}, {"id": "p11", "judul": "Enaf dika apri", "harga": "IDR. 170k", "kategori": "Nitip Jual FLM & FLP", "gambar": "1.jpg", "audio": "etalase11.mp3"}, {"id": "p3", "judul": "Alive tante V2", "harga": "IDR. 110k", "kategori": "Nitip Jual FLM & FLP", "gambar": "1.jpg", "audio": "etalase3.mp3"}, {"id": "p6", "judul": "style jdm", "harga": "IDR. 50k", "kategori": "Nitip Jual FLM & FLP", "gambar": "1.jpg", "audio": "etalase6.mp3"}, {"id": "p7", "judul": "remake arxie", "harga": "IDR. 50k", "kategori": "Nitip Jual FLM & FLP", "gambar": "1.jpg", "audio": "etalase7.mp3"}, {"id": "p8", "judul": "bootleg niru farijj", "harga": "IDR. 50k", "kategori": "Nitip Jual FLM & FLP", "gambar": "1.jpg", "audio": "etalase8.mp3"}, {"id": "p9", "judul": "bosil kompeng", "harga": "IDR. 80k", "kategori": "Nitip Jual FLM & FLP", "gambar": "1.jpg", "audio": "etalase9.mp3"}];
+const PRODUK=[{"id": "p1", "judul": "Gamelan", "harga": "IDR. 200k", "kategori": "Nitip FLM", "gambar": "1.jpg", "audio": "etalase10.mp3"}, {"id": "p10", "judul": "Melodi Onty", "harga": "IDR. 280k", "kategori": "Nitip FLM", "gambar": "1.jpg", "audio": "etalase1.mp3"}, {"id": "p2", "judul": "Epam Old", "harga": "IDR. 80k", "kategori": "Nitip FLM", "gambar": "1.jpg", "audio": "etalase2.mp3"}, {"id": "p11", "judul": "Enaf dika apri", "harga": "IDR. 170k", "kategori": "Nitip FLM", "gambar": "1.jpg", "audio": "etalase11.mp3"}, {"id": "p3", "judul": "Alive tante V2", "harga": "IDR. 110k", "kategori": "Nitip FLM", "gambar": "1.jpg", "audio": "etalase3.mp3"}, {"id": "p6", "judul": "style jdm", "harga": "IDR. 50k", "kategori": "Nitip FLM", "gambar": "1.jpg", "audio": "etalase6.mp3"}, {"id": "p7", "judul": "remake arxie", "harga": "IDR. 50k", "kategori": "Nitip FLM", "gambar": "1.jpg", "audio": "etalase7.mp3"}, {"id": "p8", "judul": "bootleg niru farijj", "harga": "IDR. 50k", "kategori": "Nitip FLM"", "gambar": "1.jpg", "audio": "etalase8.mp3"}, {"id": "p9", "judul": "bosil kompeng", "harga": "IDR. 80k", "kategori": "Nitip FLM", "gambar": "1.jpg", "audio": "etalase9.mp3"}];
 const SLIDES=[
  {kelas:"s1",judul:"Resale FLM",teks:"Dengarkan preview, pilih yang cocok, order lewat WhatsApp.",tombol:"Lihat produk",href:"#produk"},
  {kelas:"s2",judul:"Melodi Onty",teks:"Dengarkan preview-nya sebelum membeli.",tombol:"Lihat etalase",href:"#produk"},
@@ -414,7 +392,7 @@ const groupShown={flm:4,jasa:2,sample:1};
 function addManualOrderButtons(root=document){
  root.querySelectorAll(".manual-post").forEach(post=>{
   if(post.querySelector(".manual-order"))return;
-  const title=post.querySelector("strong")?.textContent?.trim()||"Jasa / Sample Pack";
+  const title=post.querySelector("strong")?.textContent?.trim()||"Jasa / Sample" Pack";
   const a=document.createElement("a");a.className="manual-order";a.textContent="Order Sekarang";a.href=wa(title);a.target="_blank";a.rel="noopener";post.append(a);
  });
 }
@@ -466,9 +444,9 @@ function renderGrid(){
  $("#jasaPanel").hidden=filter!=="Jasa";$("#samplePanel").hidden=filter!=="Sample Pack";
  if(isAll){$("#produk").textContent=query?'Hasil pencarian "'+query+'"':'Semua produk';renderAllGroups();return}
  if(isManual){$("#more").innerHTML="";addManualOrderButtons(filter==="Jasa"?$("#jasaPanel"):$("#samplePanel"));initManualMedia();return}
- let list=PRODUK.filter(p=>(isFlm?p.kategori==="Nitip Jual FLM & FLP":p.kategori===filter)&&(!query||(p.judul+" "+p.kategori+" "+p.harga).toLowerCase().includes(query)));
+ let list=PRODUK.filter(p=>(isFlm?p.kategori==="Jual FLM & FLP":p.kategori===filter)&&(!query||(p.judul+" "+p.kategori+" "+p.harga).toLowerCase().includes(query)));
  let grid=$("#grid");grid.innerHTML="";grid.className=flmView==="list"?"grid spotify":"grid";
- $("#produk").textContent=query?'Hasil pencarian "'+query+'"':"Etalase Nitip Jual FLM & FLP";
+ $("#produk").textContent=query?'Hasil pencarian "'+query+'"':"Etalase Jual FLM & FLP";
  $("#viewControls").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===flmView)));
  if(!list.length){let e=document.createElement("div");e.className="kosong";e.textContent="Tidak ada produk yang cocok.";grid.append(e);$("#more").innerHTML="";return}
  list.slice(0,shown).forEach((p,i)=>grid.append(flmView==="list"?productRow(p,i):productCard(p)));
