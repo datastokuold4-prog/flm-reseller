@@ -137,7 +137,7 @@ dialog::backdrop{background:rgba(4,25,32,.35);backdrop-filter:blur(5px)}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
 
-.manual-feed{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:22px}.manual-post{padding:14px;border:1px solid var(--line);border-radius:18px;background:var(--glass);backdrop-filter:blur(18px);box-shadow:0 6px 22px var(--shadow);min-width:0}.manual-post p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;margin:0 0 8px;color:var(--txt)}.manual-post p:last-child{margin-bottom:0}.manual-post img,.manual-post video{display:block;width:100%;height:auto;max-height:420px;object-fit:contain;border-radius:12px;background:rgba(0,0,0,.08)}
+.manual-feed{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:22px}.manual-order{display:inline-flex;align-items:center;justify-content:center;margin-top:12px;padding:10px 16px;border-radius:999px;background:linear-gradient(120deg,#28b9ec,#147ce0);color:#fff;text-decoration:none;font-weight:800;font-size:13px}.all-groups{display:grid;gap:24px;margin:6px 0 24px}.all-group h3{margin:0 0 12px}.all-group .manual-feed{margin-bottom:0}.all-group-more{text-align:center;margin-top:12px}.all-group-more button{border:1px solid var(--line);background:var(--glass-strong);color:var(--pri2);font-weight:800;padding:10px 20px;border-radius:99px;cursor:pointer;backdrop-filter:blur(16px)}.manual-post{padding:14px;border:1px solid var(--line);border-radius:18px;background:var(--glass);backdrop-filter:blur(18px);box-shadow:0 6px 22px var(--shadow);min-width:0}.manual-post p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;margin:0 0 8px;color:var(--txt)}.manual-post p:last-child{margin-bottom:0}.manual-post img,.manual-post video{display:block;width:100%;height:auto;max-height:420px;object-fit:contain;border-radius:12px;background:rgba(0,0,0,.08)}
 .manual-media{min-width:0;margin-top:10px}.manual-audio{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:10px;padding:11px;border:1px solid var(--line);border-radius:15px;background:var(--glass-strong);box-shadow:0 4px 14px var(--shadow)}.manual-audio-cover{width:52px;height:52px;border-radius:9px;overflow:hidden;background:rgba(31,161,211,.15);display:grid;place-items:center}.manual-audio-cover img{width:100%;height:100%;object-fit:cover}.manual-audio .pl{grid-column:2;grid-row:1;min-width:0;grid-template-columns:30px minmax(0,1fr);gap:8px}.manual-audio .pl button{width:30px;height:30px}.manual-audio .equalizer{display:none}.manual-audio .seek-times{font-size:.6rem}
 
 /* Community */
@@ -222,6 +222,7 @@ header{background:rgba(225,243,255,.78)}
  <h3 class="t" id="produk">Semua produk</h3>
  <div class="grid" id="grid"></div><div class="more" id="more"></div>
  <section id="manualSection" hidden>
+   <div id="allManualGroups" class="all-groups" hidden></div>
    <div id="jasaPanel" hidden>
     <h3 class="t">Jasa</h3>
     <div class="manual-feed">
@@ -384,23 +385,72 @@ function initManualMedia(){
   }
  });
 }
+const groupShown={flm:4,jasa:2,sample:1};
+function addManualOrderButtons(root=document){
+ root.querySelectorAll(".manual-post").forEach(post=>{
+  if(post.querySelector(".manual-order"))return;
+  const title=post.querySelector("strong")?.textContent?.trim()||"Jasa / Sample Pack";
+  const a=document.createElement("a");a.className="manual-order";a.textContent="Order Sekarang";a.href=wa(title);a.target="_blank";a.rel="noopener";post.append(a);
+ });
+}
+function manualClones(panel){
+ return [...panel.querySelectorAll(".manual-post")].map(post=>{
+  const clone=post.cloneNode(true);
+  clone.querySelectorAll(".manual-media").forEach(media=>{media.dataset.ready="";media.innerHTML=""});
+  return clone;
+ });
+}
+function renderAllGroups(){
+ const root=$("#allManualGroups");root.innerHTML="";root.hidden=false;
+ const groups=[
+  {key:"flm",title:"FLM",items:PRODUK.filter(p=>p.kategori==="Nitip Jual FLM"),limit:groupShown.flm,type:"products"},
+  {key:"jasa",title:"Jasa",items:manualClones($("#jasaPanel")),limit:groupShown.jasa,type:"manual"},
+  {key:"sample",title:"Sample Pack",items:manualClones($("#samplePanel")),limit:groupShown.sample,type:"manual"}
+ ];
+ groups.forEach(group=>{
+  const filtered=group.items.filter(item=>{
+   if(!query)return true;
+   const value=group.type==="products"?(item.judul+" "+item.kategori+" "+item.harga):(item.textContent||"");
+   return value.toLowerCase().includes(query);
+  });
+  if(!filtered.length)return;
+  const section=document.createElement("section");section.className="all-group";
+  const heading=document.createElement("h3");heading.className="t";heading.textContent=group.title;section.append(heading);
+  const feed=document.createElement("div");feed.className=group.type==="products"?"grid":"manual-feed";
+  filtered.slice(0,group.limit).forEach((item,i)=>{
+   if(group.type==="products")feed.append(productCard(item));
+   else feed.append(item);
+  });
+  section.append(feed);
+  if(filtered.length>group.limit){
+   const more=document.createElement("div");more.className="all-group-more";
+   const btn=document.createElement("button");btn.textContent="Lihat lebih banyak ("+(filtered.length-group.limit)+")";
+   btn.onclick=()=>{groupShown[group.key]=filtered.length;renderAllGroups()};more.append(btn);section.append(more);
+  }
+  root.append(section);
+ });
+ addManualOrderButtons(root);initManualMedia();
+}
 function renderGrid(){
  if(activeAudio){activeAudio.pause();activeAudio=null}
- const isManual=filter==="Jasa"||filter==="Sample Pack";
- $("#manualSection").hidden=!isManual;$("#searchWrap").hidden=isManual;$("#produk").hidden=isManual;$("#grid").hidden=isManual;$("#more").hidden=isManual;
+ const isManual=filter==="Jasa"||filter==="Sample Pack",isAll=filter==="Semua";
+ $("#manualSection").hidden=!(isManual||isAll);
+ $("#allManualGroups").hidden=!isAll;
+ $("#searchWrap").hidden=false;$("#produk").hidden=isManual;$("#grid").hidden=isManual||isAll;$("#more").hidden=isManual||isAll;
  $("#jasaPanel").hidden=filter!=="Jasa";$("#samplePanel").hidden=filter!=="Sample Pack";
- if(isManual){$("#more").innerHTML="";return}
- let list=PRODUK.filter(p=>(filter==="Semua"||(filter==="FLM"?p.kategori==="Nitip Jual FLM":p.kategori===filter))&&(!query||(p.judul+" "+p.kategori+" "+p.harga).toLowerCase().includes(query)));
- let grid=$("#grid");grid.innerHTML="";grid.className=filter==="Semua"?"grid":"grid spotify";$("#produk").textContent=query?'Hasil pencarian "'+query+'"':filter==="Semua"?"Semua produk":filter==="FLM"?"Etalase Nitip Jual FLM":"Etalase "+filter;
+ if(isAll){$("#produk").textContent=query?'Hasil pencarian "'+query+'"':'Semua produk';renderAllGroups();return}
+ if(isManual){$("#more").innerHTML="";addManualOrderButtons(filter==="Jasa"?$("#jasaPanel"):$("#samplePanel"));initManualMedia();return}
+ let list=PRODUK.filter(p=>(filter==="FLM"?p.kategori==="Nitip Jual FLM":p.kategori===filter)&&(!query||(p.judul+" "+p.kategori+" "+p.harga).toLowerCase().includes(query)));
+ let grid=$("#grid");grid.innerHTML="";grid.className=filter==="FLM"?"grid spotify":"grid";$("#produk").textContent=query?'Hasil pencarian "'+query+'"':"Etalase Nitip Jual FLM";
  if(!list.length){let e=document.createElement("div");e.className="kosong";e.textContent="Tidak ada produk yang cocok.";grid.append(e);$("#more").innerHTML="";return}
- list.slice(0,shown).forEach((p,i)=>grid.append(filter==="Semua"?productCard(p):productRow(p,i)));
- $("#more").innerHTML="";if(list.length>shown){let b=document.createElement("button");b.textContent="Lihat lainnya ("+(list.length-shown)+")";b.onclick=()=>{shown+=PER_HALAMAN;renderGrid()};$("#more").append(b)}
+ list.slice(0,shown).forEach((p,i)=>grid.append(productRow(p,i)));
+ $("#more").innerHTML="";if(list.length>shown){let b=document.createElement("button");b.textContent="Lihat lebih banyak ("+(list.length-shown)+")";b.onclick=()=>{shown+=PER_HALAMAN;renderGrid()};$("#more").append(b)}
 }
 $("#cari").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();shown=PER_HALAMAN;renderGrid()});
 
 $("#openCommunity").onclick=()=>$("#communityDialog").showModal();
 $("#closeCommunity").onclick=()=>$("#communityDialog").close();
 $("#fWa").href="https://wa.me/"+NOMOR_WA;
-themeInit();renderSlides();startSlides();renderCategories();renderGrid();initManualMedia();
+themeInit();renderSlides();startSlides();renderCategories();addManualOrderButtons();renderGrid();initManualMedia();
 </script>
 </body></html>
