@@ -155,6 +155,58 @@ dialog::backdrop{background:rgba(4,25,32,.35);backdrop-filter:blur(5px)}
 :root[data-theme=dark] .slide.s2{background:linear-gradient(120deg,rgba(24,65,78,.95),rgba(25,85,102,.85));color:var(--txt)}
 :root[data-theme=dark] .slide.s1,:root[data-theme=dark] .slide.s3{color:#062b35}
 :root[data-theme=dark] .kat button[aria-pressed=true]{color:#062b35}
+
+/* COLOR THEME UPDATE — palette matched to the supplied reference image.
+   Layout, sizing, content, and interactions are intentionally unchanged. */
+:root{
+ --bg:#eaf6ff;--txt:#10243a;--mut:#637b91;--line:rgba(255,255,255,.82);
+ --glass:rgba(255,255,255,.72);--glass-strong:rgba(255,255,255,.90);
+ --pri:#1689e8;--pri2:#0755ad;--shadow:rgba(34,112,174,.13);
+ color-scheme:light;
+}
+:root[data-theme=dark]{
+ --bg:#061e27;--txt:#effaff;--mut:#a5c4cd;--line:rgba(91,202,220,.18);
+ --glass:rgba(13,55,66,.88);--glass-strong:rgba(16,65,77,.94);
+ --pri:#28d8e8;--pri2:#39d5e7;--shadow:rgba(0,0,0,.30);
+ color-scheme:dark;
+}
+body{
+ background:radial-gradient(ellipse at 12% 4%,rgba(71,194,218,.18),transparent 34%),
+ radial-gradient(ellipse at 90% 28%,rgba(69,151,214,.16),transparent 36%),var(--bg);
+}
+header{background:rgba(225,243,255,.78)}
+:root[data-theme=dark] header{background:rgba(4,25,34,.88)}
+.s1{background:linear-gradient(120deg,#13a5b8,#08718a);color:#f2fdff}
+.s2{background:linear-gradient(120deg,#c9eaff,#a9d8f7);color:#10243a}
+.s3{background:linear-gradient(120deg,#8bd5f2,#70b8ed);color:#10243a}
+:root[data-theme=dark] .slide.s1{background:linear-gradient(120deg,#087f91,#07566b);color:#f2fdff}
+:root[data-theme=dark] .slide.s2{background:linear-gradient(120deg,#104c5b,#126477);color:#effaff}
+:root[data-theme=dark] .slide.s3{background:linear-gradient(120deg,#087f91,#126477);color:#effaff}
+.dots button{background:rgba(35,115,164,.28)}
+.dots button[aria-current=true]{background:#fff}
+.kat button[aria-pressed=true]{background:linear-gradient(120deg,#26c9e4,#1689e8);color:#fff;box-shadow:0 5px 16px rgba(22,137,232,.20)}
+.kat button[aria-pressed=true] span{color:inherit}
+:root[data-theme=dark] .kat button[aria-pressed=true]{background:linear-gradient(120deg,#20d6e7,#12a8c2);color:#062b35}
+:root[data-theme=dark] .kat button[aria-pressed=true] span{color:#164c5a}
+.th{background:linear-gradient(135deg,rgba(87,190,222,.22),rgba(92,151,218,.18))}
+.hrg,.sp-hrg{color:var(--pri2)}
+.pl button,.sp-pl button{background:rgba(31,161,211,.18);color:var(--pri2)}
+.bar{background:rgba(35,139,190,.22)}
+.bar i{background:linear-gradient(90deg,#20bce0,#1689e8)}
+.beli,.sp-acts .beli,.note-actions button,.community-form button{background:linear-gradient(120deg,#28b9ec,#147ce0);color:#fff}
+.chat{color:var(--pri2)}
+:root[data-theme=dark] .beli,:root[data-theme=dark] .sp-acts .beli,
+:root[data-theme=dark] .note-actions button,:root[data-theme=dark] .community-form button{
+ background:linear-gradient(120deg,#20d8e8,#13b7cf);color:#052b34
+}
+:root[data-theme=dark] .pl button,:root[data-theme=dark] .sp-pl button{background:rgba(32,216,232,.20);color:#35d7e8}
+:root[data-theme=dark] .bar{background:rgba(56,190,210,.28)}
+:root[data-theme=dark] .bar i{background:linear-gradient(90deg,#22d5e5,#159bb7)}
+:root[data-theme=dark] .th{background:linear-gradient(135deg,rgba(42,188,211,.22),rgba(28,120,153,.25))}
+:root[data-theme=dark] .info-card{box-shadow:0 10px 30px rgba(0,0,0,.16)}
+:root[data-theme=dark] .manual-post,:root[data-theme=dark] .community-post{background:rgba(13,55,66,.90)}
+:root[data-theme=dark] dialog{background:#092a35}
+
 </style>
 </head>
 <body>
