@@ -137,7 +137,8 @@ dialog::backdrop{background:rgba(4,25,32,.35);backdrop-filter:blur(5px)}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
 
-.manual-feed{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:22px}.manual-post{padding:14px;border:1px solid var(--line);border-radius:18px;background:var(--glass);backdrop-filter:blur(18px);box-shadow:0 6px 22px var(--shadow);min-width:0}.manual-post p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;margin:0 0 8px;color:var(--txt)}.manual-post p:last-child{margin-bottom:0}.manual-post img,.manual-post video{display:block;width:100%;max-height:420px;object-fit:contain;border-radius:12px;background:rgba(0,0,0,.08)}
+.manual-feed{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:22px}.manual-post{padding:14px;border:1px solid var(--line);border-radius:18px;background:var(--glass);backdrop-filter:blur(18px);box-shadow:0 6px 22px var(--shadow);min-width:0}.manual-post p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;margin:0 0 8px;color:var(--txt)}.manual-post p:last-child{margin-bottom:0}.manual-post img,.manual-post video{display:block;width:100%;height:auto;max-height:420px;object-fit:contain;border-radius:12px;background:rgba(0,0,0,.08)}
+.manual-media{min-width:0;margin-top:10px}.manual-audio{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:10px;padding:11px;border:1px solid var(--line);border-radius:15px;background:var(--glass-strong);box-shadow:0 4px 14px var(--shadow)}.manual-audio-cover{width:52px;height:52px;border-radius:9px;overflow:hidden;background:rgba(31,161,211,.15);display:grid;place-items:center}.manual-audio-cover img{width:100%;height:100%;object-fit:cover}.manual-audio .pl{grid-column:2;grid-row:1;min-width:0;grid-template-columns:30px minmax(0,1fr);gap:8px}.manual-audio .pl button{width:30px;height:30px}.manual-audio .equalizer{display:none}.manual-audio .seek-times{font-size:.6rem}
 
 /* Community */
 .community-btn{border:1px solid var(--line);background:var(--glass-strong);color:var(--txt);border-radius:99px;padding:9px 13px;cursor:pointer;font-weight:700;backdrop-filter:blur(16px)}
@@ -224,36 +225,44 @@ header{background:rgba(225,243,255,.78)}
    <div id="jasaPanel" hidden>
     <h3 class="t">Jasa</h3>
     <div class="manual-feed">
-     <!-- EDIT BAGIAN JASA DI CODING: ubah teks dan src foto. Duplikat article.manual-post untuk menambah posting. -->
+     <!-- EDIT JASA: ubah teks dan data-src. Format: WAV, MP3, MP4, PNG, JPG/JPEG. Audio memakai player bergaya Spotify; foto/video mengikuti rasio asli file. Duplikat article.manual-post untuk menambah posting. -->
      <article class="manual-post">
       <p><strong>JASA MIXING &amp; MASTERING</strong>
 Layanan mixing dan mastering audio agar hasil akhir terdengar lebih rapi, seimbang, dan siap dipublikasikan.
 
 Harga dan detail pengerjaan: hubungi admin.</p>
-      <img src="1.jpg" alt="Contoh foto layanan jasa">
+      <div class="manual-media" data-src="1.jpg" data-alt="Contoh foto layanan jasa"></div>
+     </article>
+     <article class="manual-post">
+      <p><strong>THAILAND EDIT — JASA REMIX</strong>
+Jasa remix Thailand edit. Harga mulai IDR 85k. Dengarkan preview audio di bawah, lalu hubungi admin untuk pemesanan.</p>
+      <div class="manual-media" data-src="etalase4.mp3" data-cover="1.jpg"></div>
      </article>
      <article class="manual-post">
       <p><strong>JASA REMAKE / EDIT AUDIO</strong>
-Contoh posting jasa lainnya. Ganti deskripsi ini dengan layanan, ketentuan, dan informasi pemesanan milik Anda.</p>
-      <img src="etalase10.mp3" alt="Contoh foto jasa remake audio">
+Contoh posting jasa lainnya. Ganti deskripsi dan file media sesuai layanan yang ditawarkan.</p>
+      <div class="manual-media" data-src="etalase10.mp3" data-cover="1.jpg"></div>
      </article>
     </div>
    </div>
    <div id="samplePanel" hidden>
     <h3 class="t">Sample Pack</h3>
     <div class="manual-feed">
-     <!-- EDIT BAGIAN SAMPLE PACK DI CODING: ubah teks dan src foto. Duplikat article.manual-post untuk menambah posting. -->
+     <!-- EDIT SAMPLE PACK: ubah teks dan data-src. Format: WAV, MP3, MP4, PNG, JPG/JPEG. Audio memakai player bergaya Spotify; foto/video mengikuti rasio asli file. Duplikat article.manual-post untuk menambah posting. -->
+     <article class="manual-post">
+      <p><strong>ACAPELLA PACK</strong>
+Kumpulan acapella untuk kebutuhan produksi musik. Dengarkan preview audio, lalu hubungi admin untuk detail isi pack dan pemesanan.</p>
+      <div class="manual-media" data-src="etalase5.mp3" data-cover="1.jpg"></div>
+     </article>
      <article class="manual-post">
       <p><strong>DRUM KIT SAMPLE PACK VOL. 01</strong>
-Kumpulan sample drum untuk kebutuhan produksi musik. Isi pack, format file, dan harga bisa Anda ubah sesuai produk sebenarnya.
-
-Untuk preview dan pemesanan, silakan hubungi admin.</p>
-      <img src="etalase1.mp3">
+Kumpulan sample drum untuk kebutuhan produksi musik. Ubah judul, deskripsi, dan file media langsung di coding.</p>
+      <div class="manual-media" data-src="etalase1.mp3" data-cover="https://placehold.co/600x600/f0f7ff/286b91?text=Drum+Kit"></div>
      </article>
      <article class="manual-post">
       <p><strong>VOCAL &amp; FX SAMPLE PACK</strong>
-Contoh posting sample pack kedua. Ganti judul, deskripsi, foto, dan informasi produk langsung pada bagian coding ini.</p>
-      <img src="https://placehold.co/900x600/f0f7ff/286b91?text=Contoh+Vocal+FX+Pack" alt="Contoh gambar vocal dan FX pack">
+Contoh posting sample pack kedua. Ganti judul, deskripsi, dan file media sesuai produk Anda.</p>
+      <div class="manual-media" data-src="https://placehold.co/900x600/f0f7ff/286b91?text=Vocal+FX+Pack" data-alt="Contoh gambar vocal dan FX pack"></div>
      </article>
     </div>
    </div>
@@ -301,7 +310,7 @@ Contoh posting sample pack kedua. Ganti judul, deskripsi, foto, dan informasi pr
 </dialog>
 <script>
 const NAMA_TOKO="RESALE FLM", NOMOR_WA="6285113287680", PESAN_WA="Halo, saya mau beli ", PER_HALAMAN=8;
-const PRODUK=[{"id": "p1", "judul": "Gamelan", "harga": "IDR. 200k", "kategori": "Nitip Jual FLM", "gambar": "1.jpg", "audio": "etalase10.mp3"}, {"id": "p10", "judul": "Melodi Onty", "harga": "IDR. 280k", "kategori": "Nitip Jual FLM", "gambar": "1.jpg", "audio": "etalase1.mp3"}, {"id": "p2", "judul": "Epam Old", "harga": "IDR. 80k", "kategori": "Nitip Jual FLM", "gambar": "1.jpg", "audio": "etalase2.mp3"}, {"id": "p11", "judul": "Enaf dika apri", "harga": "IDR. 170k", "kategori": "Nitip Jual FLM", "gambar": "1.jpg", "audio": "etalase11.mp3"}, {"id": "p3", "judul": "Alive tante V2", "harga": "IDR. 110k", "kategori": "Nitip Jual FLM", "gambar": "1.jpg", "audio": "etalase3.mp3"}, {"id": "p4", "judul": "Thailand edit - Jasa Remix", "harga": "IDR. Start 85k", "kategori": "Jasa", "gambar": "1.jpg", "audio": "etalase4.mp3"}, {"id": "p5", "judul": "Acc old pack", "harga": "IDR. 100k", "kategori": "Nitip Jual FLM", "gambar": "1.jpg", "audio": "etalase5.mp3"}, {"id": "p6", "judul": "style jdm", "harga": "IDR. 50k", "kategori": "Nitip Jual FLM", "gambar": "1.jpg", "audio": "etalase6.mp3"}, {"id": "p7", "judul": "remake arxie", "harga": "IDR. 50k", "kategori": "Nitip Jual FLM", "gambar": "1.jpg", "audio": "etalase7.mp3"}, {"id": "p8", "judul": "bootleg niru farijj", "harga": "IDR. 50k", "kategori": "Nitip Jual FLM", "gambar": "1.jpg", "audio": "etalase8.mp3"}, {"id": "p9", "judul": "bosil kompeng", "harga": "IDR. 80k", "kategori": "Nitip Jual FLM", "gambar": "1.jpg", "audio": "etalase9.mp3"}];
+const PRODUK=[{"id": "p1", "judul": "Gamelan", "harga": "IDR. 200k", "kategori": "Nitip Jual FLM", "gambar": "1.jpg", "audio": "etalase10.mp3"}, {"id": "p10", "judul": "Melodi Onty", "harga": "IDR. 280k", "kategori": "Nitip Jual FLM", "gambar": "1.jpg", "audio": "etalase1.mp3"}, {"id": "p2", "judul": "Epam Old", "harga": "IDR. 80k", "kategori": "Nitip Jual FLM", "gambar": "1.jpg", "audio": "etalase2.mp3"}, {"id": "p11", "judul": "Enaf dika apri", "harga": "IDR. 170k", "kategori": "Nitip Jual FLM", "gambar": "1.jpg", "audio": "etalase11.mp3"}, {"id": "p3", "judul": "Alive tante V2", "harga": "IDR. 110k", "kategori": "Nitip Jual FLM", "gambar": "1.jpg", "audio": "etalase3.mp3"}, {"id": "p6", "judul": "style jdm", "harga": "IDR. 50k", "kategori": "Nitip Jual FLM", "gambar": "1.jpg", "audio": "etalase6.mp3"}, {"id": "p7", "judul": "remake arxie", "harga": "IDR. 50k", "kategori": "Nitip Jual FLM", "gambar": "1.jpg", "audio": "etalase7.mp3"}, {"id": "p8", "judul": "bootleg niru farijj", "harga": "IDR. 50k", "kategori": "Nitip Jual FLM", "gambar": "1.jpg", "audio": "etalase8.mp3"}, {"id": "p9", "judul": "bosil kompeng", "harga": "IDR. 80k", "kategori": "Nitip Jual FLM", "gambar": "1.jpg", "audio": "etalase9.mp3"}];
 const SLIDES=[
  {kelas:"s1",judul:"Resale FLM",teks:"Dengarkan preview, pilih yang cocok, order lewat WhatsApp.",tombol:"Lihat produk",href:"#produk"},
  {kelas:"s2",judul:"Melodi Onty",teks:"Dengarkan preview-nya sebelum membeli.",tombol:"Lihat etalase",href:"#produk"},
@@ -353,6 +362,28 @@ function productRow(p,i){
  r.querySelector("h4").textContent=p.judul;r.querySelector(".sp-meta").textContent=p.kategori;r.querySelector(".sp-hrg").textContent=p.harga;r.querySelector(".beli").href=wa(p.judul);
  setupAudio(p,r);return r;
 }
+function initManualMedia(){
+ document.querySelectorAll(".manual-media[data-src]").forEach(box=>{
+  if(box.dataset.ready==="1")return;
+  box.dataset.ready="1";
+  const src=box.dataset.src.trim(),ext=(src.split("?")[0].split(".").pop()||"").toLowerCase();
+  const title=box.closest(".manual-post")?.querySelector("strong")?.textContent?.trim()||"Preview audio";
+  if(["mp3","wav"].includes(ext)){
+   const player=document.createElement("div");player.className="manual-audio";
+   const cover=document.createElement("div");cover.className="manual-audio-cover";
+   if(box.dataset.cover){const img=document.createElement("img");img.src=box.dataset.cover;img.alt="Cover "+title;cover.append(img)}else cover.textContent="♫";
+   player.append(cover);
+   const controls=document.createElement("div");controls.innerHTML=audioMarkup();player.append(controls.firstElementChild);
+   box.append(player);setupAudio({audio:src,judul:title},player);
+  }else if(ext==="mp4"){
+   const video=document.createElement("video");video.src=src;video.controls=true;video.playsInline=true;video.preload="metadata";box.append(video);
+  }else if(["png","jpg","jpeg"].includes(ext)){
+   const img=document.createElement("img");img.src=src;img.alt=box.dataset.alt||title;img.loading="lazy";box.append(img);
+  }else{
+   const link=document.createElement("a");link.href=src;link.textContent="Buka file media";link.target="_blank";link.rel="noopener";box.append(link);
+  }
+ });
+}
 function renderGrid(){
  if(activeAudio){activeAudio.pause();activeAudio=null}
  const isManual=filter==="Jasa"||filter==="Sample Pack";
@@ -370,6 +401,6 @@ $("#cari").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase(
 $("#openCommunity").onclick=()=>$("#communityDialog").showModal();
 $("#closeCommunity").onclick=()=>$("#communityDialog").close();
 $("#fWa").href="https://wa.me/"+NOMOR_WA;
-themeInit();renderSlides();startSlides();renderCategories();renderGrid();
+themeInit();renderSlides();startSlides();renderCategories();renderGrid();initManualMedia();
 </script>
 </body></html>
