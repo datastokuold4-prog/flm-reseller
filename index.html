@@ -320,13 +320,14 @@ Kumpulan acapella Old - Febrii s.</p>
 </dialog>
 <script>
 const NOMOR_WA="6285113287680", PESAN_WA="Halo, saya mau beli ", PER_HALAMAN=8;
-const PRODUK=[{"id": "p1", "judul": "Gamelan", "harga": "IDR. 200k", "kategori": "FLM", "kelompok": "FLM & FLP", "gambar": "1.jpg", "audio": "etalase10.mp3"}, {"id": "p10", "judul": "Melodi Onty", "harga": "IDR. 280k", "kategori": "FLM", "kelompok": "FLM & FLP", "gambar": "1.jpg", "audio": "etalase1.mp3"}, {"id": "p2", "judul": "Epam Old - Raha Spn", "harga": "IDR. 110k", "kategori": "FLM", "kelompok": "FLM & FLP", "gambar": "1.jpg", "audio": "etalase2.mp3"}, {"id": "p11", "judul": "Kondang Bagas - Ori keknya", "harga": "IDR. 110k", "kategori": "FLM", "kelompok": "FLM & FLP", "gambar": "1.jpg", "audio": "kondangbagas.mp3"}, {"id": "p9", "judul": "bosil kompeng", "harga": "IDR. 80k", "kategori": "FLM", "kelompok": "FLM & FLP", "gambar": "1.jpg", "audio": "etalase9.mp3"}, {"id": "p12", "judul": "Enaf dika apri", "harga": "IDR. 170k", "kategori": "FLM", "kelompok": "FLM & FLP", "gambar": "1.jpg", "audio": "etalase11.mp3"}, {"id": "p13", "judul": "Enaff 2", "harga": "IDR. 60k", "kategori": "FLM", "kelompok": "FLM & FLP", "gambar": "1.jpg", "audio": "enaftianz.mp3"},{"id": "p14", "judul": "Enaff x babat", "harga": "IDR. 50k", "kategori": "FLM", "kelompok": "FLM & FLP", "gambar": "1.jpg", "audio": "enafxbabat.mp3"}, {"id": "p3", "judul": "Alive tante V2 - ori keknya", "harga": "IDR. 110k", "kategori": "FLM", "kelompok": "FLM & FLP", "gambar": "1.jpg", "audio": "etalase3.mp3"}, {"id": "p6", "judul": "style jdm", "harga": "IDR. 50k", "kategori": "FLM", "kelompok": "FLM & FLP", "gambar": "1.jpg", "audio": "etalase6.mp3"}, {"id": "p7", "judul": "remake arxie", "harga": "IDR. 50k", "kategori": "FLM", "kelompok": "FLM & FLP", "gambar": "1.jpg", "audio": "etalase7.mp3"}, {"id": "p15", "judul": "Kondang", "harga": "IDR. 90k", "kategori": "FLM", "kelompok": "FLM & FLP", "gambar": "1.jpg", "audio": "etalase12.mp3"}, {"id": "p8", "judul": "bootleg niru farijj", "harga": "IDR. 50k", "kategori": "FLM", "kelompok": "FLM & FLP", "gambar": "1.jpg", "audio": "etalase8.mp3"}];
+// EDIT NOMOR WA PER ETALASE: isi properti nomorWa pada produk (format 62..., tanpa +). Jika kosong, memakai NOMOR_WA utama.
+const PRODUK=[{"id":"p0","judul":"BB CLASSIC","harga":"950K","kategori":"FLM / FLP","kelompok":"FLM & FLP","gambar":"1.jpg","audio":"","nomorWa":"6285748846081"}, {"id": "p1", "judul": "Gamelan", "harga": "IDR. 200k", "kategori": "FLM", "kelompok": "FLM & FLP", "gambar": "1.jpg", "audio": "etalase10.mp3"}, {"id": "p10", "judul": "Melodi Onty", "harga": "IDR. 280k", "kategori": "FLM", "kelompok": "FLM & FLP", "gambar": "1.jpg", "audio": "etalase1.mp3"}, {"id": "p2", "judul": "Epam Old - Raha Spn", "harga": "IDR. 110k", "kategori": "FLM", "kelompok": "FLM & FLP", "gambar": "1.jpg", "audio": "etalase2.mp3"}, {"id": "p11", "judul": "Kondang Bagas - Ori keknya", "harga": "IDR. 110k", "kategori": "FLM", "kelompok": "FLM & FLP", "gambar": "1.jpg", "audio": "kondangbagas.mp3"}, {"id": "p9", "judul": "bosil kompeng", "harga": "IDR. 80k", "kategori": "FLM", "kelompok": "FLM & FLP", "gambar": "1.jpg", "audio": "etalase9.mp3"}, {"id": "p12", "judul": "Enaf dika apri", "harga": "IDR. 170k", "kategori": "FLM", "kelompok": "FLM & FLP", "gambar": "1.jpg", "audio": "etalase11.mp3"}, {"id": "p13", "judul": "Enaff 2", "harga": "IDR. 60k", "kategori": "FLM", "kelompok": "FLM & FLP", "gambar": "1.jpg", "audio": "enaftianz.mp3"},{"id": "p14", "judul": "Enaff x babat", "harga": "IDR. 50k", "kategori": "FLM", "kelompok": "FLM & FLP", "gambar": "1.jpg", "audio": "enafxbabat.mp3"}, {"id": "p3", "judul": "Alive tante V2 - ori keknya", "harga": "IDR. 110k", "kategori": "FLM", "kelompok": "FLM & FLP", "gambar": "1.jpg", "audio": "etalase3.mp3"}, {"id": "p6", "judul": "style jdm", "harga": "IDR. 50k", "kategori": "FLM", "kelompok": "FLM & FLP", "gambar": "1.jpg", "audio": "etalase6.mp3"}, {"id": "p7", "judul": "remake arxie", "harga": "IDR. 50k", "kategori": "FLM", "kelompok": "FLM & FLP", "gambar": "1.jpg", "audio": "etalase7.mp3"}, {"id": "p15", "judul": "Kondang", "harga": "IDR. 90k", "kategori": "FLM", "kelompok": "FLM & FLP", "gambar": "1.jpg", "audio": "etalase12.mp3"}, {"id": "p8", "judul": "bootleg niru farijj", "harga": "IDR. 50k", "kategori": "FLM", "kelompok": "FLM & FLP", "gambar": "1.jpg", "audio": "etalase8.mp3"}];
 const SLIDES=[
  {kelas:"s1",judul:"Resale FLM",teks:"Dengarkan preview, pilih yang cocok, order lewat WhatsApp."},
  {kelas:"s2",judul:"Melodi Onty",teks:"Dengarkan preview-nya sebelum membeli."},
  {kelas:"s3",judul:"Pilih yang cocok",teks:"Putar audio, geser bagian lagu, lalu hubungi penjual melalui WhatsApp."}
 ];
-const $=s=>document.querySelector(s), wa=t=>"https://wa.me/"+NOMOR_WA+"?text="+encodeURIComponent(PESAN_WA+(t||""));
+const $=s=>document.querySelector(s), wa=(t,nomor=NOMOR_WA)=>"https://wa.me/"+(nomor||NOMOR_WA)+"?text="+encodeURIComponent(PESAN_WA+(t||""));
 let filter="Semua",query="",shown=PER_HALAMAN,activeAudio=null,slideIndex=0,slideTimer;
 const categories=["Semua","FLM & FLP","Jasa","Pack"];
 let flmView="list";
@@ -380,13 +381,13 @@ function audioMarkup(){return '<div class="pl"><button class="play" type="button
 function productCard(p){
  let c=document.createElement("article");c.className="p";c.innerHTML='<div class="th"></div><h4></h4><span class="tag"></span>'+audioMarkup()+'<div class="hrg"></div><div class="acts"><a class="beli" target="_blank" rel="noopener">Beli Sekarang</a></div>';
  let th=c.querySelector(".th");if(p.gambar){let im=document.createElement("img");im.src=p.gambar;im.alt=p.judul;im.loading="lazy";th.append(im)}else th.textContent="♪";
- c.querySelector("h4").textContent=p.judul;c.querySelector(".tag").textContent=p.kategori;c.querySelector(".hrg").textContent=p.harga;c.querySelector(".beli").href=wa(p.judul);
+ c.querySelector("h4").textContent=p.judul;c.querySelector(".tag").textContent=p.kategori;c.querySelector(".hrg").textContent=p.harga;c.querySelector(".beli").href=wa(p.judul,p.nomorWa);
  setupAudio(p,c.querySelector(".pl"));return c;
 }
 function productRow(p){
  let r=document.createElement("article");r.className="sp-row";r.innerHTML='<div class="sp-th"></div><div class="sp-info"><h4></h4><div class="sp-meta"></div></div><div class="sp-player"><div class="pl"><button class="play" type="button"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></button><div class="track"><div class="bar"><i></i></div><div class="seek-times"><span>0:00</span><span>0:00</span></div></div><div class="equalizer">'+Array.from({length:5},()=>'<i></i>').join('')+'</div></div></div><div class="sp-bottom"><div class="sp-hrg"></div><div class="sp-acts"><a class="beli" target="_blank" rel="noopener">Beli Sekarang</a></div></div>';
  let th=r.querySelector(".sp-th");if(p.gambar){let im=document.createElement("img");im.src=p.gambar;im.alt=p.judul;im.loading="lazy";th.append(im)}else th.textContent="♪";
- r.querySelector("h4").textContent=p.judul;r.querySelector(".sp-meta").textContent=p.kategori;r.querySelector(".sp-hrg").textContent=p.harga;r.querySelector(".beli").href=wa(p.judul);
+ r.querySelector("h4").textContent=p.judul;r.querySelector(".sp-meta").textContent=p.kategori;r.querySelector(".sp-hrg").textContent=p.harga;r.querySelector(".beli").href=wa(p.judul,p.nomorWa);
  setupAudio(p,r);return r;
 }
 function initManualMedia(){
@@ -416,7 +417,7 @@ function addManualOrderButtons(root=document){
  root.querySelectorAll(".manual-post").forEach(post=>{
   if(post.querySelector(".manual-order"))return;
   const title=post.querySelector("strong")?.textContent?.trim()||"Jasa / Pack";
-  const a=document.createElement("a");a.className="manual-order";a.textContent="Order Sekarang";a.href=wa(title);a.target="_blank";a.rel="noopener";post.append(a);
+  const a=document.createElement("a");a.className="manual-order";a.textContent="Order Sekarang";a.href=wa(title,post.dataset.wa||NOMOR_WA);a.target="_blank";a.rel="noopener";post.append(a);
  });
 }
 function manualClones(panel){
