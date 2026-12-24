@@ -3,82 +3,268 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Video Timer</title>
+<title>UHD Video Renderer</title>
+
 <style>
 * {
     box-sizing: border-box;
 }
+
 body {
     margin: 0;
     min-height: 100vh;
+    background: #000;
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.preview {
+    width: 100%;
+    max-width: 650px;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border: 1px solid #222;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #f5f8fc;
-    font-family: Arial, sans-serif;
+    padding: 30px;
 }
+
 .timer {
-    width: 90%;
-    max-width: 500px;
+    width: 100%;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    padding: 22px 26px;
-    background: white;
-    border-radius: 18px;
-    box-shadow: 0 8px 30px rgba(40, 100, 160, 0.10);
+    justify-content: space-between;
 }
-.time {
-    font-size: 32px;
-    font-weight: 800;
-    color: #172b4d;
+
+.elapsed {
+    font-size: clamp(35px, 8vw, 75px);
+    font-weight: 900;
+    color: #fff;
     font-variant-numeric: tabular-nums;
 }
+
 .remaining {
     text-align: right;
 }
-.remaining-label {
-    font-size: 12px;
-    font-weight: 700;
-    color: #91a0b5;
-    margin-bottom: 5px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
+
+.label {
+    font-size: 16px;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
 }
-.remaining-time {
-    font-size: 24px;
-    font-weight: 800;
-    color: #56a6ed;
+
+.remain-time {
+    font-size: clamp(25px, 5vw, 48px);
+    font-weight: 900;
+    color: #fff;
     font-variant-numeric: tabular-nums;
+}
+
+.render-btn {
+    margin-top: 25px;
+    width: 100%;
+    max-width: 300px;
+    padding: 16px;
+    border: none;
+    border-radius: 10px;
+    background: white;
+    color: black;
+    font-size: 15px;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.render-btn:disabled {
+    opacity: .5;
+}
+
+.status {
+    margin-top: 15px;
+    font-size: 13px;
+    color: #aaa;
+    text-align: center;
 }
 </style>
 </head>
+
 <body>
-<div class="timer">
-    <div class="time" id="elapsed">00:00</div>
-    <div class="remaining">
-        <div class="remaining-label">Remaining</div>
-        <div class="remaining-time" id="remaining">02:00</div>
+
+<div class="preview">
+    <div class="timer">
+        <div class="elapsed" id="elapsed">00:00</div>
+
+        <div class="remaining">
+            <div class="label">REMAINING</div>
+            <div class="remain-time" id="remaining">02:00</div>
+        </div>
     </div>
 </div>
+
+<button class="render-btn" id="renderBtn">
+    RENDER VIDEO
+</button>
+
+<div class="status" id="status">
+    UHD 4K • 60 FPS • 02:00
+</div>
+
+<canvas id="canvas"
+width="3840" height="2160"
+style="display:none"></canvas>
+
 <script>
-const duration = 120;
+const DURATION = 120;
+const FPS = 60;
+
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+const elapsedEl = document.getElementById("elapsed");
+const remainingEl = document.getElementById("remaining");
+const button = document.getElementById("renderBtn");
+const status = document.getElementById("status");
+
 let elapsed = 0;
-function formatTime(seconds) {
-    const min = Math.floor(seconds / 60);
-    const sec = seconds % 60;
-    return String(min).padStart(2, '0') + ':' +
-           String(sec).padStart(2, '0');
+let recording = false;
+
+function formatTime(sec) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+
+    return String(m).padStart(2, "0") + ":" +
+           String(s).padStart(2, "0");
 }
-setInterval(() => {
-    if (elapsed < duration) {
-        elapsed++;
+
+function draw(time) {
+    ctx.fillStyle = "#000";
+    ctx.fillRect(0, 0, 3840, 2160);
+
+    ctx.fillStyle = "#fff";
+    ctx.textBaseline = "middle";
+
+    ctx.font = "900 180px Arial";
+    ctx.textAlign = "left";
+    ctx.fillText(formatTime(time), 300, 1080);
+
+    ctx.textAlign = "right";
+    ctx.font = "900 65px Arial";
+    ctx.fillText("REMAINING", 3540, 950);
+
+    ctx.font = "900 130px Arial";
+    ctx.fillText(formatTime(DURATION - time), 3540, 1100);
+
+    elapsedEl.textContent = formatTime(time);
+    remainingEl.textContent = formatTime(DURATION - time);
+}
+
+draw(0);
+
+button.addEventListener("click", async () => {
+    if (recording) return;
+
+    if (!canvas.captureStream ||
+        !window.MediaRecorder) {
+        status.textContent =
+            "Browser tidak mendukung perekaman video.";
+        return;
     }
-    document.getElementById('elapsed').textContent =
-        formatTime(elapsed);
-    document.getElementById('remaining').textContent =
-        formatTime(duration - elapsed);
-}, 1000);
+
+    recording = true;
+    button.disabled = true;
+    button.textContent = "RENDERING...";
+
+    elapsed = 0;
+    draw(0);
+
+    const stream = canvas.captureStream(FPS);
+
+    let mimeType = "video/webm;codecs=vp9";
+
+    if (!MediaRecorder.isTypeSupported(mimeType)) {
+        mimeType = "video/webm";
+    }
+
+    const recorder = new MediaRecorder(stream, {
+        mimeType,
+        videoBitsPerSecond: 45000000
+    });
+
+    const chunks = [];
+
+    recorder.ondataavailable = event => {
+        if (event.data.size > 0) {
+            chunks.push(event.data);
+        }
+    };
+
+    recorder.onstop = () => {
+        const blob = new Blob(chunks, {
+            type: "video/webm"
+        });
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "UHD-Timer-4K-60FPS.webm";
+        link.click();
+
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+
+        stream.getTracks().forEach(track => track.stop());
+
+        button.disabled = false;
+        button.textContent = "RENDER VIDEO";
+        status.textContent = "Render selesai • UHD 4K • 60 FPS";
+        recording = false;
+    };
+
+    recorder.onerror = () => {
+        status.textContent = "Terjadi kesalahan saat render.";
+        button.disabled = false;
+        button.textContent = "RENDER VIDEO";
+        recording = false;
+        stream.getTracks().forEach(track => track.stop());
+    };
+
+    recorder.start(1000);
+
+    const start = performance.now();
+
+    function update(now) {
+        const seconds = Math.min(
+            DURATION,
+            Math.floor((now - start) / 1000)
+        );
+
+        if (seconds !== elapsed) {
+            elapsed = seconds;
+            draw(elapsed);
+
+            status.textContent =
+                "Rendering... " + formatTime(elapsed) +
+                " / 02:00";
+        }
+
+        if (now - start < DURATION * 1000) {
+            requestAnimationFrame(update);
+        } else {
+            draw(DURATION);
+            recorder.stop();
+        }
+    }
+
+    requestAnimationFrame(update);
+});
 </script>
+
 </body>
 </html>
