@@ -339,7 +339,7 @@
 
       <div class="control">
         <label>
-          <span>Pitch (ikut mengubah kecepatan)
+          <span>Pitch (mode saat ini ikut mengubah kecepatan)
             <select id="pitchMode" class="mode">
               <option value="off">Off</option>
               <option value="semi">Semitone</option>
@@ -347,7 +347,7 @@
           </span>
           <b id="pitchVal">OFF</b>
         </label>
-        <input type="range" id="pitch" min="-12" max="12" step="1" value="0" disabled>
+        <input type="range" id="pitch" min="-12" max="12" step="0.1" value="0" disabled>
         <div class="hint">Mode ini mengubah pitch sekaligus durasi. Pitch-shift tanpa mengubah tempo belum diterapkan.</div>
       </div>
 
@@ -405,10 +405,8 @@
       <div class="stat"><span>Estimasi loudness</span><b id="lufsValue">— LUFS</b></div>
       <section class="freq-check" aria-live="polite">
         <div class="freq-head"><div><strong>Frequency Watch</strong><small>Deteksi area frekuensi yang terlalu menonjol</small></div><span id="freqStatus" class="freq-status">Menunggu audio</span></div>
-        <div class="freq-grid" id="freqReadings">
-          <div class="freq-cell"><span>Sub-bass</span><b>—</b><i></i></div><div class="freq-cell"><span>Bass</span><b>—</b><i></i></div><div class="freq-cell"><span>Low-mid</span><b>—</b><i></i></div><div class="freq-cell"><span>Mid</span><b>—</b><i></i></div><div class="freq-cell"><span>Presence</span><b>—</b><i></i></div><div class="freq-cell"><span>Treble</span><b>—</b><i></i></div>
-        </div>
-        <p id="freqAdvice" class="hint">Analisis diambil dari output setelah EQ dan mastering, dirata-ratakan minimal 0,5 detik.</p><div class="smart-eq"><div><strong>Smart Frequency Adjust</strong><small id="smartEqStatus">Nonaktif · EQ manual tidak diubah</small></div><button type="button" id="smartEqBtn" class="smart-toggle" aria-pressed="false">Aktifkan pintar</button></div>
+        <div class="freq-grid" id="freqReadings"><div class="freq-cell"><span>Sub 30–55</span><b>—</b><i></i></div><div class="freq-cell"><span>Bass 55–90</span><b>—</b><i></i></div><div class="freq-cell"><span>Bass 90–150</span><b>—</b><i></i></div><div class="freq-cell"><span>Bass 150–250</span><b>—</b><i></i></div><div class="freq-cell"><span>Low-mid 250–400</span><b>—</b><i></i></div><div class="freq-cell"><span>Low-mid 400–650</span><b>—</b><i></i></div><div class="freq-cell"><span>Mid 650–1k</span><b>—</b><i></i></div><div class="freq-cell"><span>Mid 1–1.6k</span><b>—</b><i></i></div><div class="freq-cell"><span>Upper-mid 1.6–2.5k</span><b>—</b><i></i></div><div class="freq-cell"><span>Presence 2.5–4k</span><b>—</b><i></i></div><div class="freq-cell"><span>Presence 4–6k</span><b>—</b><i></i></div><div class="freq-cell"><span>Treble 6–12k</span><b>—</b><i></i></div></div>
+        <p id="freqAdvice" class="hint">Analisis output setelah seluruh efek, dirata-ratakan minimal 0,5 detik. Smart EQ memakai 12 pita sempit dengan koreksi maksimal -0,8 dB per pita agar karakter asli tetap terjaga.</p><div class="smart-eq"><div><strong>Smart Frequency Adjust</strong><small id="smartEqStatus">Nonaktif · EQ manual tidak diubah</small></div><button type="button" id="smartEqBtn" class="smart-toggle" aria-pressed="false">Aktifkan pintar</button></div>
       </section>
       <div class="hint">Angka LUFS adalah estimasi berbasis loudness rata-rata file, bukan pengukuran EBU R128 tersertifikasi. Grafik EQ bergerak saat audio diputar.</div>
     </div>
@@ -425,6 +423,7 @@
         <span id="curTime">0:00</span>
         <span id="totTime">0:00</span>
       </div>
+      <div class="stat"><span>Tempo terdeteksi</span><b id="bpmValue">— BPM</b></div>
       <div class="control" style="margin-top:14px">
         <label>Volume pemutar <b id="masterVolVal">100%</b></label>
         <input type="range" id="masterVol" min="0" max="100" step="1" value="100">
@@ -483,7 +482,7 @@
   let analyser = null;
   let visualFrame = null;
   let smartEqEnabled = false;
-  let smartEqGains = [0,0,0,0,0,0];
+  let smartEqGains = Array(12).fill(0);
 
   // ---------- Parameter ----------
   function params() {
@@ -541,7 +540,7 @@
     const eqHigh = c.createBiquadFilter();
     eqHigh.type = 'highshelf';
     eqHigh.frequency.value = 4000;
-    const smartFilters = [40,150,350,1000,3500,9000].map(hz=>{const f=c.createBiquadFilter();f.type='peaking';f.frequency.value=hz;f.Q.value=1.15;f.gain.value=0;return f;});
+    const smartFilters = [35,70,120,200,320,500,800,1200,2000,3200,5200,9000].map(hz=>{const f=c.createBiquadFilter();f.type='peaking';f.frequency.value=hz;f.Q.value=1.35;f.gain.value=0;return f;});
     trackGain.connect(eqLow); eqLow.connect(eqMid); eqMid.connect(eqHigh);
     let smartTail=eqHigh; smartFilters.forEach(f=>{smartTail.connect(f);smartTail=f;}); smartTail.connect(masterGain);
     const compressor = c.createDynamicsCompressor();
@@ -784,10 +783,33 @@
   });
 
   // ---------- Muat file ----------
+  function estimateBPM(audioBuffer) {
+    const out = document.getElementById('bpmValue');
+    if (!out) return;
+    const data = audioBuffer.getChannelData(0);
+    const sr = audioBuffer.sampleRate, hop = 512, win = 1024;
+    const env = [];
+    for (let i = 0; i + win < data.length; i += hop) {
+      let sum = 0; for (let j = 0; j < win; j += 4) { const v = data[i+j]; sum += v*v; }
+      env.push(Math.sqrt(sum / (win/4)));
+    }
+    if (env.length < 100) { out.textContent = 'Tidak cukup data'; return; }
+    const onset = env.map((v,i)=>Math.max(0, v-(env[i-1] || v)));
+    const mean = onset.reduce((a,b)=>a+b,0)/onset.length;
+    for(let i=0;i<onset.length;i++) onset[i]-=mean;
+    const minLag=Math.floor(60*sr/(hop*180)), maxLag=Math.min(Math.floor(60*sr/(hop*60)),onset.length/2);
+    let bestLag=0,best=-Infinity;
+    for(let lag=minLag;lag<=maxLag;lag++){let score=0;for(let i=lag;i<onset.length;i++)score+=onset[i]*onset[i-lag];if(score>best){best=score;bestLag=lag;}}
+    if(!bestLag || best<=0){out.textContent='Belum terbaca';return;}
+    let bpm=60*sr/(hop*bestLag); while(bpm<75)bpm*=2; while(bpm>180)bpm/=2;
+    out.textContent=Math.round(bpm)+' BPM (estimasi)';
+  }
+
   function onFile(f) {
     if (!f) return;
     fileName = f.name.replace(/\.[^.]+$/, '');
     el.filename.textContent = f.name;
+    const bpmNode=document.getElementById('bpmValue'); if(bpmNode) bpmNode.textContent='Menganalisis…';
     el.status.textContent = 'Memuat audio...';
     f.arrayBuffer()
       .then(arr => {
@@ -916,9 +938,9 @@
     const smooth=new Float32Array(64);
     const labels=['60','120','250','500','1k','2k','4k','8k','16k'];
     const bands=[
-      {name:'Sub-bass',lo:20,hi:60},{name:'Bass',lo:60,hi:250},
-      {name:'Low-mid',lo:250,hi:500},{name:'Mid',lo:500,hi:2000},
-      {name:'Presence',lo:2000,hi:6000},{name:'Treble',lo:6000,hi:16000}
+      {name:'Sub',lo:30,hi:55},{name:'Bass',lo:55,hi:90},{name:'Bass',lo:90,hi:150},{name:'Bass',lo:150,hi:250},
+      {name:'Low-mid',lo:250,hi:400},{name:'Low-mid',lo:400,hi:650},{name:'Mid',lo:650,hi:1000},{name:'Mid',lo:1000,hi:1600},
+      {name:'Upper-mid',lo:1600,hi:2500},{name:'Presence',lo:2500,hi:4000},{name:'Presence',lo:4000,hi:6000},{name:'Treble',lo:6000,hi:12000}
     ];
     const bandEls=[...el.freqReadings.children];
     let accumulated=new Float64Array(6), sampleCount=0, lastAnalysis=performance.now();
@@ -930,7 +952,7 @@
       const levels=Array.from(accumulated,v=>10*Math.log10(v/sampleCount));accumulated.fill(0);sampleCount=0;lastAnalysis=now;
       const reference=levels.reduce((a,b)=>a+b,0)/levels.length, deviations=levels.map(v=>v-reference), peak=Math.max(...deviations), peakIndex=deviations.indexOf(peak);
       bandEls.forEach((node,i)=>{node.querySelector('b').textContent=levels[i].toFixed(0)+' dBFS';node.querySelector('i').style.width=Math.max(2,Math.min(100,(levels[i]+90)/60*100))+'%';node.classList.toggle('hot',deviations[i]>=6);});
-      if(smartEqEnabled&&chain){smartEqGains=deviations.map(d=>-Math.min(3,Math.max(0,(d-3)*0.32)));chain.smartFilters.forEach((f,i)=>f.gain.setTargetAtTime(smartEqGains[i],ctx.currentTime,0.28));}
+      if(smartEqEnabled&&chain){smartEqGains=deviations.map(d=>-Math.min(0.8,Math.max(0,(d-2.2)*0.10))); chain.smartFilters.forEach((f,i)=>f.gain.setTargetAtTime(smartEqGains[i],ctx.currentTime,0.28));}
       if(peak>=6){el.freqStatus.textContent='Periksa '+bands[peakIndex].name;el.freqStatus.className='freq-status warn';el.freqAdvice.textContent='Area '+bands[peakIndex].name+' ('+bands[peakIndex].lo+'–'+bands[peakIndex].hi+' Hz) dominan '+peak.toFixed(1)+' dB dibanding rata-rata band pada output setelah efek. '+(smartEqEnabled?'Smart Adjust mengoreksi secara halus.':'Aktifkan Smart Adjust untuk koreksi otomatis.');}
       else{el.freqStatus.textContent='Relatif seimbang';el.freqStatus.className='freq-status good';el.freqAdvice.textContent='Tidak ada band yang menonjol lebih dari 6 dB pada rata-rata 0,5 detik terakhir.';}
     };
@@ -1008,8 +1030,8 @@
 
   el.smartEqBtn.addEventListener('click',()=>{
     smartEqEnabled=!smartEqEnabled;el.smartEqBtn.classList.toggle('active',smartEqEnabled);el.smartEqBtn.setAttribute('aria-pressed',String(smartEqEnabled));
-    el.smartEqBtn.textContent=smartEqEnabled?'Smart Adjust aktif':'Aktifkan pintar';el.smartEqStatus.textContent=smartEqEnabled?'Koreksi adaptif ringan · maksimal -3 dB per band':'Nonaktif · EQ manual tidak diubah';
-    if(!smartEqEnabled){smartEqGains=[0,0,0,0,0,0];if(chain)chain.smartFilters.forEach(f=>f.gain.setTargetAtTime(0,ctx.currentTime,0.2));}
+    el.smartEqBtn.textContent=smartEqEnabled?'Smart Adjust aktif':'Aktifkan pintar';el.smartEqStatus.textContent=smartEqEnabled?'12 pita adaptif · maksimal -0,8 dB per pita':'Nonaktif · EQ manual tidak diubah';
+    if(!smartEqEnabled){smartEqGains=Array(12).fill(0);if(chain)chain.smartFilters.forEach(f=>f.gain.setTargetAtTime(0,ctx.currentTime,0.2));}
   });
 
   document.addEventListener('keydown', e => {
