@@ -1,65 +1,887 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glass Music Player Studio</title>
+
+<style>
 :root {
-  --bg: #eaf6ff;
-  --panel: rgba(255,255,255,.48);
-  --text: #24384d;
-  --muted: #718ba3;
-  --accent: #65bdf5;
-  --border: rgba(255,255,255,.85);
-  --input: rgba(255,255,255,.65);
+  --blue:#80cfff;
+  --white:#fff;
+  --bg:#edf8ff;
+  --text:#24415b;
+  --glass:rgba(255,255,255,.58);
 }
-
+* {box-sizing:border-box}
 body {
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--text);
   background:
-    radial-gradient(circle at 10% 5%, #c8edff, transparent 35%),
-    radial-gradient(circle at 90% 80%, #d5eaff, transparent 35%),
-    linear-gradient(135deg,#fafdff,#e5f4ff);
-  color: var(--text);
-  min-height: 100vh;
+    radial-gradient(at 10% 10%,#c5eaff,transparent 40%),
+    radial-gradient(at 90% 90%,#d6eaff,transparent 40%),
+    #f4faff;
+  min-height:100vh;
 }
-
+header {
+  max-width:1000px;
+  margin:auto;
+  padding:22px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo {font-weight:900;font-size:19px}
+button {
+  border:0;
+  border-radius:12px;
+  padding:11px 16px;
+  background:linear-gradient(135deg,#80d0ff,#58aee8);
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+button.secondary {
+  background:rgba(255,255,255,.65);
+  color:#31536e;
+  border:1px solid white;
+}
+main {max-width:1000px;margin:auto;padding:15px}
 .panel {
-  background: rgba(255,255,255,.48);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(255,255,255,.9);
-  border-radius: 25px;
-  box-shadow:
-    0 15px 45px rgba(91,164,210,.12),
-    inset 0 1px 1px rgba(255,255,255,.9);
+  background:rgba(255,255,255,.6);
+  border:1px solid white;
+  border-radius:22px;
+  padding:22px;
+  margin-bottom:18px;
+  box-shadow:0 15px 40px #78b8df22;
+  backdrop-filter:blur(20px);
+}
+h2 {font-size:17px;margin:0 0 16px}
+input[type=file] {
+  width:100%;
+  padding:12px;
+  border-radius:12px;
+  background:#ffffffaa;
+  color:#456;
+}
+input[type=text] {
+  width:100%;
+  padding:12px;
+  border:1px solid #cce7f8;
+  border-radius:11px;
+  margin:5px 0 12px;
+  background:#ffffffbb;
+}
+label {
+  font-size:13px;
+  font-weight:bold;
+  display:block;
+  margin:12px 0 6px;
+}
+input[type=range] {width:100%;accent-color:#75c7fa}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:12px;
+}
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  justify-content:center;
+  margin-top:15px;
+}
+.note {font-size:12px;color:#7891a5;line-height:1.6}
+
+/* PLAYER PREVIEW */
+.player-stage {
+  width:100%;
+  max-width:390px;
+  margin:20px auto;
+  aspect-ratio:9/16;
+  position:relative;
+  overflow:hidden;
+  border-radius:18px;
+  background:#17202e;
+  isolation:isolate;
+}
+#background {
+  position:absolute;
+  inset:-30px;
+  width:calc(100% + 60px);
+  height:calc(100% + 60px);
+  object-fit:cover;
+  filter:blur(35px) brightness(.48) saturate(1.35);
+  transform:scale(1.1);
+  z-index:-2;
+}
+.player-overlay {
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    180deg,
+    rgba(5,12,25,.12),
+    rgba(8,9,18,.38) 55%,
+    rgba(0,0,0,.5)
+  );
+  z-index:-1;
+}
+.music-card {
+  position:absolute;
+  left:9%;
+  top:13.5%;
+  width:82%;
+  height:73%;
+  border-radius:39px;
+  padding:7%;
+  background:rgba(12,13,23,.67);
+  border:1px solid rgba(255,255,255,.09);
+  box-shadow:0 15px 60px rgba(0,0,0,.2);
+  backdrop-filter:blur(22px);
+  -webkit-backdrop-filter:blur(22px);
+  color:white;
+}
+.album {
+  width:100%;
+  aspect-ratio:1;
+  object-fit:cover;
+  border-radius:13px;
+  display:block;
+  background:linear-gradient(135deg,#4489b8,#142b48);
+  box-shadow:0 8px 25px #0005;
+}
+.device {
+  color:#ffffffa0;
+  font-size:clamp(10px,2.5vw,14px);
+  margin-top:5%;
+}
+.song-row {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  margin-top:3%;
+}
+.song-title {
+  font-weight:700;
+  font-size:clamp(14px,3.8vw,21px);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.explicit {
+  font-size:10px;
+  background:white;
+  color:#222;
+  border-radius:3px;
+  padding:2px 4px;
+  margin-left:4px;
+}
+.artist {
+  color:#ffffff9c;
+  font-size:clamp(12px,3.5vw,19px);
+  margin-top:3px;
+}
+.equalizer {
+  display:flex;
+  align-items:center;
+  gap:2px;
+  height:28px;
+  flex-shrink:0;
+}
+.equalizer span {
+  width:3px;
+  height:9px;
+  border-radius:5px;
+  background:#b7c5d4;
+  animation:eq .65s ease-in-out infinite alternate;
+}
+.equalizer span:nth-child(2n){animation-delay:.2s}
+.equalizer span:nth-child(3n){animation-delay:.4s}
+.equalizer.paused span {animation-play-state:paused;height:7px}
+@keyframes eq {
+  from {height:5px}
+  to {height:23px}
+}
+.progress-area {margin-top:6%}
+.progress {
+  height:7px;
+  background:#ffffff55;
+  border-radius:20px;
+  overflow:hidden;
+}
+.progress-fill {
+  width:0%;
+  height:100%;
+  background:#fff;
+  border-radius:20px;
+}
+.time-row {
+  display:flex;
+  justify-content:space-between;
+  color:#ffffffa9;
+  font-size:clamp(10px,2.5vw,14px);
+  margin-top:10px;
+}
+.controls {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-top:12%;
+  gap:8px;
+}
+.control-btn {
+  border:0;
+  background:none;
+  color:white;
+  padding:0;
+  box-shadow:none;
+  font-size:clamp(23px,6vw,36px);
+  width:23%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.control-btn:hover {transform:scale(1.08)}
+.control-btn.play {font-size:clamp(34px,8vw,48px)}
+.airplay {
+  font-size:clamp(24px,6vw,34px);
+}
+.volume-row {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin-top:11%;
+  color:#ffffffa5;
+}
+.volume-row input {
+  min-width:0;
+  accent-color:white;
+  flex:1;
+  height:4px;
+}
+.volume-icon {font-size:16px}
+.airplay-bottom {
+  text-align:center;
+  margin-top:7%;
+}
+.airplay-pill {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:8px 14px;
+  border-radius:30px;
+  background:#ffffff18;
+  color:#ffffffb8;
+  font-size:12px;
 }
 
-button,.file-label {
-  background: linear-gradient(135deg,#78cafa,#55aeea);
-  color: white;
-  border: 1px solid rgba(255,255,255,.65);
-  border-radius: 15px;
-  box-shadow: 0 7px 20px rgba(83,174,232,.2);
-}
-
-input[type=range] {
-  accent-color: #65bdf5;
-}
-
-input[type=text],input[type=number] {
-  background: rgba(255,255,255,.65);
-  border: 1px solid rgba(130,195,235,.3);
-  border-radius: 14px;
-  color: #24384d;
-}
-
-.upload {
-  background: rgba(225,244,255,.55);
-  border: 2px dashed #83cafa;
-  border-radius: 22px;
-}
-
+/* DARK WEBSITE */
 body.dark {
-  --bg: #101c2b;
-  --panel: rgba(27,48,68,.65);
-  --text: #edf7ff;
-  --muted: #a8c2d8;
-  --accent: #72c5fa;
-  --border: rgba(255,255,255,.13);
-  --input: rgba(30,55,77,.7);
+  background:#111d2b;
+  color:#edf7ff;
 }
+body.dark .panel {
+  background:rgba(27,46,65,.75);
+  border-color:#ffffff18;
+}
+body.dark .note {color:#a7c1d5}
+body.dark input[type=text],
+body.dark input[type=file] {
+  background:#172d42;
+  color:white;
+  border-color:#ffffff22;
+}
+@media(max-width:500px) {
+  main {padding:10px}
+  .panel {padding:17px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">♫ GLASS MUSIC STUDIO</div>
+  <button class="secondary" id="theme">🌙 Dark Mode</button>
+</header>
+
+<main>
+
+<section class="panel">
+  <h2>🎵 Informasi Musik</h2>
+
+  <div class="grid">
+    <div>
+      <label>Judul lagu</label>
+      <input id="titleInput" type="text" value="Your Song">
+    </div>
+    <div>
+      <label>Nama artis</label>
+      <input id="artistInput" type="text" value="Unknown Artist">
+    </div>
+  </div>
+
+  <label>Upload cover album</label>
+  <input id="coverInput" type="file" accept="image/*">
+
+  <label>Upload audio</label>
+  <input id="audioInput" type="file" accept="audio/*">
+
+  <p class="note">
+    Gunakan gambar cover sendiri. Cover akan menjadi gambar utama
+    sekaligus background blur.
+  </p>
+</section>
+
+<section class="panel">
+  <h2>✨ Preview Player</h2>
+
+  <div class="player-stage" id="playerStage">
+    <img id="background" alt="">
+    <div class="player-overlay"></div>
+
+    <div class="music-card">
+
+      <img id="album" class="album" alt="Album cover">
+
+      <div class="device">iPhone</div>
+
+      <div class="song-row">
+        <div class="song-title">
+          <span id="songTitle">Your Song</span>
+          <span class="explicit">E</span>
+        </div>
+
+        <div class="equalizer" id="equalizer">
+          <span></span><span></span><span></span>
+          <span></span><span></span>
+        </div>
+      </div>
+
+      <div class="artist" id="songArtist">Unknown Artist</div>
+
+      <div class="progress-area">
+        <div class="progress">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="time-row">
+          <span id="currentTime">0:00</span>
+          <span id="remainingTime">−0:00</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="control-btn" id="previous">◀◀</button>
+        <button class="control-btn play" id="play">Ⅱ</button>
+        <button class="control-btn" id="next">▶▶</button>
+        <button class="control-btn airplay" id="airplay">◎</button>
+      </div>
+
+      <div class="volume-row">
+        <span class="volume-icon">◖</span>
+        <input type="range" id="volume" min="0" max="100" value="50">
+        <span class="volume-icon">◖))</span>
+      </div>
+
+      <div class="airplay-bottom">
+        <div class="airplay-pill">
+          ◉ AirPlay
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="actions">
+    <button id="previewButton">▶ Preview animasi</button>
+    <button class="secondary" id="downloadImage">Simpan preview PNG</button>
+  </div>
+
+  <p class="note">
+    Desain player dibuat mengikuti referensi: background blur,
+    kartu hitam transparan, cover besar, informasi lagu,
+    progress, kontrol musik dan volume.
+  </p>
+</section>
+
+<section class="panel">
+  <h2>🎚️ Audio Settings</h2>
+
+  <label>Kecepatan audio <span id="speedValue">1.00x</span></label>
+  <input type="range" id="speed" min=".5" max="1.5" step=".01" value="1">
+
+  <label>Volume <span id="volumeValue">50%</span></label>
+  <input type="range" id="mainVolume" min="0" max="100" value="50">
+
+  <div class="actions">
+    <button class="secondary" id="slowed">Slowed</button>
+    <button class="secondary" id="normal">Normal</button>
+    <button class="secondary" id="sped">Sped Up</button>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>🎬 Video Export</h2>
+  <p class="note">
+    Export video vertikal 1080 × 1920. Browser yang mendukung
+    MediaRecorder dapat menyimpan hasil sebagai WebM atau MP4.
+  </p>
+  <button id="exportVideo">● Export Video 9:16</button>
+  <p id="status" class="note">Siap digunakan.</p>
+</section>
+
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+let audio = new Audio();
+audio.preload = "metadata";
+
+let coverURL = "";
+let playing = false;
+let recording = false;
+let animationFrame = null;
+
+const canvas = document.createElement("canvas");
+canvas.width = 1080;
+canvas.height = 1920;
+const ctx = canvas.getContext("2d");
+
+const album = $("album");
+const background = $("background");
+
+const defaultCover = document.createElement("canvas");
+defaultCover.width = 600;
+defaultCover.height = 600;
+
+const dctx = defaultCover.getContext("2d");
+const dg = dctx.createLinearGradient(0,0,600,600);
+dg.addColorStop(0,"#468db8");
+dg.addColorStop(1,"#101d38");
+dctx.fillStyle = dg;
+dctx.fillRect(0,0,600,600);
+dctx.fillStyle="white";
+dctx.font="bold 180px Arial";
+dctx.textAlign="center";
+dctx.fillText("♫",300,365);
+
+const defaultImage = defaultCover.toDataURL();
+
+album.src = defaultImage;
+background.src = defaultImage;
+
+function formatTime(value) {
+  if (!Number.isFinite(value)) return "0:00";
+  const m = Math.floor(value / 60);
+  const s = Math.floor(value % 60);
+  return m + ":" + String(s).padStart(2,"0");
+}
+
+$("coverInput").onchange = e => {
+  const file = e.target.files[0];
+  if (!file) return;
+
+  if (coverURL) URL.revokeObjectURL(coverURL);
+
+  coverURL = URL.createObjectURL(file);
+  album.src = coverURL;
+  background.src = coverURL;
+  renderCanvas();
+};
+
+$("audioInput").onchange = e => {
+  const file = e.target.files[0];
+  if (!file) return;
+
+  audio.src = URL.createObjectURL(file);
+  audio.load();
+
+  $("status").textContent = "Audio berhasil dimuat: " + file.name;
+};
+
+$("titleInput").oninput = () => {
+  $("songTitle").textContent = $("titleInput").value || "Your Song";
+  renderCanvas();
+};
+
+$("artistInput").oninput = () => {
+  $("songArtist").textContent = $("artistInput").value || "Unknown Artist";
+  renderCanvas();
+};
+
+function updatePlayButton() {
+  $("play").textContent = playing ? "Ⅱ" : "▶";
+  $("equalizer").classList.toggle("paused",!playing);
+}
+
+$("play").onclick = async () => {
+  if (!audio.src) {
+    $("status").textContent = "Upload audio terlebih dahulu.";
+    return;
+  }
+
+  if (audio.paused) {
+    try {
+      await audio.play();
+      playing = true;
+    } catch(e) {
+      $("status").textContent = "Audio tidak dapat diputar.";
+    }
+  } else {
+    audio.pause();
+    playing = false;
+  }
+
+  updatePlayButton();
+};
+
+audio.onplay = () => {
+  playing = true;
+  updatePlayButton();
+};
+
+audio.onpause = () => {
+  playing = false;
+  updatePlayButton();
+};
+
+audio.onended = () => {
+  playing = false;
+  updatePlayButton();
+};
+
+$("previous").onclick = () => {
+  audio.currentTime = Math.max(0,audio.currentTime - 10);
+};
+
+$("next").onclick = () => {
+  audio.currentTime = Math.min(
+    audio.duration || 0,
+    audio.currentTime + 10
+  );
+};
+
+$("volume").oninput = e => {
+  audio.volume = e.target.value / 100;
+};
+
+$("mainVolume").oninput = e => {
+  $("volumeValue").textContent = e.target.value + "%";
+  $("volume").value = e.target.value;
+  audio.volume = e.target.value / 100;
+};
+
+$("speed").oninput = e => {
+  audio.playbackRate = Number(e.target.value);
+  $("speedValue").textContent =
+    Number(e.target.value).toFixed(2) + "x";
+};
+
+$("slowed").onclick = () => {
+  $("speed").value = .8;
+  $("speed").dispatchEvent(new Event("input"));
+};
+
+$("normal").onclick = () => {
+  $("speed").value = 1;
+  $("speed").dispatchEvent(new Event("input"));
+};
+
+$("sped").onclick = () => {
+  $("speed").value = 1.2;
+  $("speed").dispatchEvent(new Event("input"));
+};
+
+audio.ontimeupdate = () => {
+  const duration = audio.duration || 0;
+  const current = audio.currentTime || 0;
+
+  const percent = duration ? current / duration * 100 : 0;
+
+  $("progressFill").style.width = percent + "%";
+  $("currentTime").textContent = formatTime(current);
+  $("remainingTime").textContent =
+    "−" + formatTime(Math.max(0,duration-current));
+
+  renderCanvas();
+};
+
+$("theme").onclick = () => {
+  document.body.classList.toggle("dark");
+  $("theme").textContent =
+    document.body.classList.contains("dark")
+    ? "☀️ Light Mode"
+    : "🌙 Dark Mode";
+};
+
+// Draw the exact player composition onto a 1080x1920 canvas
+function roundRect(c,x,y,w,h,r,fill,stroke) {
+  c.beginPath();
+  c.roundRect(x,y,w,h,r);
+  if(fill) c.fill();
+  if(stroke) c.stroke();
+}
+
+function drawCoverImage(image,x,y,w,h) {
+  const scale = Math.max(w/image.width,h/image.height);
+  const iw = image.width*scale;
+  const ih = image.height*scale;
+  ctx.drawImage(image,x+(w-iw)/2,y+(h-ih)/2,iw,ih);
+}
+
+function drawFrame() {
+  const w=1080,h=1920;
+
+  // Background image, blurred
+  ctx.save();
+  ctx.filter="blur(55px) brightness(.53) saturate(1.3)";
+  drawCoverImage(album,w*-0.08,h*-0.08,w*1.16,h*1.16);
+  ctx.restore();
+
+  ctx.fillStyle="#07101b55";
+  ctx.fillRect(0,0,w,h);
+
+  // Dark glass card
+  ctx.fillStyle="rgba(8,9,18,.72)";
+  roundRect(ctx,90,235,900,1450,95,true,false);
+
+  ctx.strokeStyle="rgba(255,255,255,.08)";
+  ctx.lineWidth=3;
+  roundRect(ctx,90,235,900,1450,95,false,true);
+
+  // Cover
+  ctx.save();
+  roundRect(ctx,155,300,770,770,28,false,false);
+  ctx.clip();
+  drawCoverImage(album,155,300,770,770);
+  ctx.restore();
+
+  // Device label
+  ctx.textAlign="left";
+  ctx.fillStyle="#ffffff9b";
+  ctx.font="32px Arial";
+  ctx.fillText("iPhone",155,1120);
+
+  // Song title
+  ctx.fillStyle="#fff";
+  ctx.font="bold 48px Arial";
+  ctx.fillText($("titleInput").value || "Your Song",155,1175,690);
+
+  ctx.fillStyle="#222";
+  ctx.fillRect(520,1144,40,35);
+  ctx.fillStyle="#fff";
+  ctx.font="bold 25px Arial";
+  ctx.fillText("E",530,1170);
+
+  // Artist
+  ctx.fillStyle="#ffffff9c";
+  ctx.font="43px Arial";
+  ctx.fillText($("artistInput").value || "Unknown Artist",155,1235,700);
+
+  // Equalizer icon
+  ctx.fillStyle="#ffffffb0";
+  for(let i=0;i<5;i++) {
+    const height=25+Math.abs(Math.sin(Date.now()/180+i))*35;
+    roundRect(ctx,820+i*17,1135-height/2,8,height,4,true,false);
+  }
+
+  // Progress
+  const progress=audio.duration
+    ? audio.currentTime/audio.duration
+    : 0;
+
+  ctx.fillStyle="#ffffff65";
+  roundRect(ctx,250,1295,590,17,10,true,false);
+
+  ctx.fillStyle="#fff";
+  roundRect(ctx,250,1295,590*progress,17,10,true,false);
+
+  ctx.font="29px Arial";
+  ctx.fillStyle="#ffffffb0";
+  ctx.textAlign="left";
+  ctx.fillText(formatTime(audio.currentTime||0),155,1360);
+
+  ctx.textAlign="right";
+  ctx.fillText(
+    "−"+formatTime(Math.max(0,(audio.duration||0)-audio.currentTime)),
+    925,1360
+  );
+
+  // Control buttons
+  ctx.textAlign="center";
+  ctx.fillStyle="#fff";
+
+  ctx.font="bold 70px Arial";
+  ctx.fillText("◀◀",390,1510);
+  ctx.font="bold 100px Arial";
+  ctx.fillText(audio.paused?"▶":"Ⅱ",540,1515);
+  ctx.font="bold 70px Arial";
+  ctx.fillText("▶▶",690,1510);
+
+  // Airplay
+  ctx.font="bold 62px Arial";
+  ctx.fillText("◉",850,1510);
+
+  // Volume bar
+  ctx.fillStyle="#ffffffa0";
+  ctx.font="40px Arial";
+  ctx.textAlign="left";
+  ctx.fillText("◖",155,1620);
+
+  ctx.fillStyle="#ffffff65";
+  roundRect(ctx,220,1597,640,17,10,true,false);
+
+  ctx.fillStyle="#fff";
+  roundRect(
+    ctx,220,1597,
+    640*(Number($("volume").value)/100),
+    17,10,true,false
+  );
+
+  ctx.textAlign="right";
+  ctx.fillText("◖))",925,1620);
+
+  // Airplay pill
+  ctx.textAlign="center";
+  ctx.fillStyle="#ffffff22";
+  roundRect(ctx,425,1650,230,75,38,true,false);
+  ctx.fillStyle="#ffffffc5";
+  ctx.font="30px Arial";
+  ctx.fillText("◉ AirPlay",540,1698);
+}
+
+function renderCanvas() {
+  if (!album.complete) return;
+  drawFrame();
+}
+
+$("previewButton").onclick = () => {
+  if (!audio.src) {
+    $("status").textContent="Upload audio terlebih dahulu.";
+    return;
+  }
+
+  if (audio.paused) {
+    $("play").click();
+  } else {
+    $("play").click();
+  }
+};
+
+// Export PNG preview
+$("downloadImage").onclick = () => {
+  renderCanvas();
+
+  const link=document.createElement("a");
+  link.download="music-player-preview.png";
+  link.href=canvas.toDataURL("image/png");
+  link.click();
+};
+
+// Export video
+$("exportVideo").onclick = async () => {
+  if (!audio.src) {
+    $("status").textContent="Upload audio terlebih dahulu.";
+    return;
+  }
+
+  if (!window.MediaRecorder || !canvas.captureStream) {
+    $("status").textContent="Browser tidak mendukung video export.";
+    return;
+  }
+
+  const supported = [
+    "video/mp4;codecs=avc1",
+    "video/webm;codecs=vp9",
+    "video/webm"
+  ].find(type=>MediaRecorder.isTypeSupported(type));
+
+  if (!supported) {
+    $("status").textContent="Format video tidak tersedia.";
+    return;
+  }
+
+  const audioContext = new AudioContext();
+  await audioContext.resume();
+
+  const audioSource = audioContext.createMediaElementSource(audio);
+  const audioGain = audioContext.createGain();
+  const destination = audioContext.createMediaStreamDestination();
+
+  audioSource.connect(audioGain);
+  audioGain.connect(destination);
+  audioGain.connect(audioContext.destination);
+
+  audioGain.gain.value = 1;
+
+  const videoStream = canvas.captureStream(30);
+  const stream = new MediaStream([
+    ...videoStream.getVideoTracks(),
+    ...destination.stream.getAudioTracks()
+  ]);
+
+  const recorder = new MediaRecorder(stream,{
+    mimeType:supported,
+    videoBitsPerSecond:8000000
+  });
+
+  const chunks=[];
+
+  recorder.ondataavailable=e=>{
+    if(e.data.size) chunks.push(e.data);
+  };
+
+  recorder.onstop=()=>{
+    const blob=new Blob(chunks,{type:supported});
+    const url=URL.createObjectURL(blob);
+
+    const a=document.createElement("a");
+    a.href=url;
+    a.download=supported.includes("mp4")
+      ?"music-player.mp4"
+      :"music-player.webm";
+    a.click();
+
+    setTimeout(()=>URL.revokeObjectURL(url),2000);
+
+    audioSource.disconnect();
+    audioContext.close();
+
+    $("status").textContent="Video berhasil diekspor.";
+    $("exportVideo").disabled=false;
+  };
+
+  audio.pause();
+  audio.currentTime=0;
+  audio.playbackRate=Number($("speed").value);
+
+  $("exportVideo").disabled=true;
+  $("status").textContent="Sedang membuat video...";
+
+  recorder.start(250);
+  await audio.play();
+
+  function frameLoop() {
+    drawFrame();
+
+    if (!audio.paused && !audio.ended) {
+      requestAnimationFrame(frameLoop);
+    } else {
+      if (recorder.state==="recording") recorder.stop();
+    }
+  }
+
+  requestAnimationFrame(frameLoop);
+};
+
+album.onload = renderCanvas;
+drawFrame();
+</script>
+
+</body>
+</html>
