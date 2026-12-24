@@ -111,6 +111,14 @@
     .ctrl { width: 43px; height: 43px; }
     .ctrl.play { width: 58px; height: 58px; }
   }
+
+  .gate { position:fixed; inset:0; z-index:99; display:grid; place-items:center; padding:20px; background:#0f0514; }
+  .gatebox { width:min(100%,380px); background:#1c0b26; border:1px solid #5a2a72; border-radius:18px; padding:26px; text-align:center; }
+  .gatebox input { width:100%; padding:13px; margin:12px 0; border-radius:10px; border:1px solid #5a2a72; background:#100719; color:white; font-size:1rem; }
+  .meter { width:100%; height:150px; display:block; background:#100719; border-radius:10px; }
+  .stat { display:flex; justify-content:space-between; gap:10px; font-variant-numeric:tabular-nums; color:var(--muted); margin-top:10px; }
+  .master-select { width:100%; background:#2a1238; color:var(--text); border:1px solid #5a2a72; border-radius:9px; padding:10px; }
+  .gate-error { color:#ff8d9a; min-height:1.2em; font-size:.85rem; }
 </style>
 </head>
 <body>
@@ -187,6 +195,27 @@
     </div>
 
     <div class="card">
+      <h3>Audio Halus · Mastering</h3>
+      <div class="control">
+        <label for="masteringMode">Karakter mastering</label>
+        <select id="masteringMode" class="master-select">
+          <option value="off">Off / Original</option>
+          <option value="soft">Soft & Warm — nyaman didengar</option>
+          <option value="balanced">Balanced — detail dan seimbang</option>
+          <option value="smooth">Smooth — high lebih lembut</option>
+        </select>
+        <div class="hint">Gunakan efek secukupnya. Mastering tidak dapat memperbaiki sumber audio yang sudah pecah atau clipping.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>EQ Spectrum & Loudness</h3>
+      <canvas id="eqCanvas" class="meter" width="900" height="300"></canvas>
+      <div class="stat"><span>Estimasi loudness</span><b id="lufsValue">— LUFS</b></div>
+      <div class="hint">Angka LUFS adalah estimasi berbasis loudness rata-rata file, bukan pengukuran EBU R128 tersertifikasi. Grafik EQ bergerak saat audio diputar.</div>
+    </div>
+
+    <div class="card">
       <div class="transport">
         <button class="ctrl" id="prevBtn" title="Ke awal">&#9198;</button>
         <button class="ctrl play" id="playBtn" title="Putar">&#9654;</button>
@@ -206,6 +235,7 @@
 
     <div class="card">
       <button class="btn" id="downloadBtn">Download WAV</button>
+      <button class="btn secondary" id="downloadMp3Btn" type="button">Download MP3</button>
       <button class="btn secondary" id="changeFileBtn" type="button">Ganti file audio</button>
       <div class="status" id="status"></div>
     </div>
@@ -230,7 +260,7 @@
     seek: $('seek'), curTime: $('curTime'), totTime: $('totTime'),
     eqLow: $('eqLow'), eqMid: $('eqMid'), eqHigh: $('eqHigh'),
     eqLowVal: $('eqLowVal'), eqMidVal: $('eqMidVal'), eqHighVal: $('eqHighVal'),
-    download: $('downloadBtn'), changeFile: $('changeFileBtn'), status: $('status')
+    download: $('downloadBtn'), downloadMp3: $('downloadMp3Btn'), changeFile: $('changeFileBtn'), status: $('status'), mastering: $('masteringMode'), eqCanvas: $('eqCanvas'), lufs: $('lufsValue')
   };
 
   const presets = {
@@ -252,6 +282,8 @@
   let startRate = 1;      // playbackRate saat mulai
   let raf = null;
   let fileName = 'hasil';
+  let analyser = null;
+  let visualFrame = null;
 
   // ---------- Parameter ----------
   function params() {
@@ -314,9 +346,19 @@
     eqLow.connect(eqMid);
     eqMid.connect(eqHigh);
     eqHigh.connect(masterGain);
-    masterGain.connect(c.destination);
+    const compressor = c.createDynamicsCompressor();
+    compressor.threshold.value = -8;
+    compressor.knee.value = 18;
+    compressor.ratio.value = 2.5;
+    compressor.attack.value = 0.012;
+    compressor.release.value = 0.22;
+    const analyserNode = c.createAnalyser();
+    analyserNode.fftSize = 2048;
+    masterGain.connect(compressor);
+    compressor.connect(analyserNode);
+    analyserNode.connect(c.destination);
 
-    return { input, dry, wet, bass, trackGain, eqLow, eqMid, eqHigh, masterGain };
+    return { input, dry, wet, bass, trackGain, eqLow, eqMid, eqHigh, masterGain, compressor, analyser: analyserNode };
   }
 
   function applyParams(n, p) {
@@ -328,6 +370,14 @@
     n.eqLow.gain.value = p.eqLow;
     n.eqMid.gain.value = p.eqMid;
     n.eqHigh.gain.value = p.eqHigh;
+    const mode = el.mastering ? el.mastering.value : 'off';
+    n.compressor.threshold.value = mode === 'off' ? 0 : (mode === 'soft' ? -13 : mode === 'smooth' ? -11 : -9);
+    n.compressor.ratio.value = mode === 'off' ? 1 : (mode === 'soft' ? 2.2 : mode === 'smooth' ? 2.8 : 3);
+    n.compressor.knee.value = mode === 'off' ? 0 : 18;
+    n.compressor.attack.value = mode === 'smooth' ? 0.025 : 0.012;
+    n.compressor.release.value = 0.24;
+    if (mode === 'soft') { n.eqHigh.gain.value = p.eqHigh - 1.5; n.eqMid.gain.value = p.eqMid + 0.5; }
+    if (mode === 'smooth') n.eqHigh.gain.value = p.eqHigh - 2.5;
   }
 
   function ensureCtx() {
@@ -335,6 +385,7 @@
       ctx = new (window.AudioContext || window.webkitAudioContext)();
       chain = makeChain(ctx);
       applyParams(chain, params());
+      analyser = chain.analyser;
     }
     if (ctx.state === 'suspended') ctx.resume();
     return ctx;
@@ -383,6 +434,7 @@
     s.start(0, pos);
     playing = true;
     setPlayIcon();
+    startSpectrum();
     startLoop();
   }
 
@@ -398,6 +450,7 @@
     playing = false;
     setPlayIcon();
     stopLoop();
+    stopSpectrum();
     render();
   }
 
@@ -496,6 +549,7 @@
     el[k].addEventListener('input', () => { updateLabels(); onParamChange(); });
   });
   el.pitchMode.addEventListener('change', () => { updateLabels(); onParamChange(); });
+  el.mastering.addEventListener('change', onParamChange);
 
   el.play.addEventListener('click', () => { if (buf) playing ? pause() : play(); });
   el.prev.addEventListener('click', () => seekTo(0));
@@ -538,6 +592,7 @@
         setPlayIcon();
         updateLabels();
         render();
+        calculateLufs(decoded);
       })
       .catch(err => {
         console.error(err);
@@ -554,17 +609,7 @@
 
   // ---------- Unduh WAV ----------
   async function renderWav() {
-    const p = params();
-    const len = Math.ceil(buf.length / p.rate) + Math.ceil(buf.sampleRate * 3.5);
-    const off = new OfflineAudioContext(buf.numberOfChannels, len, buf.sampleRate);
-    const n = makeChain(off);
-    applyParams(n, p);
-    const s = off.createBufferSource();
-    s.buffer = buf;
-    s.playbackRate.value = p.rate;
-    s.connect(n.input);
-    s.start(0);
-    const rendered = await off.startRendering();
+    const rendered = await renderProcessedBuffer();
     return encodeWav(rendered);
   }
 
@@ -588,6 +633,87 @@
       el.download.disabled = false;
     }
   });
+
+  // ---------- Export MP3 (LAME) ----------
+  el.downloadMp3.addEventListener('click', async () => {
+    if (!buf) return;
+    if (!window.lamejs) {
+      el.status.textContent = 'Encoder MP3 belum termuat. Periksa internet lalu muat ulang halaman.';
+      return;
+    }
+    el.downloadMp3.disabled = true;
+    el.status.textContent = 'Merender dan meng-encode MP3...';
+    try {
+      const rendered = await renderProcessedBuffer();
+      const channels = Math.min(2, rendered.numberOfChannels);
+      const encoder = new lamejs.Mp3Encoder(channels, rendered.sampleRate, 192);
+      const left = rendered.getChannelData(0);
+      const right = channels === 2 ? rendered.getChannelData(1) : null;
+      const block = 1152, chunks = [];
+      const to16 = (data, start, end) => {
+        const out = new Int16Array(end-start);
+        for (let i= start; i<end; i++) out[i-start] = Math.max(-1,Math.min(1,data[i])) * 32767;
+        return out;
+      };
+      for (let i=0; i<left.length; i+=block) {
+        const end = Math.min(i+block,left.length);
+        const l = to16(left,i,end);
+        const mp3 = channels === 2 ? encoder.encodeBuffer(l,to16(right,i,end)) : encoder.encodeBuffer(l);
+        if (mp3.length) chunks.push(new Uint8Array(mp3));
+      }
+      const tail = encoder.flush();
+      if (tail.length) chunks.push(new Uint8Array(tail));
+      const blob = new Blob(chunks,{type:'audio/mpeg'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href=url; a.download=fileName+'-mastered.mp3'; a.click();
+      setTimeout(()=>URL.revokeObjectURL(url),15000);
+      el.status.textContent = 'MP3 selesai dibuat (192 kbps).';
+    } catch(err) {
+      console.error(err); el.status.textContent = 'Gagal membuat MP3.';
+    } finally { el.downloadMp3.disabled=false; }
+  });
+
+  async function renderProcessedBuffer() {
+    const p = params();
+    const len = Math.ceil(buf.length / p.rate) + Math.ceil(buf.sampleRate * 3.5);
+    const off = new OfflineAudioContext(buf.numberOfChannels,len,buf.sampleRate);
+    const n = makeChain(off); applyParams(n,p);
+    const source = off.createBufferSource(); source.buffer=buf; source.playbackRate.value=p.rate;
+    source.connect(n.input); source.start(0);
+    return await off.startRendering();
+  }
+
+  // ---------- Estimasi loudness dan grafik spectrum ----------
+  function calculateLufs(b) {
+    let sum=0, count=0;
+    for(let ch=0; ch<b.numberOfChannels; ch++) {
+      const d=b.getChannelData(ch);
+      const stride=Math.max(1,Math.floor(d.length/500000));
+      for(let i=0;i<d.length;i+=stride){ sum += d[i]*d[i]; count++; }
+    }
+    const rms=Math.sqrt(sum/Math.max(1,count));
+    const value=rms>0 ? -0.691 + 20*Math.log10(rms) : -Infinity;
+    el.lufs.textContent = Number.isFinite(value) ? value.toFixed(1)+' LUFS*' : '−∞ LUFS*';
+  }
+  function startSpectrum() {
+    stopSpectrum();
+    if(!analyser) return;
+    const canvas=el.eqCanvas, c=canvas.getContext('2d'), data=new Uint8Array(analyser.frequencyBinCount);
+    const draw=()=>{
+      analyser.getByteFrequencyData(data);
+      const w=canvas.width,h=canvas.height;
+      c.clearRect(0,0,w,h); c.fillStyle='#100719'; c.fillRect(0,0,w,h);
+      for(let g=1;g<4;g++){ c.strokeStyle='#382044'; c.beginPath(); c.moveTo(0,h*g/4); c.lineTo(w,h*g/4); c.stroke(); }
+      const bars=72, step=Math.max(1,Math.floor(data.length/bars)), bw=w/bars;
+      for(let i=0;i<bars;i++){
+        const v=data[i*step]/255, bh=v*(h-12);
+        const grad=c.createLinearGradient(0,h-bh,0,h); grad.addColorStop(0,'#f0a4ff'); grad.addColorStop(1,'#81218f');
+        c.fillStyle=grad; c.fillRect(i*bw+2,h-bh,Math.max(1,bw-4),bh);
+      }
+      visualFrame=requestAnimationFrame(draw);
+    }; draw();
+  }
+  function stopSpectrum(){ if(visualFrame) cancelAnimationFrame(visualFrame); visualFrame=null; }
 
   // ---------- Encoder WAV 16-bit ----------
   function encodeWav(b) {
