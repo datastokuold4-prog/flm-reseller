@@ -932,7 +932,7 @@
     const b = bg.getContext('2d');
     if (cover) {
       if (supportsFilter) {
-        b.filter = 'blur(70px)';
+        b.filter = 'blur(60px)';
         drawCover(b, cover, -160, -160, VW + 320, VH + 320);
         b.filter = 'none';
       } else {
@@ -943,29 +943,22 @@
         b.imageSmoothingQuality = 'high';
         b.drawImage(tiny, 0, 0, VW, VH);
       }
+      b.fillStyle = 'rgba(0,0,0,0.3)';
+      b.fillRect(0, 0, VW, VH);
     } else {
-      const g = b.createLinearGradient(0, 0, VW * 0.4, VH);
-      g.addColorStop(0, '#5f9fd6'); g.addColorStop(0.5, '#2d6aa8'); g.addColorStop(1, '#0f2f57');
+      const g = b.createLinearGradient(0, 0, 0, VH);
+      g.addColorStop(0, '#1b2230'); g.addColorStop(1, '#05070b');
       b.fillStyle = g; b.fillRect(0, 0, VW, VH);
     }
-    const v = b.createLinearGradient(0, 0, 0, VH);
-    v.addColorStop(0, 'rgba(10,30,60,0.25)');
-    v.addColorStop(1, 'rgba(5,15,35,0.6)');
-    b.fillStyle = v; b.fillRect(0, 0, VW, VH);
     return bg;
   }
   function rebuildBg() { vidBg = makeBackground(vidCover); }
 
-  function drawParticles(c, t) {
-    for (let i = 0; i < 28; i++) {
-      const speed = 40 + rnd(i, 1) * 60;
-      const y = VH - ((rnd(i, 2) * VH + t * speed) % VH);
-      const x = rnd(i, 3) * VW + Math.sin(t * 0.8 + i) * 18;
-      const r = 3 + rnd(i, 4) * 5;
-      const a = (0.2 + rnd(i, 5) * 0.4).toFixed(2);
-      c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2);
-      c.fillStyle = 'rgba(255,255,255,' + a + ')'; c.fill();
-    }
+  function poly(c, pts) {
+    c.beginPath();
+    c.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i++) c.lineTo(pts[i][0], pts[i][1]);
+    c.closePath(); c.fill();
   }
 
   function drawFrame(c, st) {
@@ -975,110 +968,68 @@
     c.save();
     c.clearRect(0, 0, VW, VH);
 
-    // latar bergerak pelan (zoom halus)
-    const bs = 1.08 + 0.02 * Math.sin(t * 0.35);
+    // latar blur, zoom halus
+    const bs = 1.06 + 0.02 * Math.sin(t * 0.35);
     c.save();
     c.translate(VW / 2, VH / 2); c.scale(bs, bs);
     c.drawImage(st.bg, -VW / 2, -VH / 2, VW, VH);
     c.restore();
 
-    if (!st.preview) drawParticles(c, t);
-
-    // kartu glass dengan kilau di bagian atas
-    const cd = CARD;
-    roundRect(c, cd.x, cd.y, cd.w, cd.h, 80);
+    // kartu (x 200-880, y 418-1502)
+    roundRect(c, 200, 418, 680, 1084, 80);
     c.save();
     c.shadowColor = 'rgba(0,0,0,0.35)'; c.shadowBlur = 60; c.shadowOffsetY = 20;
-    c.fillStyle = 'rgba(255,255,255,0.16)'; c.fill();
+    c.fillStyle = 'rgba(255,255,255,0.18)'; c.fill();
     c.restore();
     c.save();
-    roundRect(c, cd.x, cd.y, cd.w, cd.h, 80); c.clip();
-    const sheen = c.createLinearGradient(0, cd.y, 0, cd.y + cd.h * 0.45);
-    sheen.addColorStop(0, 'rgba(255,255,255,0.28)');
+    roundRect(c, 200, 418, 680, 1084, 80); c.clip();
+    const sheen = c.createLinearGradient(0, 418, 0, 918);
+    sheen.addColorStop(0, 'rgba(255,255,255,0.25)');
     sheen.addColorStop(1, 'rgba(255,255,255,0)');
-    c.fillStyle = sheen; c.fillRect(cd.x, cd.y, cd.w, cd.h * 0.45);
+    c.fillStyle = sheen; c.fillRect(200, 418, 680, 500);
     c.restore();
-    roundRect(c, cd.x, cd.y, cd.w, cd.h, 80);
+    roundRect(c, 200, 418, 680, 1084, 80);
     c.lineWidth = 3; c.strokeStyle = 'rgba(255,255,255,0.5)'; c.stroke();
 
-    // cover dengan glow yang berdenyut mengikuti tempo
-    const A = ART;
-    roundRect(c, A.x, A.y, A.s, A.s, 56);
+    // layar cover (x 240-840, y 456-1056)
+    roundRect(c, 240, 456, 600, 600, 60);
     c.save();
-    c.shadowColor = 'rgba(90,180,255,' + (0.3 + 0.35 * beat).toFixed(3) + ')';
-    c.shadowBlur = 80 + 40 * beat; c.shadowOffsetY = 24;
-    c.fillStyle = '#000'; c.fill();
-    c.restore();
-    c.save();
-    roundRect(c, A.x, A.y, A.s, A.s, 56); c.clip();
-    if (st.cover) drawCover(c, st.cover, A.x, A.y, A.s, A.s);
-    else {
-      const g = c.createLinearGradient(A.x, A.y, A.x + A.s, A.y + A.s);
-      g.addColorStop(0, '#8fb3d6'); g.addColorStop(1, '#4a7aa8');
-      c.fillStyle = g; c.fillRect(A.x, A.y, A.s, A.s);
-    }
+    c.clip();
+    if (st.cover) drawCover(c, st.cover, 240, 456, 600, 600);
+    else { c.fillStyle = '#98d0a8'; c.fillRect(240, 456, 600, 600); }
     c.restore();
 
-    // judul dan artis (rata tengah)
+    // kontrol (pusat y 1268)
+    c.beginPath(); c.arc(540, 1268, 75, 0, Math.PI * 2);
+    c.fillStyle = '#ffffff'; c.fill();
+    c.fillStyle = '#7b7474';
+    if (st.playing) {
+      roundRect(c, 516, 1228, 18, 80, 9); c.fill();
+      roundRect(c, 546, 1228, 18, 80, 9); c.fill();
+    } else {
+      poly(c, [[524, 1230], [524, 1306], [600, 1268]]);
+    }
+    c.fillStyle = '#7d8695';
+    poly(c, [[310, 1268], [370, 1237], [370, 1299]]);
+    poly(c, [[355, 1268], [415, 1237], [415, 1299]]);
+    poly(c, [[770, 1268], [710, 1237], [710, 1299]]);
+    poly(c, [[725, 1268], [665, 1237], [665, 1299]]);
+
+    // judul, artis, progres (di bawah kontrol, dalam kartu)
     c.textAlign = 'center'; c.textBaseline = 'alphabetic';
     c.fillStyle = '#ffffff';
-    c.font = '700 64px ' + FONT;
-    fitText(c, st.title, VW / 2, 1070, 760);
+    c.font = '700 48px ' + FONT;
+    fitText(c, st.title, 540, 1385, 560);
     c.fillStyle = 'rgba(255,255,255,0.78)';
-    c.font = '500 40px ' + FONT;
-    fitText(c, st.artist, VW / 2, 1132, 760);
-
-    // progres dengan knob
-    const P = PROG;
+    c.font = '500 34px ' + FONT;
+    fitText(c, st.artist, 540, 1430, 560);
     const p = total > 0 ? Math.max(0, Math.min(1, t / total)) : 0;
-    roundRect(c, P.x, P.y, P.w, P.h, 7);
+    roundRect(c, 240, 1464, 600, 8, 4);
     c.fillStyle = 'rgba(255,255,255,0.3)'; c.fill();
-    const fw = Math.max(P.h, P.w * p);
-    roundRect(c, P.x, P.y, fw, P.h, 7);
+    roundRect(c, 240, 1464, Math.max(8, 600 * p), 8, 4);
     c.fillStyle = '#ffffff'; c.fill();
-    c.save();
-    c.shadowColor = 'rgba(0,0,0,0.3)'; c.shadowBlur = 14;
-    c.beginPath(); c.arc(P.x + fw, P.y + P.h / 2, 16, 0, Math.PI * 2);
-    c.fillStyle = '#ffffff'; c.fill();
-    c.restore();
-
-    // waktu
-    c.font = '600 36px ' + FONT;
-    c.fillStyle = 'rgba(255,255,255,0.85)';
-    c.textAlign = 'left'; c.fillText(fmt(t), P.x, 1258);
-    c.textAlign = 'right'; c.fillText('-' + fmt(Math.max(0, total - t)), P.x + P.w, 1258);
-
-    // kontrol simetris: prev di kiri, play/pause di tengah, next di kanan
-    const cy = CTRL_Y;
-    c.beginPath(); c.arc(VW / 2, cy, 84 + 4 * beat, 0, Math.PI * 2);
-    c.fillStyle = 'rgba(255,255,255,0.2)'; c.fill();
-    c.strokeStyle = 'rgba(255,255,255,0.45)'; c.lineWidth = 2; c.stroke();
-    c.fillStyle = '#ffffff';
-    if (st.playing) pauseIcon(c, VW / 2, cy, 70);
-    else tri(c, VW / 2 + 6, cy, 70, 1);
-    tri(c, 360, cy, 50, -1); tri(c, 400, cy, 50, -1);
-    tri(c, 680, cy, 50, 1); tri(c, 720, cy, 50, 1);
-
-    // volume simetris, sedikit bergerak
-    const vol = 0.55 + 0.04 * Math.sin(t * 1.3);
-    speaker(c, 250, VOL_Y, false);
-    speaker(c, 830, VOL_Y, true);
-    roundRect(c, 300, VOL_Y - 6, 480, 12, 6);
-    c.fillStyle = 'rgba(255,255,255,0.35)'; c.fill();
-    roundRect(c, 300, VOL_Y - 6, 480 * vol, 12, 6);
-    c.fillStyle = '#ffffff'; c.fill();
-
-    // label output (rata tengah)
-    roundRect(c, 370, 1500, 340, 80, 40);
-    c.fillStyle = 'rgba(255,255,255,0.25)'; c.fill();
-    c.strokeStyle = 'rgba(255,255,255,0.4)'; c.lineWidth = 2; c.stroke();
-    c.fillStyle = '#ffffff';
-    c.font = '600 36px ' + FONT;
-    c.textAlign = 'center';
-    c.fillText('Slowed + Reverb', VW / 2, 1552);
 
     c.restore();
-    // fade masuk dan keluar
     if (fade < 1) {
       c.fillStyle = 'rgba(0,0,0,' + (1 - fade).toFixed(3) + ')';
       c.fillRect(0, 0, VW, VH);
@@ -1089,7 +1040,7 @@
     if (!vidBg) rebuildBg();
     drawFrame(vid.prev.getContext('2d'), {
       bg: vidBg, cover: vidCover, title: fileName, artist: artistText(),
-      t: 0, total: Math.max(1, outputDuration()), playing: false, preview: true
+      t: 0, total: Math.max(1, outputDuration()), playing: true, preview: true
     });
   }
 
