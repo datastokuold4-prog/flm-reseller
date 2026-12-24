@@ -8,64 +8,52 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
   :root {
-    --text: #0b3a63;
-    --muted: #4f7396;
-    --accent: #2b8fe0;
-    --accent-2: #5cc1f5;
-    --glass: rgba(255,255,255,0.38);
-    --glass-strong: rgba(255,255,255,0.62);
-    --glass-border: rgba(255,255,255,0.75);
-    color-scheme: light;
+    --bg: #0f0514;
+    --panel: #1c0b26;
+    --accent: #c44dd9;
+    --accent-2: #81218f;
+    --text: #f3e8ff;
+    --muted: #a78bb5;
+    color-scheme: dark;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
     min-height: 100vh;
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    background: linear-gradient(160deg, #f7fbff 0%, #d6ecff 45%, #8fd0f7 100%) fixed;
+    background: radial-gradient(circle at top, #2a0f3a 0%, var(--bg) 60%);
     color: var(--text);
     display: flex;
     justify-content: center;
     padding: 24px 16px;
-    position: relative;
-    overflow-x: hidden;
   }
-  body::before, body::after {
-    content: ""; position: fixed; border-radius: 50%; filter: blur(70px); z-index: 0; pointer-events: none;
-  }
-  body::before { width: 420px; height: 420px; top: -140px; left: -120px; background: #ffffff; opacity: .7; }
-  body::after { width: 460px; height: 460px; bottom: -160px; right: -140px; background: #5cc1f5; opacity: .45; }
-  .wrap { width: 100%; max-width: 640px; position: relative; z-index: 1; }
-  h1 { font-size: 2rem; margin: 0 0 4px; text-align: center; color: var(--text); }
+  .wrap { width: 100%; max-width: 640px; }
+  h1 { font-size: 2rem; margin: 0 0 4px; text-align: center; }
   h1 span { color: var(--accent); }
   p.sub { text-align: center; color: var(--muted); margin: 0 0 24px; }
   .card {
-    background: var(--glass);
-    -webkit-backdrop-filter: blur(18px) saturate(160%);
-    backdrop-filter: blur(18px) saturate(160%);
-    border: 1px solid var(--glass-border);
-    border-radius: 20px;
+    background: var(--panel);
+    border: 1px solid #3a1750;
+    border-radius: 16px;
     padding: 20px;
     margin-bottom: 16px;
-    box-shadow: 0 8px 32px rgba(43,143,224,.18), inset 0 1px 0 rgba(255,255,255,.7);
   }
   .drop {
     display: block;
-    border: 2px dashed rgba(43,143,224,.45);
-    border-radius: 14px;
+    border: 2px dashed #5a2a72;
+    border-radius: 12px;
     padding: 28px;
     text-align: center;
     cursor: pointer;
-    background: rgba(255,255,255,.22);
     transition: border-color .2s, background .2s;
   }
-  .drop:hover, .drop.over { border-color: var(--accent); background: rgba(255,255,255,.5); }
+  .drop:hover, .drop.over { border-color: var(--accent); background: #240d31; }
   .drop input { display: none; }
   .filename { margin-top: 10px; color: var(--muted); font-size: .9rem; word-break: break-all; }
   .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
   .presets button {
-    background: var(--glass-strong); color: var(--text);
-    border: 1px solid var(--glass-border); border-radius: 999px;
+    background: #2a1238; color: var(--text);
+    border: 1px solid #4a2262; border-radius: 999px;
     padding: 8px 14px; cursor: pointer; font-size: .9rem;
   }
   .presets button:hover { border-color: var(--accent); }
@@ -76,22 +64,21 @@
   }
   .control label b { color: var(--accent); font-weight: 600; }
   .mode {
-    background: rgba(255,255,255,.8); color: var(--text);
-    border: 1px solid rgba(43,143,224,.3); border-radius: 8px;
+    background: #2a1238; color: var(--text);
+    border: 1px solid #4a2262; border-radius: 8px;
     padding: 4px 8px; font-size: .85rem; margin-left: 8px;
   }
   input[type=range] { width: 100%; accent-color: var(--accent); }
   input[type=range]:disabled { opacity: .4; }
   .transport { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 8px 0 14px; }
   .ctrl {
-    background: var(--glass-strong); color: var(--text);
-    border: 1px solid var(--glass-border); border-radius: 50%;
+    background: #2a1238; color: var(--text);
+    border: 1px solid #4a2262; border-radius: 50%;
     width: 48px; height: 48px; font-size: 1.1rem; cursor: pointer;
   }
   .ctrl.play {
     width: 64px; height: 64px; font-size: 1.4rem;
-    background: linear-gradient(135deg, var(--accent-2), var(--accent)); border: none; color: #fff;
-    box-shadow: 0 6px 20px rgba(43,143,224,.4);
+    background: linear-gradient(135deg, var(--accent), var(--accent-2)); border: none; color: #fff;
   }
   .ctrl.repeat.on { border-color: var(--accent); color: var(--accent); }
   .ctrl:disabled { opacity: .4; cursor: not-allowed; }
@@ -102,17 +89,16 @@
   }
   .btn {
     width: 100%;
-    background: linear-gradient(135deg, var(--accent-2), var(--accent));
-    color: #fff; border: none; border-radius: 14px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff; border: none; border-radius: 12px;
     padding: 14px; font-size: 1rem; font-weight: 600; cursor: pointer;
-    box-shadow: 0 6px 20px rgba(43,143,224,.3);
   }
   .btn:disabled { opacity: .5; cursor: not-allowed; }
   .status { min-height: 1.2em; color: var(--muted); text-align: center; font-size: .9rem; margin-top: 8px; }
   footer { text-align: center; color: var(--muted); font-size: .8rem; margin-top: 24px; }
   .hidden { display: none !important; }
   .hint { color: var(--muted); font-size: .78rem; line-height: 1.45; margin-top: 6px; }
-  .btn.secondary { margin-top: 10px; background: var(--glass-strong); color: var(--text); border: 1px solid var(--glass-border); box-shadow: none; }
+  .btn.secondary { margin-top: 10px; background: #2a1238; border: 1px solid #5a2a72; }
   button:focus-visible, input:focus-visible, select:focus-visible, .drop:focus-within {
     outline: 2px solid var(--accent); outline-offset: 3px;
   }
@@ -125,84 +111,18 @@
     .ctrl { width: 43px; height: 43px; }
     .ctrl.play { width: 58px; height: 58px; }
   }
-  .meter { width: 100%; height: 150px; display: block; background: #e6f4ff; border-radius: 12px; border: 1px solid var(--glass-border); }
-  .stat { display: flex; justify-content: space-between; gap: 10px; font-variant-numeric: tabular-nums; color: var(--muted); margin-top: 10px; }
-  .master-select { width: 100%; background: rgba(255,255,255,.8); color: var(--text); border: 1px solid rgba(43,143,224,.3); border-radius: 10px; padding: 10px; }
 
-  /* ---------- Kode masuk (glass) ---------- */
-  .gate {
-    position: fixed; inset: 0; z-index: 99;
-    display: grid; place-items: center; padding: 20px;
-    background: linear-gradient(160deg, #f7fbff 0%, #d6ecff 45%, #8fd0f7 100%);
-    overflow: hidden;
-  }
-  .gate::before, .gate::after {
-    content: ""; position: absolute; border-radius: 50%; filter: blur(70px); pointer-events: none;
-  }
-  .gate::before { width: 380px; height: 380px; top: -120px; left: -100px; background: #fff; opacity: .8; }
-  .gate::after { width: 420px; height: 420px; bottom: -140px; right: -120px; background: #5cc1f5; opacity: .5; }
-  .gatebox {
-    position: relative; width: min(100%, 360px);
-    background: rgba(255,255,255,.4);
-    -webkit-backdrop-filter: blur(22px) saturate(160%);
-    backdrop-filter: blur(22px) saturate(160%);
-    border: 1px solid rgba(255,255,255,.85);
-    border-radius: 24px; padding: 28px;
-    text-align: center; color: var(--text);
-    box-shadow: 0 12px 40px rgba(43,143,224,.22), inset 0 1px 0 rgba(255,255,255,.8);
-  }
-  .gatebox h2 { margin: 0 0 6px; font-size: 1.5rem; color: var(--text); }
-  .gate-sub { color: var(--muted); font-size: .9rem; margin: 0 0 6px; }
-  .gatebox input {
-    width: 100%; padding: 13px; margin: 14px 0 6px;
-    border-radius: 14px; border: 1px solid rgba(43,143,224,.35);
-    background: rgba(255,255,255,.8); color: var(--text);
-    font-size: 1.3rem; text-align: center; letter-spacing: .35em;
-  }
-  .gatebox input:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .gatebox .btn { margin-top: 8px; }
-  .gate-error { color: #d64545; min-height: 1.2em; font-size: .85rem; margin-top: 10px; }
-
-  /* ---------- Render video ---------- */
-  .vid-preview { width: 100%; max-width: 240px; display: block; margin: 0 auto 14px; border-radius: 18px; border: 1px solid var(--glass-border); box-shadow: 0 8px 24px rgba(43,143,224,.2); }
-  .vid-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .vid-row .control { margin-bottom: 8px; }
-  .vid-input, .vid-text { width: 100%; padding: 11px; border-radius: 12px; border: 1px solid rgba(43,143,224,.35); background: rgba(255,255,255,.8); color: var(--text); font-size: 1rem; }
-  .vid-pick { display: block; text-align: center; cursor: pointer; line-height: 1.2; }
-  #vidRenderBtn { margin-top: 10px; }
-
-  /* ---------- Tombol & mode gelap ---------- */
-  .theme-toggle { display: block; margin: 0 auto 16px; background: var(--glass-strong); color: var(--text); border: 1px solid var(--glass-border); border-radius: 999px; padding: 8px 16px; cursor: pointer; font-size: .9rem; }
-  body[data-theme="dark"] {
-    --text: #e6f1ff; --muted: #8fa6c0; --accent: #4cb3ff; --accent-2: #2b7fd4;
-    --glass: rgba(20,35,60,0.5); --glass-strong: rgba(30,52,86,0.65); --glass-border: rgba(150,200,255,0.22);
-    color-scheme: dark;
-    background: linear-gradient(160deg, #050b16 0%, #0b1d36 50%, #12335a 100%) fixed;
-  }
-  body[data-theme="dark"]::before { background: #1d4f8a; opacity: .45; }
-  body[data-theme="dark"]::after { background: #0f3d6e; opacity: .5; }
-  body[data-theme="dark"] .mode,
-  body[data-theme="dark"] .master-select,
-  body[data-theme="dark"] .vid-input,
-  body[data-theme="dark"] .vid-text { background: rgba(12,24,44,0.85); border-color: rgba(150,200,255,0.25); }
-  body[data-theme="dark"] .drop { background: rgba(20,35,60,0.35); border-color: rgba(120,180,240,0.35); }
-  body[data-theme="dark"] .drop:hover, body[data-theme="dark"] .drop.over { background: rgba(30,52,86,0.5); }
+  .gate { position:fixed; inset:0; z-index:99; display:grid; place-items:center; padding:20px; background:#0f0514; }
+  .gatebox { width:min(100%,380px); background:#1c0b26; border:1px solid #5a2a72; border-radius:18px; padding:26px; text-align:center; }
+  .gatebox input { width:100%; padding:13px; margin:12px 0; border-radius:10px; border:1px solid #5a2a72; background:#100719; color:white; font-size:1rem; }
+  .meter { width:100%; height:150px; display:block; background:#100719; border-radius:10px; }
+  .stat { display:flex; justify-content:space-between; gap:10px; font-variant-numeric:tabular-nums; color:var(--muted); margin-top:10px; }
+  .master-select { width:100%; background:#2a1238; color:var(--text); border:1px solid #5a2a72; border-radius:9px; padding:10px; }
+  .gate-error { color:#ff8d9a; min-height:1.2em; font-size:.85rem; }
 </style>
 </head>
 <body>
-<div class="gate" id="gate">
-  <div class="gatebox">
-    <h2>Masuk</h2>
-    <p class="gate-sub">Masukkan kode untuk membuka Studio.</p>
-    <form id="gateForm" autocomplete="off">
-      <input type="password" id="gateInput" inputmode="numeric" placeholder="••••" autocomplete="off">
-      <button class="btn" type="submit">Masuk</button>
-      <div class="gate-error" id="gateError"></div>
-    </form>
-  </div>
-</div>
 <div class="wrap">
-  <button class="theme-toggle" id="themeBtn" type="button">&#127769; Mode gelap</button>
   <h1>Slowed <span>+ Reverb</span> Studio</h1>
   <p class="sub">Slow down, speed up, add reverb, dan bass boost. Semua diproses di browser.</p>
 
@@ -283,6 +203,9 @@
           <option value="soft">Soft & Warm — nyaman didengar</option>
           <option value="balanced">Balanced — detail dan seimbang</option>
           <option value="smooth">Smooth — high lebih lembut</option>
+          <option value="clear">Clear & Natural — jernih, tidak menusuk</option>
+          <option value="openwarm">Warm but Open — hangat tanpa terasa penuh</option>
+          <option value="gentle">Gentle Dynamics — lembut, hentakan tetap hidup</option>
         </select>
         <div class="hint">Gunakan efek secukupnya. Mastering tidak dapat memperbaiki sumber audio yang sudah pecah atau clipping.</div>
       </div>
@@ -318,19 +241,6 @@
       <button class="btn secondary" id="downloadMp3Btn" type="button">Download MP3</button>
       <button class="btn secondary" id="changeFileBtn" type="button">Ganti file audio</button>
       <div class="status" id="status"></div>
-    </div>
-    <div class="card" id="videoCard">
-      <h3>Render Video</h3>
-      <canvas id="vidPreview" class="vid-preview" width="1080" height="1920"></canvas>
-      <div class="vid-row">
-        <div class="control"><label for="vidStart">Dari menit</label><input type="number" id="vidStart" class="vid-input" min="0" step="0.01" value="0"></div>
-        <div class="control"><label for="vidEnd">Sampai menit</label><input type="number" id="vidEnd" class="vid-input" min="0" step="0.01" value="0"></div>
-      </div>
-      <div class="hint" id="vidRange">Muat lagu untuk melihat durasi.</div>
-      <div class="control" style="margin-top:14px"><label for="vidArtist">Artis (opsional)</label><input type="text" id="vidArtist" class="vid-text" placeholder="Artis tidak diketahui"></div>
-      <label class="btn secondary vid-pick">Pilih gambar cover<input type="file" id="vidImg" accept="image/*" hidden></label>
-      <button class="btn" id="vidRenderBtn" type="button">Render Video</button>
-      <div class="status" id="vidStatus"></div>
     </div>
   </div>
 
@@ -464,13 +374,27 @@
     n.eqMid.gain.value = p.eqMid;
     n.eqHigh.gain.value = p.eqHigh;
     const mode = el.mastering ? el.mastering.value : 'off';
-    n.compressor.threshold.value = mode === 'off' ? 0 : (mode === 'soft' ? -13 : mode === 'smooth' ? -11 : -9);
-    n.compressor.ratio.value = mode === 'off' ? 1 : (mode === 'soft' ? 2.2 : mode === 'smooth' ? 2.8 : 3);
-    n.compressor.knee.value = mode === 'off' ? 0 : 18;
-    n.compressor.attack.value = mode === 'smooth' ? 0.025 : 0.012;
-    n.compressor.release.value = 0.24;
+    const settings = {
+      off:      { threshold: 0,    ratio: 1,   knee: 0,  attack: 0.012, release: 0.24 },
+      soft:     { threshold: -13,  ratio: 2.2, knee: 18, attack: 0.018, release: 0.26 },
+      balanced: { threshold: -9,   ratio: 3,   knee: 18, attack: 0.012, release: 0.24 },
+      smooth:   { threshold: -11,  ratio: 2.8, knee: 18, attack: 0.035, release: 0.28 },
+      clear:    { threshold: -10,  ratio: 1.7, knee: 18, attack: 0.035, release: 0.28 },
+      openwarm: { threshold: -11,  ratio: 1.8, knee: 18, attack: 0.030, release: 0.28 },
+      gentle:   { threshold: -14,  ratio: 1.5, knee: 18, attack: 0.050, release: 0.30 }
+    };
+    const m = settings[mode] || settings.off;
+    n.compressor.threshold.value = m.threshold;
+    n.compressor.ratio.value = m.ratio;
+    n.compressor.knee.value = m.knee;
+    n.compressor.attack.value = m.attack;
+    n.compressor.release.value = m.release;
+    // Small, broad tonal adjustments; preserve the user's manual EQ controls.
     if (mode === 'soft') { n.eqHigh.gain.value = p.eqHigh - 1.5; n.eqMid.gain.value = p.eqMid + 0.5; }
     if (mode === 'smooth') n.eqHigh.gain.value = p.eqHigh - 2.5;
+    if (mode === 'clear') { n.eqMid.gain.value = p.eqMid - 0.5; n.eqHigh.gain.value = p.eqHigh - 1.0; }
+    if (mode === 'openwarm') { n.eqLow.gain.value = p.eqLow - 1.0; n.eqMid.gain.value = p.eqMid - 0.8; n.eqHigh.gain.value = p.eqHigh - 0.5; }
+    if (mode === 'gentle') { /* Keep the EQ unchanged; prioritize transient preservation. */ }
   }
 
   function ensureCtx() {
@@ -795,12 +719,12 @@
     const draw=()=>{
       analyser.getByteFrequencyData(data);
       const w=canvas.width,h=canvas.height;
-      c.clearRect(0,0,w,h); c.fillStyle='#e6f4ff'; c.fillRect(0,0,w,h);
-      for(let g=1;g<4;g++){ c.strokeStyle='#b9dcf5'; c.beginPath(); c.moveTo(0,h*g/4); c.lineTo(w,h*g/4); c.stroke(); }
+      c.clearRect(0,0,w,h); c.fillStyle='#100719'; c.fillRect(0,0,w,h);
+      for(let g=1;g<4;g++){ c.strokeStyle='#382044'; c.beginPath(); c.moveTo(0,h*g/4); c.lineTo(w,h*g/4); c.stroke(); }
       const bars=72, step=Math.max(1,Math.floor(data.length/bars)), bw=w/bars;
       for(let i=0;i<bars;i++){
         const v=data[i*step]/255, bh=v*(h-12);
-        const grad=c.createLinearGradient(0,h-bh,0,h); grad.addColorStop(0,'#5cc1f5'); grad.addColorStop(1,'#2b8fe0');
+        const grad=c.createLinearGradient(0,h-bh,0,h); grad.addColorStop(0,'#f0a4ff'); grad.addColorStop(1,'#81218f');
         c.fillStyle=grad; c.fillRect(i*bw+2,h-bh,Math.max(1,bw-4),bh);
       }
       visualFrame=requestAnimationFrame(draw);
@@ -851,365 +775,7 @@
     }
   });
 
-
-  // ---------- Render video ----------
-  const VW = 1080, VH = 1920;                  // ukuran standar TikTok 9:16
-  const FONT = '"Segoe UI", system-ui, -apple-system, Roboto, sans-serif';
-  const CARD = { x: 90, y: 280, w: 900, h: 1360 };
-  const ART = { x: 220, y: 340, s: 640 };
-  const PROG = { x: 220, y: 1196, w: 640, h: 14 };
-  const CTRL_Y = 1370, VOL_Y = 1470, BPM = 112;
-  const supportsFilter = (() => {
-    const t = document.createElement('canvas').getContext('2d');
-    t.filter = 'blur(2px)';
-    return t.filter === 'blur(2px)';
-  })();
-  const vid = {
-    prev: $('vidPreview'), start: $('vidStart'), end: $('vidEnd'), range: $('vidRange'),
-    artist: $('vidArtist'), img: $('vidImg'), btn: $('vidRenderBtn'), status: $('vidStatus')
-  };
-  let vidCover = null, vidCoverUrl = null, vidBg = null, vidLastBuf = null;
-
-  function minutesVal(input) {
-    const v = parseFloat(String(input.value).replace(',', '.'));
-    return isFinite(v) && v > 0 ? v : 0;
-  }
-  function outputDuration() { return buf ? buf.duration / params().rate : 0; }
-  function artistText() { return vid.artist.value.trim() || 'Artis tidak diketahui'; }
-
-  function roundRect(c, x, y, w, h, r) {
-    c.beginPath();
-    c.moveTo(x + r, y);
-    c.arcTo(x + w, y, x + w, y + h, r);
-    c.arcTo(x + w, y + h, x, y + h, r);
-    c.arcTo(x, y + h, x, y, r);
-    c.arcTo(x, y, x + w, y, r);
-    c.closePath();
-  }
-  function drawCover(c, img, x, y, w, h) {
-    const s = Math.max(w / img.width, h / img.height);
-    const dw = img.width * s, dh = img.height * s;
-    c.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
-  }
-  function fitText(c, text, x, y, maxW) {
-    let t = text;
-    if (c.measureText(t).width <= maxW) { c.fillText(t, x, y); return; }
-    while (t.length > 1 && c.measureText(t + '…').width > maxW) t = t.slice(0, -1);
-    c.fillText(t + '…', x, y);
-  }
-  function tri(c, x, y, size, dir) {
-    const h = size / 2;
-    c.beginPath();
-    if (dir > 0) { c.moveTo(x - h, y - h); c.lineTo(x + h, y); c.lineTo(x - h, y + h); }
-    else { c.moveTo(x + h, y - h); c.lineTo(x - h, y); c.lineTo(x + h, y + h); }
-    c.closePath(); c.fill();
-  }
-  function pauseIcon(c, x, y, size) {
-    const w = size * 0.28, gap = size * 0.24;
-    roundRect(c, x - gap / 2 - w, y - size / 2, w, size, w * 0.35); c.fill();
-    roundRect(c, x + gap / 2, y - size / 2, w, size, w * 0.35); c.fill();
-  }
-  function speaker(c, x, y, waves) {
-    c.fillStyle = '#ffffff';
-    c.beginPath();
-    c.moveTo(x - 20, y - 9); c.lineTo(x - 9, y - 9); c.lineTo(x + 6, y - 21);
-    c.lineTo(x + 6, y + 21); c.lineTo(x - 9, y + 9); c.lineTo(x - 20, y + 9);
-    c.closePath(); c.fill();
-    if (waves) {
-      c.beginPath(); c.arc(x + 6, y, 22, -0.7, 0.7);
-      c.lineWidth = 5; c.strokeStyle = '#ffffff'; c.lineCap = 'round'; c.stroke();
-    }
-  }
-  function rnd(i, k) {
-    const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453;
-    return x - Math.floor(x);
-  }
-
-  // Latar blur: pakai filter bila didukung, jika tidak (Safari lama) pakai downscale-upscale
-  function makeBackground(cover) {
-    const bg = document.createElement('canvas');
-    bg.width = VW; bg.height = VH;
-    const b = bg.getContext('2d');
-    if (cover) {
-      if (supportsFilter) {
-        b.filter = 'blur(60px)';
-        drawCover(b, cover, -160, -160, VW + 320, VH + 320);
-        b.filter = 'none';
-      } else {
-        const tiny = document.createElement('canvas');
-        tiny.width = 36; tiny.height = 64;
-        drawCover(tiny.getContext('2d'), cover, 0, 0, 36, 64);
-        b.imageSmoothingEnabled = true;
-        b.imageSmoothingQuality = 'high';
-        b.drawImage(tiny, 0, 0, VW, VH);
-      }
-      b.fillStyle = 'rgba(0,0,0,0.3)';
-      b.fillRect(0, 0, VW, VH);
-    } else {
-      const g = b.createLinearGradient(0, 0, 0, VH);
-      g.addColorStop(0, '#1b2230'); g.addColorStop(1, '#05070b');
-      b.fillStyle = g; b.fillRect(0, 0, VW, VH);
-    }
-    return bg;
-  }
-  function rebuildBg() { vidBg = makeBackground(vidCover); }
-
-  function poly(c, pts) {
-    c.beginPath();
-    c.moveTo(pts[0][0], pts[0][1]);
-    for (let i = 1; i < pts.length; i++) c.lineTo(pts[i][0], pts[i][1]);
-    c.closePath(); c.fill();
-  }
-
-  function drawFrame(c, st) {
-    const t = st.t, total = st.total;
-    const beat = 0.5 + 0.5 * Math.sin(t * Math.PI * 2 * (BPM / 60));
-    const fade = st.preview ? 1 : Math.max(0, Math.min(1, t / 0.6, (total - t) / 0.6));
-    c.save();
-    c.clearRect(0, 0, VW, VH);
-
-    // latar blur, zoom halus
-    const bs = 1.06 + 0.02 * Math.sin(t * 0.35);
-    c.save();
-    c.translate(VW / 2, VH / 2); c.scale(bs, bs);
-    c.drawImage(st.bg, -VW / 2, -VH / 2, VW, VH);
-    c.restore();
-
-    // kartu (x 200-880, y 418-1502)
-    roundRect(c, 200, 418, 680, 1084, 80);
-    c.save();
-    c.shadowColor = 'rgba(0,0,0,0.35)'; c.shadowBlur = 60; c.shadowOffsetY = 20;
-    c.fillStyle = 'rgba(255,255,255,0.18)'; c.fill();
-    c.restore();
-    c.save();
-    roundRect(c, 200, 418, 680, 1084, 80); c.clip();
-    const sheen = c.createLinearGradient(0, 418, 0, 918);
-    sheen.addColorStop(0, 'rgba(255,255,255,0.25)');
-    sheen.addColorStop(1, 'rgba(255,255,255,0)');
-    c.fillStyle = sheen; c.fillRect(200, 418, 680, 500);
-    c.restore();
-    roundRect(c, 200, 418, 680, 1084, 80);
-    c.lineWidth = 3; c.strokeStyle = 'rgba(255,255,255,0.5)'; c.stroke();
-
-    // layar cover (x 240-840, y 456-1056)
-    roundRect(c, 240, 456, 600, 600, 60);
-    c.save();
-    c.clip();
-    if (st.cover) drawCover(c, st.cover, 240, 456, 600, 600);
-    else { c.fillStyle = '#98d0a8'; c.fillRect(240, 456, 600, 600); }
-    c.restore();
-
-    // kontrol (pusat y 1268)
-    c.beginPath(); c.arc(540, 1268, 75, 0, Math.PI * 2);
-    c.fillStyle = '#ffffff'; c.fill();
-    c.fillStyle = '#7b7474';
-    if (st.playing) {
-      roundRect(c, 516, 1228, 18, 80, 9); c.fill();
-      roundRect(c, 546, 1228, 18, 80, 9); c.fill();
-    } else {
-      poly(c, [[524, 1230], [524, 1306], [600, 1268]]);
-    }
-    c.fillStyle = '#7d8695';
-    poly(c, [[310, 1268], [370, 1237], [370, 1299]]);
-    poly(c, [[355, 1268], [415, 1237], [415, 1299]]);
-    poly(c, [[770, 1268], [710, 1237], [710, 1299]]);
-    poly(c, [[725, 1268], [665, 1237], [665, 1299]]);
-
-    // judul, artis, progres (di bawah kontrol, dalam kartu)
-    c.textAlign = 'center'; c.textBaseline = 'alphabetic';
-    c.fillStyle = '#ffffff';
-    c.font = '700 48px ' + FONT;
-    fitText(c, st.title, 540, 1385, 560);
-    c.fillStyle = 'rgba(255,255,255,0.78)';
-    c.font = '500 34px ' + FONT;
-    fitText(c, st.artist, 540, 1430, 560);
-    const p = total > 0 ? Math.max(0, Math.min(1, t / total)) : 0;
-    roundRect(c, 240, 1464, 600, 8, 4);
-    c.fillStyle = 'rgba(255,255,255,0.3)'; c.fill();
-    roundRect(c, 240, 1464, Math.max(8, 600 * p), 8, 4);
-    c.fillStyle = '#ffffff'; c.fill();
-
-    c.restore();
-    if (fade < 1) {
-      c.fillStyle = 'rgba(0,0,0,' + (1 - fade).toFixed(3) + ')';
-      c.fillRect(0, 0, VW, VH);
-    }
-  }
-
-  function updatePreview() {
-    if (!vidBg) rebuildBg();
-    drawFrame(vid.prev.getContext('2d'), {
-      bg: vidBg, cover: vidCover, title: fileName, artist: artistText(),
-      t: 0, total: Math.max(1, outputDuration()), playing: true, preview: true
-    });
-  }
-
-  function updateRangeHint() {
-    vid.range.textContent = buf
-      ? 'Durasi lagu hasil: ' + fmt(outputDuration()) + ' (isi menit antara 0 dan durasi ini)'
-      : 'Muat lagu untuk melihat durasi.';
-  }
-
-  function pickMime() {
-    const list = [
-      'video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4',
-      'video/webm;codecs=vp9,opus', 'video/webm'
-    ];
-    if (!window.MediaRecorder) return '';
-    return list.find(m => MediaRecorder.isTypeSupported(m)) || '';
-  }
-
-  vid.img.addEventListener('change', () => {
-    const f = vid.img.files[0];
-    if (!f) return;
-    if (vidCoverUrl) URL.revokeObjectURL(vidCoverUrl);
-    vidCoverUrl = URL.createObjectURL(f);
-    const im = new Image();
-    im.onload = () => { vidCover = im; rebuildBg(); updatePreview(); vid.status.textContent = 'Gambar cover dipasang.'; };
-    im.onerror = () => { vid.status.textContent = 'Gambar tidak bisa dibaca.'; };
-    im.src = vidCoverUrl;
-  });
-  vid.artist.addEventListener('input', updatePreview);
-  [vid.start, vid.end].forEach(i => i.addEventListener('input', updateRangeHint));
-
-  // Isi default menit akhir setiap kali lagu baru dimuat
-  setInterval(() => {
-    if (buf && buf !== vidLastBuf) {
-      vidLastBuf = buf;
-      vid.start.value = 0;
-      vid.end.value = (outputDuration() / 60).toFixed(2);
-      rebuildBg();
-      updatePreview();
-    }
-    if (buf) updateRangeHint();
-  }, 400);
-
-  vid.btn.addEventListener('click', async () => {
-    if (!buf) { vid.status.textContent = 'Muat lagu dulu.'; return; }
-    const mime = pickMime();
-    if (!mime) { vid.status.textContent = 'Browser ini tidak mendukung rekam video.'; return; }
-    const outDur = outputDuration();
-    const s = Math.min(minutesVal(vid.start) * 60, outDur);
-    const e = Math.min(minutesVal(vid.end) * 60, outDur);
-    if (!(e - s > 0.5)) { vid.status.textContent = 'Menit "sampai" harus lebih besar dari "dari".'; return; }
-
-    vid.btn.disabled = true;
-    vid.status.textContent = 'Menyiapkan audio...';
-    // AudioContext dibuat langsung saat klik agar tidak diblokir browser
-    const actx = new (window.AudioContext || window.webkitAudioContext)();
-    if (actx.state === 'suspended') await actx.resume();
-    try {
-      const rendered = await renderProcessedBuffer();
-      vid.status.textContent = 'Merender video... jangan tutup halaman.';
-
-      const dest = actx.createMediaStreamDestination();
-      const src = actx.createBufferSource();
-      src.buffer = rendered;
-      src.connect(dest);
-
-      const canvas = document.createElement('canvas');
-      canvas.width = VW; canvas.height = VH;
-      const c = canvas.getContext('2d');
-      const stream = new MediaStream([
-        ...canvas.captureStream(60).getVideoTracks(),
-        ...dest.stream.getAudioTracks()
-      ]);
-      const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 12000000 });
-      const chunks = [];
-      rec.ondataavailable = ev => { if (ev.data && ev.data.size) chunks.push(ev.data); };
-      const stopped = new Promise(res => { rec.onstop = res; });
-
-      const bg = vidBg || makeBackground(vidCover);
-      const cover = vidCover, title = fileName, artist = artistText();
-      const total = e - s;
-      let rafId = null, finished = false;
-      const finish = () => {
-        if (finished) return;
-        finished = true;
-        cancelAnimationFrame(rafId);
-        if (rec.state !== 'inactive') rec.stop();
-      };
-      src.onended = finish;
-
-      rec.start(500);
-      const t0 = performance.now();
-      src.start(0, s, total);
-      const frame = () => {
-        const t = Math.min((performance.now() - t0) / 1000, total);
-        drawFrame(c, { bg, cover, title, artist, t, total, playing: true });
-        vid.status.textContent = 'Merender video... ' + Math.round(t / total * 100) + '%';
-        if (t >= total) { finish(); return; }
-        rafId = requestAnimationFrame(frame);
-      };
-      frame();
-      await stopped;
-      try { src.stop(); } catch (_) {}
-      stream.getTracks().forEach(tr => tr.stop());
-
-      const ext = mime.indexOf('mp4') >= 0 ? 'mp4' : 'webm';
-      const blob = new Blob(chunks, { type: mime.split(';')[0] });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; a.download = fileName + '-video.' + ext; a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 15000);
-      vid.status.textContent = 'Video selesai dibuat (' + fmt(total) + ', ' + ext.toUpperCase() + ').';
-    } catch (err) {
-      console.error(err);
-      vid.status.textContent = 'Gagal merender video.';
-    } finally {
-      actx.close().catch(() => {});
-      vid.btn.disabled = false;
-    }
-  });
-
-  updatePreview();
-  updateRangeHint();
   updateLabels();
-})();
-</script>
-<script>
-(function () {
-  // Kode masuk disimpan sebagai hash SHA-256 (bukan teks biasa).
-  const CODE_HASH = '9906bd1239f06a0ae1b39ce57c7ca50d3d9eab7989864937b166132e7fdfc908';
-  const gate = document.getElementById('gate');
-  const input = document.getElementById('gateInput');
-  const err = document.getElementById('gateError');
-
-  async function sha256Hex(text) {
-    const bytes = new TextEncoder().encode(text);
-    const digest = await crypto.subtle.digest('SHA-256', bytes);
-    return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
-  }
-
-  document.getElementById('gateForm').addEventListener('submit', async e => {
-    e.preventDefault();
-    let ok = false;
-    try {
-      ok = (await sha256Hex(input.value.trim())) === CODE_HASH;
-    } catch (_) {
-      err.textContent = 'Browser tidak mendukung verifikasi. Coba buka lewat https atau browser lain.';
-      return;
-    }
-    if (ok) {
-      gate.classList.add('hidden');
-    } else {
-      err.textContent = 'Kode salah, coba lagi.';
-      input.value = '';
-      input.focus();
-    }
-  });
-
-  input.focus();
-})();
-</script>
-<script>
-(function () {
-  const btn = document.getElementById('themeBtn');
-  btn.addEventListener('click', () => {
-    const dark = document.body.getAttribute('data-theme') === 'dark';
-    document.body.setAttribute('data-theme', dark ? 'light' : 'dark');
-    btn.innerHTML = dark ? '&#127769; Mode gelap' : '&#9728;&#65039; Mode terang';
-  });
 })();
 </script>
 </body>
