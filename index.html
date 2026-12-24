@@ -115,7 +115,7 @@
   .gate { position:fixed; inset:0; z-index:99; display:grid; place-items:center; padding:20px; background:#0f0514; }
   .gatebox { width:min(100%,380px); background:#1c0b26; border:1px solid #5a2a72; border-radius:18px; padding:26px; text-align:center; }
   .gatebox input { width:100%; padding:13px; margin:12px 0; border-radius:10px; border:1px solid #5a2a72; background:#100719; color:white; font-size:1rem; }
-  .meter { width:100%; height:150px; display:block; background:#100719; border-radius:10px; }
+  .meter { width:100%; height:190px; display:block; background:linear-gradient(145deg,#0b1228 0%,#101b38 52%,#15102d 100%); border:1px solid #293b66; border-radius:14px; box-shadow:inset 0 1px 18px #050914, 0 8px 24px #05091466; }
   .stat { display:flex; justify-content:space-between; gap:10px; font-variant-numeric:tabular-nums; color:var(--muted); margin-top:10px; }
   .master-select { width:100%; background:#2a1238; color:var(--text); border:1px solid #5a2a72; border-radius:9px; padding:10px; }
   .gate-error { color:#ff8d9a; min-height:1.2em; font-size:.85rem; }
@@ -715,18 +715,51 @@
   function startSpectrum() {
     stopSpectrum();
     if(!analyser) return;
-    const canvas=el.eqCanvas, c=canvas.getContext('2d'), data=new Uint8Array(analyser.frequencyBinCount);
+    const canvas=el.eqCanvas, c=canvas.getContext('2d');
+    const data=new Uint8Array(analyser.frequencyBinCount);
+    const smooth=new Float32Array(64);
+    const labels=['60','120','250','500','1k','2k','4k','8k','16k'];
     const draw=()=>{
       analyser.getByteFrequencyData(data);
-      const w=canvas.width,h=canvas.height;
-      c.clearRect(0,0,w,h); c.fillStyle='#100719'; c.fillRect(0,0,w,h);
-      for(let g=1;g<4;g++){ c.strokeStyle='#382044'; c.beginPath(); c.moveTo(0,h*g/4); c.lineTo(w,h*g/4); c.stroke(); }
-      const bars=72, step=Math.max(1,Math.floor(data.length/bars)), bw=w/bars;
-      for(let i=0;i<bars;i++){
-        const v=data[i*step]/255, bh=v*(h-12);
-        const grad=c.createLinearGradient(0,h-bh,0,h); grad.addColorStop(0,'#f0a4ff'); grad.addColorStop(1,'#81218f');
-        c.fillStyle=grad; c.fillRect(i*bw+2,h-bh,Math.max(1,bw-4),bh);
+      const w=canvas.width,h=canvas.height, pad=26, base=h-30, plotH=h-58;
+      c.clearRect(0,0,w,h);
+      const bg=c.createLinearGradient(0,0,w,h);
+      bg.addColorStop(0,'#0b142b'); bg.addColorStop(.55,'#101c3b'); bg.addColorStop(1,'#17102f');
+      c.fillStyle=bg; c.fillRect(0,0,w,h);
+      // Subtle vertical frequency lanes and horizontal level guides
+      for(let i=0;i<5;i++){
+        const y=pad+i*(plotH/4);
+        c.beginPath(); c.moveTo(pad,y); c.lineTo(w-pad,y);
+        c.strokeStyle='rgba(151,177,230,.13)'; c.lineWidth=1; c.stroke();
       }
+      for(let i=0;i<labels.length;i++){
+        const x=pad+i*((w-pad*2)/(labels.length-1));
+        c.beginPath(); c.moveTo(x,pad); c.lineTo(x,base);
+        c.strokeStyle='rgba(151,177,230,.08)'; c.stroke();
+        c.fillStyle='rgba(190,205,235,.62)'; c.font='17px system-ui'; c.textAlign='center';
+        c.fillText(labels[i],x,h-8);
+      }
+      // Log-spaced spectrum buckets with eased motion
+      const bars=smooth.length, gap=5, bw=(w-pad*2)/bars;
+      for(let i=0;i<bars;i++){
+        const t=i/(bars-1);
+        const bin=Math.min(data.length-1,Math.floor(Math.pow(t,2.15)*(data.length-1)));
+        const raw=Math.pow(data[bin]/255,1.12);
+        smooth[i]=Math.max(raw,smooth[i]*.82);
+        const bh=Math.max(3,smooth[i]*plotH*.92);
+        const x=pad+i*bw+gap/2, y=base-bh, barW=Math.max(2,bw-gap);
+        const grad=c.createLinearGradient(0,y,0,base);
+        grad.addColorStop(0,'#a5f3fc'); grad.addColorStop(.42,'#60a5fa'); grad.addColorStop(1,'#8b5cf6');
+        c.shadowColor='rgba(96,165,250,.42)'; c.shadowBlur=10;
+        c.fillStyle=grad;
+        const r=Math.min(barW/2,7);
+        c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+barW,y,x+barW,y+r,r);
+        c.lineTo(x+barW,base); c.lineTo(x,base); c.lineTo(x,y+r); c.arcTo(x,y,x+r,y,r); c.closePath(); c.fill();
+      }
+      c.shadowBlur=0;
+      // Fine baseline
+      c.strokeStyle='rgba(165,243,252,.45)'; c.lineWidth=2;
+      c.beginPath(); c.moveTo(pad,base+1); c.lineTo(w-pad,base+1); c.stroke();
       visualFrame=requestAnimationFrame(draw);
     }; draw();
   }
