@@ -304,6 +304,7 @@
   .freq-cell span{display:block;color:var(--muted);font-size:.72rem}.freq-cell b{display:block;font-size:.9rem;margin:5px 0;color:#d8eaff;font-variant-numeric:tabular-nums}
   .freq-cell i{display:block;height:4px;border-radius:5px;background:linear-gradient(90deg,#60a5fa,#a78bfa);width:0%;transition:width .15s}
   .freq-cell.hot{border-color:rgba(255,174,76,.65)}.freq-cell.hot b{color:#ffc078}.freq-cell.hot i{background:linear-gradient(90deg,#fbbf24,#fb7185)}
+  .smart-eq{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:13px;padding:12px;border:1px solid rgba(96,165,250,.24);border-radius:12px;background:rgba(8,20,45,.55)}.smart-eq strong{display:block;color:#e4f1ff;font-size:.88rem}.smart-eq small{display:block;color:var(--muted);font-size:.73rem;margin-top:3px}.smart-toggle{border:1px solid rgba(96,165,250,.42);border-radius:999px;padding:9px 14px;background:rgba(59,130,246,.16);color:#d9efff;font-weight:700;cursor:pointer}.smart-toggle.active{background:linear-gradient(100deg,#2563eb,#7c3aed);border-color:transparent;box-shadow:0 0 18px rgba(59,130,246,.3)}
   @media(max-width:420px){.freq-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.freq-head{align-items:flex-start;flex-direction:column}}
 
 </style>
@@ -407,7 +408,7 @@
         <div class="freq-grid" id="freqReadings">
           <div class="freq-cell"><span>Sub-bass</span><b>—</b><i></i></div><div class="freq-cell"><span>Bass</span><b>—</b><i></i></div><div class="freq-cell"><span>Low-mid</span><b>—</b><i></i></div><div class="freq-cell"><span>Mid</span><b>—</b><i></i></div><div class="freq-cell"><span>Presence</span><b>—</b><i></i></div><div class="freq-cell"><span>Treble</span><b>—</b><i></i></div>
         </div>
-        <p id="freqAdvice" class="hint">Putar audio untuk melihat area yang relatif lebih dominan. Ini indikator spektrum, bukan standar mutlak bahwa frekuensi tersebut pasti salah.</p>
+        <p id="freqAdvice" class="hint">Analisis diambil dari output setelah EQ dan mastering, dirata-ratakan minimal 0,5 detik.</p><div class="smart-eq"><div><strong>Smart Frequency Adjust</strong><small id="smartEqStatus">Nonaktif · EQ manual tidak diubah</small></div><button type="button" id="smartEqBtn" class="smart-toggle" aria-pressed="false">Aktifkan pintar</button></div>
       </section>
       <div class="hint">Angka LUFS adalah estimasi berbasis loudness rata-rata file, bukan pengukuran EBU R128 tersertifikasi. Grafik EQ bergerak saat audio diputar.</div>
     </div>
@@ -457,7 +458,7 @@
     seek: $('seek'), curTime: $('curTime'), totTime: $('totTime'),
     eqLow: $('eqLow'), eqMid: $('eqMid'), eqHigh: $('eqHigh'),
     eqLowVal: $('eqLowVal'), eqMidVal: $('eqMidVal'), eqHighVal: $('eqHighVal'),
-    download: $('downloadBtn'), downloadMp3: $('downloadMp3Btn'), changeFile: $('changeFileBtn'), status: $('status'), mastering: $('masteringMode'), eqCanvas: $('eqCanvas'), lufs: $('lufsValue'), freqReadings: $('freqReadings'), freqStatus: $('freqStatus'), freqAdvice: $('freqAdvice')
+    download: $('downloadBtn'), downloadMp3: $('downloadMp3Btn'), changeFile: $('changeFileBtn'), status: $('status'), mastering: $('masteringMode'), eqCanvas: $('eqCanvas'), lufs: $('lufsValue'), freqReadings: $('freqReadings'), freqStatus: $('freqStatus'), freqAdvice: $('freqAdvice'), smartEqBtn: $('smartEqBtn'), smartEqStatus: $('smartEqStatus')
   };
 
   const presets = {
@@ -481,6 +482,8 @@
   let fileName = 'hasil';
   let analyser = null;
   let visualFrame = null;
+  let smartEqEnabled = false;
+  let smartEqGains = [0,0,0,0,0,0];
 
   // ---------- Parameter ----------
   function params() {
@@ -538,11 +541,9 @@
     const eqHigh = c.createBiquadFilter();
     eqHigh.type = 'highshelf';
     eqHigh.frequency.value = 4000;
-
-    trackGain.connect(eqLow);
-    eqLow.connect(eqMid);
-    eqMid.connect(eqHigh);
-    eqHigh.connect(masterGain);
+    const smartFilters = [40,150,350,1000,3500,9000].map(hz=>{const f=c.createBiquadFilter();f.type='peaking';f.frequency.value=hz;f.Q.value=1.15;f.gain.value=0;return f;});
+    trackGain.connect(eqLow); eqLow.connect(eqMid); eqMid.connect(eqHigh);
+    let smartTail=eqHigh; smartFilters.forEach(f=>{smartTail.connect(f);smartTail=f;}); smartTail.connect(masterGain);
     const compressor = c.createDynamicsCompressor();
     compressor.threshold.value = -8;
     compressor.knee.value = 18;
@@ -555,7 +556,7 @@
     compressor.connect(analyserNode);
     analyserNode.connect(c.destination);
 
-    return { input, dry, wet, bass, trackGain, eqLow, eqMid, eqHigh, masterGain, compressor, analyser: analyserNode };
+    return { input, dry, wet, bass, trackGain, eqLow, eqMid, eqHigh, smartFilters, masterGain, compressor, analyser: analyserNode };
   }
 
   function applyParams(n, p) {
@@ -567,6 +568,7 @@
     n.eqLow.gain.value = p.eqLow;
     n.eqMid.gain.value = p.eqMid;
     n.eqHigh.gain.value = p.eqHigh;
+    n.smartFilters.forEach((f,i)=>{f.gain.value=smartEqEnabled?smartEqGains[i]:0;});
     const mode = el.mastering ? el.mastering.value : 'off';
     const settings = {
       off:      { threshold: 0,    ratio: 1,   knee: 0,  attack: 0.012, release: 0.24 },
@@ -919,30 +921,18 @@
       {name:'Presence',lo:2000,hi:6000},{name:'Treble',lo:6000,hi:16000}
     ];
     const bandEls=[...el.freqReadings.children];
+    let accumulated=new Float64Array(6), sampleCount=0, lastAnalysis=performance.now();
     const drawFrequencyCheck=()=>{
       const nyquist=ctx.sampleRate/2, binHz=nyquist/data.length;
-      const levels=bands.map(b=>{
-        const a=Math.max(1,Math.floor(b.lo/binHz)), z=Math.min(data.length-1,Math.ceil(Math.min(b.hi,nyquist)/binHz));
-        let power=0,n=0;
-        for(let k=a;k<=z;k++){const db=analyser.minDecibels+(data[k]/255)*(analyser.maxDecibels-analyser.minDecibels);power+=Math.pow(10,db/10);n++;}
-        return n?10*Math.log10(power/n):-100;
-      });
-      const reference=levels.reduce((a,b)=>a+b,0)/levels.length;
-      const deviations=levels.map(v=>v-reference);
-      const peak=Math.max(...deviations), peakIndex=deviations.indexOf(peak);
-      bandEls.forEach((node,i)=>{
-        const value=node.querySelector('b'), bar=node.querySelector('i');
-        value.textContent=levels[i].toFixed(0)+' dBFS';
-        bar.style.width=Math.max(2,Math.min(100,(levels[i]+90)/60*100))+'%';
-        node.classList.toggle('hot',deviations[i]>=6);
-      });
-      if(peak>=6){
-        el.freqStatus.textContent='Periksa '+bands[peakIndex].name;el.freqStatus.className='freq-status warn';
-        el.freqAdvice.textContent='Area '+bands[peakIndex].name+' ('+bands[peakIndex].lo+'–'+bands[peakIndex].hi+' Hz) tampak sekitar '+peak.toFixed(1)+' dB lebih dominan dari rata-rata band. Coba cek dengan EQ secara halus, lalu bandingkan lagi.';
-      }else{
-        el.freqStatus.textContent='Relatif seimbang';el.freqStatus.className='freq-status good';
-        el.freqAdvice.textContent='Belum ada area yang menonjol lebih dari 6 dB dibanding rata-rata band. Tetap gunakan telinga dan cek di beberapa speaker/headphone.';
-      }
+      const frameLevels=bands.map(b=>{const a=Math.max(1,Math.floor(b.lo/binHz)),z=Math.min(data.length-1,Math.ceil(Math.min(b.hi,nyquist)/binHz));let power=0,n=0;for(let k=a;k<=z;k++){const db=analyser.minDecibels+(data[k]/255)*(analyser.maxDecibels-analyser.minDecibels);power+=Math.pow(10,db/10);n++;}return n?10*Math.log10(power/n):-100;});
+      frameLevels.forEach((v,i)=>accumulated[i]+=Math.pow(10,v/10));sampleCount++;
+      const now=performance.now(); if(now-lastAnalysis<500||sampleCount<2)return;
+      const levels=Array.from(accumulated,v=>10*Math.log10(v/sampleCount));accumulated.fill(0);sampleCount=0;lastAnalysis=now;
+      const reference=levels.reduce((a,b)=>a+b,0)/levels.length, deviations=levels.map(v=>v-reference), peak=Math.max(...deviations), peakIndex=deviations.indexOf(peak);
+      bandEls.forEach((node,i)=>{node.querySelector('b').textContent=levels[i].toFixed(0)+' dBFS';node.querySelector('i').style.width=Math.max(2,Math.min(100,(levels[i]+90)/60*100))+'%';node.classList.toggle('hot',deviations[i]>=6);});
+      if(smartEqEnabled&&chain){smartEqGains=deviations.map(d=>-Math.min(3,Math.max(0,(d-3)*0.32)));chain.smartFilters.forEach((f,i)=>f.gain.setTargetAtTime(smartEqGains[i],ctx.currentTime,0.28));}
+      if(peak>=6){el.freqStatus.textContent='Periksa '+bands[peakIndex].name;el.freqStatus.className='freq-status warn';el.freqAdvice.textContent='Area '+bands[peakIndex].name+' ('+bands[peakIndex].lo+'–'+bands[peakIndex].hi+' Hz) dominan '+peak.toFixed(1)+' dB dibanding rata-rata band pada output setelah efek. '+(smartEqEnabled?'Smart Adjust mengoreksi secara halus.':'Aktifkan Smart Adjust untuk koreksi otomatis.');}
+      else{el.freqStatus.textContent='Relatif seimbang';el.freqStatus.className='freq-status good';el.freqAdvice.textContent='Tidak ada band yang menonjol lebih dari 6 dB pada rata-rata 0,5 detik terakhir.';}
     };
     const draw=()=>{
       analyser.getByteFrequencyData(data);
@@ -1015,6 +1005,12 @@
     }
     return view.buffer;
   }
+
+  el.smartEqBtn.addEventListener('click',()=>{
+    smartEqEnabled=!smartEqEnabled;el.smartEqBtn.classList.toggle('active',smartEqEnabled);el.smartEqBtn.setAttribute('aria-pressed',String(smartEqEnabled));
+    el.smartEqBtn.textContent=smartEqEnabled?'Smart Adjust aktif':'Aktifkan pintar';el.smartEqStatus.textContent=smartEqEnabled?'Koreksi adaptif ringan · maksimal -3 dB per band':'Nonaktif · EQ manual tidak diubah';
+    if(!smartEqEnabled){smartEqGains=[0,0,0,0,0,0];if(chain)chain.smartFilters.forEach(f=>f.gain.setTargetAtTime(0,ctx.currentTime,0.2));}
+  });
 
   document.addEventListener('keydown', e => {
     const tag = document.activeElement && document.activeElement.tagName;
