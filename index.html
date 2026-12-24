@@ -293,6 +293,19 @@
     *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
   }
 
+
+  .freq-check{margin-top:16px;padding:15px;border:1px solid rgba(112,165,255,.22);border-radius:14px;background:linear-gradient(145deg,rgba(23,42,78,.72),rgba(20,25,54,.72))}
+  .freq-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}
+  .freq-head strong{display:block;font-size:.98rem}.freq-head small{display:block;color:var(--muted);font-size:.75rem;margin-top:3px}
+  .freq-status{font-size:.72rem;font-weight:700;padding:6px 9px;border-radius:999px;background:rgba(100,170,255,.14);color:#a5d8ff;white-space:nowrap}
+  .freq-status.warn{background:rgba(255,174,76,.15);color:#ffc078}.freq-status.good{background:rgba(75,220,170,.13);color:#83f0c5}
+  .freq-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+  .freq-cell{padding:10px;border-radius:10px;background:rgba(5,13,32,.48);border:1px solid rgba(145,180,240,.12);min-width:0}
+  .freq-cell span{display:block;color:var(--muted);font-size:.72rem}.freq-cell b{display:block;font-size:.9rem;margin:5px 0;color:#d8eaff;font-variant-numeric:tabular-nums}
+  .freq-cell i{display:block;height:4px;border-radius:5px;background:linear-gradient(90deg,#60a5fa,#a78bfa);width:0%;transition:width .15s}
+  .freq-cell.hot{border-color:rgba(255,174,76,.65)}.freq-cell.hot b{color:#ffc078}.freq-cell.hot i{background:linear-gradient(90deg,#fbbf24,#fb7185)}
+  @media(max-width:420px){.freq-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.freq-head{align-items:flex-start;flex-direction:column}}
+
 </style>
 </head>
 <body>
@@ -389,6 +402,13 @@
       <h3>EQ Spectrum & Loudness</h3>
       <canvas id="eqCanvas" class="meter" width="900" height="300"></canvas>
       <div class="stat"><span>Estimasi loudness</span><b id="lufsValue">— LUFS</b></div>
+      <section class="freq-check" aria-live="polite">
+        <div class="freq-head"><div><strong>Frequency Watch</strong><small>Deteksi area frekuensi yang terlalu menonjol</small></div><span id="freqStatus" class="freq-status">Menunggu audio</span></div>
+        <div class="freq-grid" id="freqReadings">
+          <div class="freq-cell"><span>Sub-bass</span><b>—</b><i></i></div><div class="freq-cell"><span>Bass</span><b>—</b><i></i></div><div class="freq-cell"><span>Low-mid</span><b>—</b><i></i></div><div class="freq-cell"><span>Mid</span><b>—</b><i></i></div><div class="freq-cell"><span>Presence</span><b>—</b><i></i></div><div class="freq-cell"><span>Treble</span><b>—</b><i></i></div>
+        </div>
+        <p id="freqAdvice" class="hint">Putar audio untuk melihat area yang relatif lebih dominan. Ini indikator spektrum, bukan standar mutlak bahwa frekuensi tersebut pasti salah.</p>
+      </section>
       <div class="hint">Angka LUFS adalah estimasi berbasis loudness rata-rata file, bukan pengukuran EBU R128 tersertifikasi. Grafik EQ bergerak saat audio diputar.</div>
     </div>
 
@@ -437,7 +457,7 @@
     seek: $('seek'), curTime: $('curTime'), totTime: $('totTime'),
     eqLow: $('eqLow'), eqMid: $('eqMid'), eqHigh: $('eqHigh'),
     eqLowVal: $('eqLowVal'), eqMidVal: $('eqMidVal'), eqHighVal: $('eqHighVal'),
-    download: $('downloadBtn'), downloadMp3: $('downloadMp3Btn'), changeFile: $('changeFileBtn'), status: $('status'), mastering: $('masteringMode'), eqCanvas: $('eqCanvas'), lufs: $('lufsValue')
+    download: $('downloadBtn'), downloadMp3: $('downloadMp3Btn'), changeFile: $('changeFileBtn'), status: $('status'), mastering: $('masteringMode'), eqCanvas: $('eqCanvas'), lufs: $('lufsValue'), freqReadings: $('freqReadings'), freqStatus: $('freqStatus'), freqAdvice: $('freqAdvice')
   };
 
   const presets = {
@@ -893,8 +913,40 @@
     const data=new Uint8Array(analyser.frequencyBinCount);
     const smooth=new Float32Array(64);
     const labels=['60','120','250','500','1k','2k','4k','8k','16k'];
+    const bands=[
+      {name:'Sub-bass',lo:20,hi:60},{name:'Bass',lo:60,hi:250},
+      {name:'Low-mid',lo:250,hi:500},{name:'Mid',lo:500,hi:2000},
+      {name:'Presence',lo:2000,hi:6000},{name:'Treble',lo:6000,hi:16000}
+    ];
+    const bandEls=[...el.freqReadings.children];
+    const drawFrequencyCheck=()=>{
+      const nyquist=ctx.sampleRate/2, binHz=nyquist/data.length;
+      const levels=bands.map(b=>{
+        const a=Math.max(1,Math.floor(b.lo/binHz)), z=Math.min(data.length-1,Math.ceil(Math.min(b.hi,nyquist)/binHz));
+        let power=0,n=0;
+        for(let k=a;k<=z;k++){const db=analyser.minDecibels+(data[k]/255)*(analyser.maxDecibels-analyser.minDecibels);power+=Math.pow(10,db/10);n++;}
+        return n?10*Math.log10(power/n):-100;
+      });
+      const reference=levels.reduce((a,b)=>a+b,0)/levels.length;
+      const deviations=levels.map(v=>v-reference);
+      const peak=Math.max(...deviations), peakIndex=deviations.indexOf(peak);
+      bandEls.forEach((node,i)=>{
+        const value=node.querySelector('b'), bar=node.querySelector('i');
+        value.textContent=levels[i].toFixed(0)+' dBFS';
+        bar.style.width=Math.max(2,Math.min(100,(levels[i]+90)/60*100))+'%';
+        node.classList.toggle('hot',deviations[i]>=6);
+      });
+      if(peak>=6){
+        el.freqStatus.textContent='Periksa '+bands[peakIndex].name;el.freqStatus.className='freq-status warn';
+        el.freqAdvice.textContent='Area '+bands[peakIndex].name+' ('+bands[peakIndex].lo+'–'+bands[peakIndex].hi+' Hz) tampak sekitar '+peak.toFixed(1)+' dB lebih dominan dari rata-rata band. Coba cek dengan EQ secara halus, lalu bandingkan lagi.';
+      }else{
+        el.freqStatus.textContent='Relatif seimbang';el.freqStatus.className='freq-status good';
+        el.freqAdvice.textContent='Belum ada area yang menonjol lebih dari 6 dB dibanding rata-rata band. Tetap gunakan telinga dan cek di beberapa speaker/headphone.';
+      }
+    };
     const draw=()=>{
       analyser.getByteFrequencyData(data);
+      drawFrequencyCheck();
       const w=canvas.width,h=canvas.height, pad=26, base=h-30, plotH=h-58;
       c.clearRect(0,0,w,h);
       const bg=c.createLinearGradient(0,0,w,h);
